@@ -331,9 +331,18 @@ function ctxOf(items,idx){
   for(var j=idx-1;j>=0&&j>=idx-4;j--){var g=items[j];if(g.g){return (idx-j)<=g.k?g.g:'';}}
   return '';
 }
+function optOrderH(it){var id=it.o.map(function(_,i){return i;});
+  var plain=it.o.map(function(o){return String(o[1]).replace(/<[^>]+>/g,' ');});
+  if(plain.some(function(t){return /(^|[^A-Za-zÀ-ỹ0-9])[A-E]([^A-Za-zÀ-ỹ0-9]|$)/.test(t);}))return id;
+  if(id.length===2&&plain.every(function(t){return /^\s*(Đúng|Sai)\s*$/i.test(t);}))return id;
+  var pinRe=/tất cả|cả hai|cả ba|cả 3|đều đúng|đều sai|(phương án|đáp án|câu|ý) (nào )?trên|không có (phương án|đáp án|câu|ý) nào/i;
+  var pin=id.filter(function(i){return pinRe.test(plain[i]);});
+  var free=id.filter(function(i){return pin.indexOf(i)<0;});
+  for(var a=free.length-1;a>0;a--){var b=Math.floor(Math.random()*(a+1));var t=free[a];free[a]=free[b];free[b]=t;}
+  return id.map(function(i){return pin.indexOf(i)>=0?i:free.shift();});}
 function quizQ(it,i,ctx){
   var h='<div class="qc" data-a="'+it.a+'"><div class="ql"><span class="qn">Câu '+(i+1)+' / '+QZ.n+'</span>'+(ctx?'<div class="grp" style="margin:6px 0 8px">'+fx(ctx)+'</div>':'')+'<div class="qs">'+fx(it.s)+'</div><div class="op">';
-  it.o.forEach(function(o){h+='<button type="button" class="opt" data-l="'+o[0]+'"><b>'+o[0]+'.</b><span>'+fx(o[1])+'</span></button>';});
+  optOrderH(it).forEach(function(k,d){var o=it.o[k];h+='<button type="button" class="opt" data-l="'+o[0]+'"><b>'+'ABCDEF'.charAt(d)+'.</b><span>'+fx(o[1])+'</span></button>';});
   return h+'</div></div><div class="wait">Chọn một đáp án để xem lời giải.</div>'+exBlock(it)+'</div>';
 }
 var QZ={c:0,n:10,list:[],ok:0,done:0};
@@ -369,7 +378,7 @@ function bchPage(c){
     }else{h+=bchQ(it);i++;}
   }
   h+='</section>';
-  h+='<section class="cpane" data-pane="kiemtra"><div class="qz"><p class="muted" style="margin-top:0">Làm toàn bộ '+n+' câu của chương, thứ tự trộn ngẫu nhiên. Đáp án và lời giải chỉ hiện sau khi bạn chọn.</p><div class="qbar"><span class="score" id="qzscore"></span><button type="button" data-act="new">Làm bài mới</button></div><div id="qzbody"></div></div></section>';
+  h+='<section class="cpane" data-pane="kiemtra"><div class="qz"><p class="muted" style="margin-top:0">Làm toàn bộ '+n+' câu của chương, câu hỏi và các lựa chọn được đảo ngẫu nhiên. Sau khi bạn chọn, các lựa chọn tự xếp về thứ tự A–D chuẩn để đối chiếu với lời giải.</p><div class="qbar"><span class="score" id="qzscore"></span><button type="button" data-act="new">Làm bài mới</button></div><div id="qzbody"></div></div></section>';
   h+='<div class="pager">'+(prev?'<a href="#bch-'+prev.n+'"><small>← Chương trước</small>BCH · Chương '+prev.n+'</a>':'<span></span>')+(next?'<a href="#bch-'+next.n+'"><small>Chương sau →</small>BCH · Chương '+next.n+'</a>':'')+'</div>';
   app.innerHTML=h;
   QZ={c:c,n:0,list:[],ok:0,done:0};
@@ -393,7 +402,9 @@ app.addEventListener('click',function(e){
   if(b.classList.contains('opt')){
     var q=b.closest('.qc');if(q.classList.contains('done'))return;
     q.classList.add('done');var a=q.getAttribute('data-a'),L0=b.getAttribute('data-l');
-    q.querySelectorAll('button.opt').forEach(function(x){var k=x.getAttribute('data-l');x.disabled=true;if(k===a)x.classList.add('ok');else if(k===L0)x.classList.add('no');});
+    var op=q.querySelector('.op'),bs=[].slice.call(op.querySelectorAll('button.opt'));
+    bs.sort(function(x,y){return x.getAttribute('data-l')<y.getAttribute('data-l')?-1:1;});
+    bs.forEach(function(x){var k=x.getAttribute('data-l');x.disabled=true;x.querySelector('b').textContent=k+'.';if(k===a)x.classList.add('ok');else if(k===L0)x.classList.add('no');op.appendChild(x);});
     var da=q.querySelector('.da');if(da){da.textContent=L0===a?'Chính xác!':'Chưa đúng – đáp án '+a;da.classList.toggle('bad',L0!==a);}
     QZ.done++;if(L0===a)QZ.ok++;quizScore();return;
   }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sinh học và Di truyền – Hub ôn 200 câu</title>
-<meta name="claude:search" content="Hub ôn tập môn Sinh học và Di truyền gồm 200 câu trắc nghiệm chia theo 5 chương, mỗi câu có đáp án tô nổi bật và giải thích chi tiết theo giáo trình. Người học đọc kiến thức nền từng chương, lật thẻ học (flashcard) và luyện tập với câu hỏi trộn ngẫu nhiên, chấm điểm ngay. Giao diện tiếng Việt màu xanh lá, dùng tốt trên điện thoại.">
+<meta name="claude:search" content="Hub ôn tập môn Sinh học và Di truyền gồm 200 câu trắc nghiệm chia theo 5 chương, mỗi câu có đáp án tô nổi bật và giải thích chi tiết theo giáo trình. Người học đọc kiến thức nền từng chương, lật thẻ học (flashcard) và luyện tập với câu hỏi, lựa chọn được đảo ngẫu nhiên, chấm điểm ngay. Giao diện tiếng Việt màu xanh lá, dùng tốt trên điện thoại.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -365,7 +365,7 @@ function cauHTML(C){
   <h3 class="vis">Câu ${q.n}</h3><div class="ql"><div class="stem">${q.s}</div>
   <div class="opts">${q.o.map((o,i)=>`<div class="opt ${i===q.a?'right':''}"><span class="L">${L[i]}</span><span class="tx">${optText(q,i)}</span></div>`).join('')}</div></div>
   <div class="qr">${expHTML(q)}${flagHTML(q)}${bgHTML(q)}</div></article>`).join('')+`</section>
- <section class="cpane" data-pane="kiemtra" hidden><h2 class="vis">Tự kiểm tra</h2><div class="card"><p style="margin-top:0">Làm cả ${qs.length} câu của chương này, trộn thứ tự câu hỏi. Đáp án chỉ hiện sau khi bạn chọn.</p><button class="btn pri" data-quiz="${C.id}" data-num="${qs.length}">Bắt đầu tự kiểm tra (${qs.length} câu)</button></div></section>`+
+ <section class="cpane" data-pane="kiemtra" hidden><h2 class="vis">Tự kiểm tra</h2><div class="card"><p style="margin-top:0">Làm cả ${qs.length} câu của chương này, trộn thứ tự câu hỏi và đảo lựa chọn. Đáp án chỉ hiện sau khi bạn chọn.</p><button class="btn pri" data-quiz="${C.id}" data-num="${qs.length}">Bắt đầu tự kiểm tra (${qs.length} câu)</button></div></section>`+
  navHTML(C,'cau');
 }
 function ctab(name){app.querySelectorAll('.ctabs [data-ctab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.ctab===name?'true':'false'));app.querySelectorAll('.cpane').forEach(p=>p.hidden=p.dataset.pane!==name);}
@@ -415,19 +415,19 @@ let P=null;
 function stats(){return store.get('shdt-stats',{})}
 function setupHTML(pre){
  const st=stats(),wrong=QS.filter(q=>st[q.n]&&st[q.n].last===0).length,done=QS.filter(q=>st[q.n]).length;
- return `<h1>Luyện tập trộn 200 câu</h1><p class="sub">Thứ tự câu hỏi được trộn ngẫu nhiên mỗi lần làm.</p>
+ return `<h1>Luyện tập trộn 200 câu</h1><p class="sub">Câu hỏi và các lựa chọn được đảo ngẫu nhiên mỗi lần làm. Sau khi bạn chọn, các lựa chọn tự xếp về thứ tự A–D chuẩn để đối chiếu với lời giải.</p>
  <div class="stat"><div><b>${done}</b>/200 câu đã làm</div><div><b>${wrong}</b>câu đang sai</div></div>
  <section class="card setup"><h2 style="margin-top:0">Thiết lập bài luyện</h2>
  <label class="f" for="pScope">Phạm vi</label><select id="pScope"><option value="all">Tất cả 200 câu</option>${CH.map(c=>`<option value="${c.id}" ${pre==c.id?'selected':''}>Chương ${c.id}. ${c.title} (câu ${c.qs[0]}–${c.qs[1]})</option>`).join('')}<option value="wrong">Chỉ các câu đang sai (${wrong})</option><option value="new">Các câu chưa làm (${200-done})</option><option value="warn">Các câu ⚠️ cần hỏi lại (${QS.filter(q=>q.f).length})</option></select>
  <label class="f" for="pNum">Số câu</label><select id="pNum"><option value="10">10 câu</option><option value="20" selected>20 câu</option><option value="40">40 câu</option><option value="0">Tất cả câu trong phạm vi</option></select>
+ <label class="toggle"><input type="checkbox" id="pShuf" checked> Đảo thứ tự các lựa chọn</label>
  <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" id="pGo">Bắt đầu</button>${done?'<button class="btn" id="pReset">Xóa lịch sử làm bài</button>':''}</div><p id="pMsg" class="muted" role="status"></p></section>`;
 }
 function bindSetup(){
- $('#pGo').onclick=()=>startQuiz($('#pScope').value,+$('#pNum').value,false);
+ $('#pGo').onclick=()=>startQuiz($('#pScope').value,+$('#pNum').value,$('#pShuf').checked);
  const r=$('#pReset');if(r)r.onclick=()=>{if(r.dataset.sure){store.set('shdt-stats',{});show('luyen')}else{r.dataset.sure=1;r.textContent='Bấm lần nữa để xóa hẳn'}};
 }
 function startQuiz(scope,num,shufOpts){
- shufOpts=false;
  const st=stats();let pool=QS;
  if(scope==='wrong')pool=QS.filter(q=>st[q.n]&&st[q.n].last===0);
  else if(scope==='new')pool=QS.filter(q=>!st[q.n]);
@@ -442,13 +442,14 @@ function startQuiz(scope,num,shufOpts){
  rendered='luyen';renderQuiz();viewer.scrollTop=0;
 }
 function quizQ(){
- const n=P.list[P.i],q=qOf(n),ord=P.orders[n],pos={};ord.forEach((orig,d)=>pos[orig]=d);
+ const n=P.list[P.i],q=qOf(n);
  const chosen=P.ans[n];const done=chosen!==undefined;
+ const ord=done?q.o.map((_,i)=>i):P.orders[n],pos={};ord.forEach((orig,d)=>pos[orig]=d);
  return `<article class="qcard" id="pq"><div class="qhead"><span class="qn">${P.i+1}/${P.list.length}</span>${q.f&&done?'<span class="badge w">⚠️</span>':''}</div>
  <div class="ql"><div class="stem">${q.s}</div>
  <div class="opts" id="pOpts">${ord.map((orig,d)=>{let cls='';if(done){if(orig===q.a)cls='ok';else if(orig===chosen)cls='no'}
-  return `<button class="opt ${cls}" data-o="${orig}" ${done?'disabled':''}><span class="L">${L[d]}</span><span class="tx">${optText(q,orig,pos)}${done&&P.shufOpts&&!q.tf?`<span class="orig">(đề gốc: ${L[orig]})</span>`:''}</span></button>`}).join('')}</div></div>
- <div class="qr">${done?'':'<div class="wait">Chọn một đáp án để xem lời giải.</div>'}${done?`<div class="exp"><div class="h">${chosen===q.a?'✅ Chính xác!':'❌ Chưa đúng. Đáp án: '+L[pos[q.a]]+(P.shufOpts&&!q.tf?' (đề gốc: '+L[q.a]+')':'')}</div>${q.e}${P.shufOpts&&!q.tf?'<div class="src">Chữ cái A–D trong lời giải là theo thứ tự trong đề gốc.</div>':''}<div class="src">${srcLine(q)}</div></div>${flagHTML(q)}${bgHTML(q)}
+  return `<button class="opt ${cls}" data-o="${orig}" ${done?'disabled':''}><span class="L">${L[d]}</span><span class="tx">${optText(q,orig,pos)}</span></button>`}).join('')}</div></div>
+ <div class="qr">${done?'':'<div class="wait">Chọn một đáp án để xem lời giải.</div>'}${done?`<div class="exp"><div class="h">${chosen===q.a?'✅ Chính xác!':'❌ Chưa đúng. Đáp án: '+L[pos[q.a]]}</div>${q.e}<div class="src">${srcLine(q)}</div></div>${flagHTML(q)}${bgHTML(q)}
  <div class="navrow"><span></span><button class="btn pri" id="pNext">${P.i+1<P.list.length?'Câu tiếp ›':'Xem kết quả'}</button></div>`:''}</div></article>`;
 }
 function scoreHTML(){const a=Object.keys(P.ans).length;return `<div class="score"><span>Câu ${Math.min(P.i+1,P.list.length)}/${P.list.length}</span><div class="pb"><i style="width:${Math.round(a/P.list.length*100)}%"></i></div><span>Đúng <b>${P.right}</b>/${a}</span></div>`}
@@ -523,7 +524,7 @@ app.addEventListener('click',e=>{
 });
 /* home */
 $('#grid').innerHTML=CH.map(C=>`<article class="lcard"><div class="no">CHƯƠNG ${C.id} · CÂU ${C.qs[0]}–${C.qs[1]}</div><div class="t">${C.title}</div><div class="d">${C.concepts.length} thẻ kiến thức nền · 40 câu có giải thích · giáo trình ${C.pages}</div><div class="row"><button class="btn pri sm" data-open="c${C.id}-nen" data-title="Chương ${C.id}. ${C.title}">Vào học</button><button class="btn sm" data-open2="c${C.id}-the">Thẻ học</button></div></article>`).join('')+
- `<article class="lcard special"><div class="no">ÔN TỔNG HỢP</div><div class="t">Luyện tập trộn 200 câu</div><div class="d">Trộn thứ tự câu hỏi, chấm điểm ngay, lưu câu sai để làm lại.</div><div class="row"><button class="btn pri sm" data-open="luyen" data-title="Luyện tập trộn 200 câu">Bắt đầu</button></div></article>
+ `<article class="lcard special"><div class="no">ÔN TỔNG HỢP</div><div class="t">Luyện tập trộn 200 câu</div><div class="d">Đảo thứ tự câu hỏi và lựa chọn, chấm điểm ngay, lưu câu sai để làm lại.</div><div class="row"><button class="btn pri sm" data-open="luyen" data-title="Luyện tập trộn 200 câu">Bắt đầu</button></div></article>
  <article class="lcard special"><div class="no">LƯU Ý</div><div class="t">Câu cần hỏi lại giảng viên</div><div class="d">${QS.filter(q=>q.f).length} câu có đáp án tô vàng lệch giáo trình hoặc đề có lỗi.</div><div class="row"><button class="btn sm" data-open="hoi" data-title="Câu cần hỏi lại giảng viên">Xem danh sách</button></div></article>`;
 $('#homeSel').innerHTML='<option value="">— Chọn bài để mở —</option><optgroup label="Theo chương">'+CH.map(C=>`<option value="c${C.id}-nen">Chương ${C.id}. ${C.title}</option>`).join('')+'</optgroup><optgroup label="Ôn tổng hợp"><option value="luyen">Luyện tập trộn 200 câu</option><option value="hoi">Câu cần hỏi lại giảng viên</option></optgroup>';
 $('#homeSel').onchange=e=>{const v=e.target.value;e.target.value='';if(v)go(v)};
