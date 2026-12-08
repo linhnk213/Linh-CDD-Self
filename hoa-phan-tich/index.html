@@ -2,7 +2,9 @@
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hoá phân tích – Bộ câu hỏi ôn tập (Chương 1–6)</title>
-<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+@media (max-width:600px){.ctabs{flex-wrap:nowrap;gap:0}.ctabs button{flex:1 1 0;padding:0 4px;font-size:14px;white-space:nowrap}}
+</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: thư mục 8 thẻ bài (ảnh thu nhỏ + tiêu đề), bấm vào mở trang bài với trọng tâm, công thức, ví dụ, bài giải Lượng giá. */
@@ -185,6 +187,36 @@ details.quiz>summary small{display:block;font-weight:500;font-size:12.5px;color:
 .qz .qc.done .ex{display:block}
 .qz .fm{font-size:14px}
 .res{background:var(--fm-bg);border-radius:10px;padding:12px 14px;font-size:14.5px;margin-top:8px}
+
+/* ---- thẻ chính + bố cục máy tính ---- */
+body{overflow-x:clip}
+.hero{margin:0 calc(50% - 50vw) 18px;padding:calc(26px + env(safe-area-inset-top,0px)) calc(50vw - 50%) 24px;background:#17375e;color:#fff}
+.hero h1{color:#fff;margin-top:4px}
+.hero p{color:#fff;opacity:.9}
+.hero .back{color:#fff;opacity:.85;margin-bottom:4px}
+.muted{color:var(--muted);font-size:14px}
+.ctabs{display:flex;gap:4px;flex-wrap:wrap;margin:14px 0 16px;border-bottom:2px solid var(--line);position:sticky;top:calc(env(safe-area-inset-top,0px) + 51px);z-index:15;background:var(--bg)}
+.ctabs button{font:600 15px var(--font);min-height:44px;padding:0 16px;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;background:none;color:var(--muted);cursor:pointer}
+.ctabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.cpane{display:none}.cpane.on{display:block}
+.cpane .qc,.cpane .grp{scroll-margin-top:110px}
+.cpane .key{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;grid-template-columns:repeat(auto-fill,minmax(70px,1fr))}
+.cpane .key button{background:var(--ok-bg);border:0;font-size:14px;min-height:38px}
+.qz .qc .wait{display:none}
+.qz{padding:0}
+.cpane .qbar{top:calc(env(safe-area-inset-top,0px) + 97px);background:var(--bg)}
+@media (min-width:1024px){
+  .wrap{max-width:1180px}
+  body{padding-left:32px;padding-right:32px}
+  .grid{grid-template-columns:repeat(3,1fr);gap:18px}
+  .thumb.bt{aspect-ratio:auto;height:120px;padding:14px 16px}
+  .qc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:start;padding:16px 18px;margin-bottom:16px}
+  .qc .ex{margin-top:0}
+  .qz .qc .wait{display:flex;align-items:center;justify-content:center;min-height:120px;border:1.5px dashed var(--line);border-radius:8px;color:var(--muted);font-size:14px}
+  .qz .qc.done .wait{display:none}
+  .cpane .key{grid-template-columns:repeat(auto-fill,minmax(78px,1fr))}
+  .gw{padding-left:14px}
+}
 </style>
 
 </head><body>
@@ -228,7 +260,7 @@ var L=[{"n": 1, "title": "Đại cương về Hoá phân tích", "h": 200}, {"n"
 var app=document.getElementById('app');
 function home(){
   var total=BCH_N.reduce(function(x,y){return x+y;},0);
-  var h='<div class="top"><a class="back" href="../">← Linh-CDD-Self</a><div class="eyebrow">Giáo trình Hoá phân tích</div><h1>Hoá phân tích</h1><p>Bộ câu hỏi ôn tập chương 1–6: '+total+' câu, đáp án tô màu, giải thích chi tiết cho người mới học và bài tự kiểm tra cuối mỗi chương.</p></div>';
+  var h='<div class="top hero"><a class="back" href="../">← Linh-CDD-Self</a><h1>Hoá phân tích</h1><p>Bộ câu hỏi ôn tập chương 1–6: '+total+' câu, đáp án tô màu, giải thích chi tiết cho người mới học và bài tự kiểm tra cuối mỗi chương.</p></div>';
   h+=secBlock('bch','Bộ câu hỏi ôn tập (BCH)',total+' câu theo 6 chương: đáp án, giải thích chi tiết, bài tự kiểm tra',bchTiles());
   h+='<p class="foot">Lời giải theo giáo trình Hoá phân tích, kèm ghi chú ở những câu đề in nhầm. Hãy đối chiếu với giảng viên khi cần.</p>';
   app.innerHTML=h;
@@ -254,9 +286,9 @@ function exBlock(it){
   return '<div class="ex"><p class="da">Đáp án: '+it.a+'</p><div class="h">GIẢI THÍCH CHI TIẾT</div>'+(it.y?bchParts(it.y):'')+bchParts(it.x)+knBlock(it.t)+'</div>';
 }
 function bchQ(it){
-  var h='<div class="qc" id="q'+it.n+'"><span class="qn">Câu '+it.n+'</span><div class="qs">'+fx(it.s)+'</div><div class="op">';
+  var h='<div class="qc" id="q'+it.n+'"><div class="ql"><span class="qn">Câu '+it.n+'</span><div class="qs">'+fx(it.s)+'</div><div class="op">';
   it.o.forEach(function(o){h+='<div class="opt'+(o[0]===it.a?' ok':'')+'"><b>'+o[0]+'.</b><span>'+fx(o[1])+'</span></div>';});
-  return h+'</div>'+exBlock(it)+'</div>';
+  return h+'</div></div>'+exBlock(it)+'</div>';
 }
 /* tìm đề chung của câu con (nếu có) */
 function ctxOf(items,idx){
@@ -264,9 +296,9 @@ function ctxOf(items,idx){
   return '';
 }
 function quizQ(it,i,ctx){
-  var h='<div class="qc" data-a="'+it.a+'"><span class="qn">Câu '+(i+1)+' · BCH '+it.n+'</span>'+(ctx?'<div class="grp" style="margin:6px 0 8px">'+fx(ctx)+'</div>':'')+'<div class="qs">'+fx(it.s)+'</div><div class="op">';
+  var h='<div class="qc" data-a="'+it.a+'"><div class="ql"><span class="qn">Câu '+(i+1)+' / '+QZ.n+' · BCH '+it.n+'</span>'+(ctx?'<div class="grp" style="margin:6px 0 8px">'+fx(ctx)+'</div>':'')+'<div class="qs">'+fx(it.s)+'</div><div class="op">';
   it.o.forEach(function(o){h+='<button type="button" class="opt" data-l="'+o[0]+'"><b>'+o[0]+'.</b><span>'+fx(o[1])+'</span></button>';});
-  return h+'</div>'+exBlock(it)+'</div>';
+  return h+'</div></div><div class="wait">Chọn một đáp án để xem lời giải.</div>'+exBlock(it)+'</div>';
 }
 var QZ={c:0,n:10,list:[],ok:0,done:0};
 function quizNew(c,n){
@@ -287,8 +319,10 @@ function bchPage(c){
   var l=L[c-1],items=BCH[c-1],prev=L[c-2],next=L[c],n=bchCount(c);
   var h='<div class="bar"><span>BCH · Chương '+c+' · '+l.title+'</span><a class="close" href="#">Đóng ✕</a></div>';
   h+='<div class="lh"><div class="eyebrow">Bộ câu hỏi ôn tập · Chương '+c+'</div><h1>'+l.title+'</h1></div>';
-  h+='<p class="sub">'+n+' câu. Đáp án đúng được tô xanh, ngay dưới là giải thích chi tiết và phần kiến thức nền (bấm để mở) cho người mới học. Cuối trang có bài tự kiểm tra.</p>';
-  h+='<details><summary>Bảng đáp án nhanh</summary><div class="key">'+items.filter(function(i){return i.o;}).map(function(i){return '<button type="button" data-go="'+i.n+'">'+i.n+' · <b>'+i.a+'</b></button>';}).join('')+'</div></details>';
+  h+='<p class="sub">'+n+' câu · đáp án đúng tô xanh, giải thích chi tiết ngay bên cạnh, kiến thức nền bấm để mở.</p>';
+  h+='<div class="ctabs" role="tablist"><button type="button" role="tab" data-ctab="nhanh">Đáp án nhanh</button><button type="button" role="tab" data-ctab="chitiet">Đáp án chi tiết</button><button type="button" role="tab" data-ctab="kiemtra">Tự kiểm tra</button></div>';
+  h+='<section class="cpane" data-pane="nhanh"><p class="muted">Bấm vào một câu để xem lời giải chi tiết của câu đó.</p><div class="key">'+items.filter(function(i){return i.o;}).map(function(i){return '<button type="button" data-go="'+i.n+'">'+i.n+' <b>'+i.a+'</b></button>';}).join('')+'</div></section>';
+  h+='<section class="cpane" data-pane="chitiet">';
   var i=0;
   while(i<items.length){
     var it=items[i];
@@ -298,15 +332,24 @@ function bchPage(c){
       i+=1+it.k;
     }else{h+=bchQ(it);i++;}
   }
-  h+='<details class="quiz" id="quiz"><summary>Bài tự kiểm tra chương '+c+'<small>Gồm toàn bộ '+n+' câu của chương, thứ tự được trộn ngẫu nhiên. Bấm chọn đáp án để chấm điểm.</small></summary><div class="qz"><div class="qbar"><span class="score" id="qzscore"></span><button type="button" data-act="new">Làm bài mới</button></div><div id="qzbody"></div></div></details>';
+  h+='</section>';
+  h+='<section class="cpane" data-pane="kiemtra"><div class="qz"><p class="muted" style="margin-top:0">Làm toàn bộ '+n+' câu của chương, thứ tự trộn ngẫu nhiên. Đáp án và lời giải chỉ hiện sau khi bạn chọn.</p><div class="qbar"><span class="score" id="qzscore"></span><button type="button" data-act="new">Làm bài mới</button></div><div id="qzbody"></div></div></section>';
   h+='<div class="pager">'+(prev?'<a href="#bch-'+prev.n+'"><small>← Chương trước</small>BCH · Chương '+prev.n+'</a>':'<span></span>')+(next?'<a href="#bch-'+next.n+'"><small>Chương sau →</small>BCH · Chương '+next.n+'</a>':'')+'</div>';
   app.innerHTML=h;
   QZ={c:c,n:0,list:[],ok:0,done:0};
+  var t=store('hpt-tab');hubTab(t==='chitiet'||t==='kiemtra'?t:'nhanh',true);
 }
+function hubTab(name,quiet){
+  app.querySelectorAll('.ctabs [data-ctab]').forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-ctab')===name?'true':'false');});
+  app.querySelectorAll('.cpane').forEach(function(p){p.classList.toggle('on',p.getAttribute('data-pane')===name);});
+  store('hpt-tab',name);
+  if(name==='kiemtra'&&!QZ.list.length&&QZ.c)quizNew(QZ.c,999);
+  if(!quiet){var t=app.querySelector('.ctabs');if(t&&t.getBoundingClientRect().top<0)t.scrollIntoView({block:'start'});}
+}
+window.hubTab=hubTab;
 app.addEventListener('toggle',function(e){
   var d=e.target;
   if(d.classList&&d.classList.contains('sec2'))store('hpt-'+d.getAttribute('data-sec'),d.open?'1':'0');
-  if(d.id==='quiz'&&d.open&&!QZ.list.length){var m=/^#bch-(\d)$/.exec(location.hash);if(m)quizNew(parseInt(m[1],10),999);}
 },true);
 app.addEventListener('change',function(e){if(e.target.id==='qzn'&&QZ.c)quizNew(QZ.c,parseInt(e.target.value,10));});
 app.addEventListener('click',function(e){
@@ -317,9 +360,10 @@ app.addEventListener('click',function(e){
     q.querySelectorAll('button.opt').forEach(function(x){var k=x.getAttribute('data-l');x.disabled=true;if(k===a)x.classList.add('ok');else if(k===L0)x.classList.add('no');});
     QZ.done++;if(L0===a)QZ.ok++;quizScore();return;
   }
-  if(b.getAttribute('data-act')==='new'){quizNew(QZ.c,999);document.getElementById('quiz').scrollIntoView({block:'start'});return;}
+  var ct=b.getAttribute('data-ctab');if(ct){hubTab(ct);return;}
+  if(b.getAttribute('data-act')==='new'){quizNew(QZ.c,999);var tb=app.querySelector('.ctabs');if(tb)tb.scrollIntoView({block:'start'});return;}
   var go=b.getAttribute('data-go');
-  if(go){var t=document.getElementById('q'+go);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});}
+  if(go){hubTab('chitiet',true);var t=document.getElementById('q'+go);if(t)t.scrollIntoView({block:'start'});}
 });
 function route(){
   var b=/^#bch-(\d)$/.exec(location.hash);
@@ -426,7 +470,7 @@ function mark(k){
 }
 function go(i){if(!HITS.length)return;if(POS>=0&&HITS[POS])HITS[POS].forEach(function(m){m.classList.remove('hs-on');});
   POS=(i+HITS.length)%HITS.length;var h=HITS[POS];h.forEach(function(m){m.classList.add('hs-on');});
-  var el=h[0];var d=el.parentElement;while(d){if(d.tagName==='DETAILS'&&!d.open)d.open=true;d=d.parentElement;}
+  var el=h[0];var pn=el.closest&&el.closest('.cpane');if(pn&&!pn.classList.contains('on')&&window.hubTab)window.hubTab(pn.getAttribute('data-pane'),true);var d=el.parentElement;while(d){if(d.tagName==='DETAILS'&&!d.open)d.open=true;d=d.parentElement;}
   try{el.scrollIntoView({block:'center'});}catch(err){el.scrollIntoView();}
   showBar((POS+1)+' / '+HITS.length+' · “'+Q+'”');}
 function showBar(t){bar.hidden=false;bar.querySelector('span').textContent=t;}

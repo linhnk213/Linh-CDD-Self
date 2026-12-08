@@ -98,6 +98,30 @@ table.cmp th{background:var(--pribg)}
 .result{background:var(--okbg);border-radius:12px;padding:14px;margin:0 0 12px}
 .result h3{margin:0 0 4px}
 .foot{text-align:center;color:var(--mute);font-size:13px;padding:0 16px 30px}
+
+/* ---- thẻ chính + bố cục máy tính ---- */
+.muted{color:var(--mute);font-size:14px;margin:0 0 10px}
+.ctabs{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0 16px;border-bottom:2px solid var(--line);position:sticky;top:calc(58px + env(safe-area-inset-top,0px));z-index:5;background:var(--bg)}
+.ctabs button{font:600 15px "Be Vietnam Pro",sans-serif;min-height:44px;padding:0 16px;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;background:none;color:var(--mute);cursor:pointer}
+.ctabs button[aria-selected="true"]{color:var(--pri);border-bottom-color:var(--pri)}
+.cpane{display:none}.cpane.on{display:block}
+.cpane .qgrid{padding:14px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.cpane .tin{padding:0}
+.cpane .score{top:calc(108px + env(safe-area-inset-top,0px))}
+.ans .wait{display:none}
+@media (min-width:1024px){
+  .w{max-width:1180px}main,.vin{max-width:1244px}
+  header.hero,main,.vin{padding-left:32px;padding-right:32px}
+  .list{grid-template-columns:repeat(2,1fr)}
+  .vbar{padding-left:max(32px,calc((100% - 1180px)/2));padding-right:max(32px,calc((100% - 1180px)/2))}
+  .qcard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:24px;align-items:start;padding:18px 20px}
+  .qcard>.qhead{grid-column:1/-1}
+  .qr>.exp:first-child,.ans>.exp:first-child{margin-top:0}
+  .ans .wait{display:flex;align-items:center;justify-content:center;min-height:120px;border:1.5px dashed var(--line);border-radius:10px;color:var(--mute);font-size:14px}
+  .cpane .qgrid{grid-template-columns:repeat(auto-fill,minmax(78px,1fr))}
+}
+
+@media (max-width:600px){.ctabs{flex-wrap:nowrap;gap:0}.ctabs button{flex:1 1 0;padding:0 4px;font-size:14px;white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -147,11 +171,11 @@ function bgHtml(keys){if(!keys||!keys.length)return'';
  return `<div class="bg"><h4>Kiến thức nền</h4>${keys.map(k=>`<details><summary>${CON[k].t}</summary><div class="cb">${CON[k].b}</div></details>`).join('')}</div>`}
 function qHtml(q){
  return `<article class="qcard" id="q${q.n}"><div class="qhead"><span class="n">Câu ${q.n}</span><span>${q.id}</span>${q.f?'<span class="tag">Hỏi GV</span>':''}</div>
- <p class="stem">${q.s}</p><ul class="opts">${optList(q)}</ul>
- ${q.note?`<p class="note">${q.note}</p>`:''}
- <div class="exp"><h4>Giải thích chi tiết</h4><p>${q.e}</p></div>
+ <div class="ql"><p class="stem">${q.s}</p><ul class="opts">${optList(q)}</ul>
+ ${q.note?`<p class="note">${q.note}</p>`:''}</div>
+ <div class="qr"><div class="exp"><h4>Giải thích chi tiết</h4><p>${q.e}</p></div>
  ${q.f?`<div class="flag"><b>Lưu ý:</b> ${q.f}</div>`:''}
- ${bgHtml(q.k)}</article>`}
+ ${bgHtml(q.k)}</div></article>`}
 
 const V=$('#viewer'),VB=$('#vBody');
 function openCh(id){
@@ -160,14 +184,23 @@ function openCh(id){
  $('#vTitle').innerHTML=`Bài ${c.id}: ${c.t}<small>${c.q.length} câu</small>`;
  const grid=c.q.map(q=>`<a href="#q${q.n}" class="${q.f?'fl':''}" data-j="${q.n}">${q.n}<b>${L[q.a]}</b></a>`).join('');
  const prev=CH[idx-1],next=CH[idx+1];
- VB.innerHTML=`<details class="box"><summary>Bảng đáp án nhanh</summary><div class="qgrid">${grid}</div></details>
- ${c.q.map(qHtml).join('')}
- <details class="box" id="tBox"><summary>🎯 Bài tự kiểm tra (không bắt buộc)</summary><div class="tin" id="tIn"></div></details>
+ VB.innerHTML=`<div class="ctabs" role="tablist"><button type="button" role="tab" data-ctab="nhanh">Đáp án nhanh</button><button type="button" role="tab" data-ctab="chitiet">Đáp án chi tiết</button><button type="button" role="tab" data-ctab="kiemtra">Tự kiểm tra</button></div>
+ <section class="cpane" data-pane="nhanh"><p class="muted">Bấm vào một câu để xem lời giải chi tiết của câu đó. Ô viền vàng là câu nên hỏi lại giảng viên.</p><div class="qgrid">${grid}</div></section>
+ <section class="cpane" data-pane="chitiet">${c.q.map(qHtml).join('')}</section>
+ <section class="cpane" data-pane="kiemtra" id="tBox"><div class="tin" id="tIn"></div></section>
  <div class="nav"><button class="btn" type="button" ${prev?`data-go="${prev.id}"`:'disabled'}>← ${prev?'Bài '+prev.id:'Bài trước'}</button><button class="btn pri" type="button" ${next?`data-go="${next.id}"`:'disabled'}>${next?'Bài '+next.id:'Bài sau'} →</button></div>`;
  VB.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{location.hash='bai-'+b.dataset.go});
- VB.querySelectorAll('.qgrid a').forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.getElementById('q'+a.dataset.j);if(t)V.scrollTo({top:t.offsetTop-70,behavior:'smooth'})});
+ VB.querySelectorAll('.qgrid a').forEach(a=>a.onclick=e=>{e.preventDefault();tab('chitiet',true);const t=document.getElementById('q'+a.dataset.j);if(t)V.scrollTo({top:t.offsetTop-120})});
+ VB.querySelectorAll('[data-ctab]').forEach(b=>b.onclick=()=>tab(b.dataset.ctab));
+ const st=store.get('vs-tab');tab(st==='chitiet'||st==='kiemtra'?st:'nhanh',true);
  setupTest(c);
  V.hidden=false;document.body.style.overflow='hidden';V.scrollTop=0;$('#vClose').focus({preventScroll:true});
+}
+function tab(name,quiet){
+ VB.querySelectorAll('[data-ctab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.ctab===name?'true':'false'));
+ VB.querySelectorAll('.cpane').forEach(p=>p.classList.toggle('on',p.dataset.pane===name));
+ store.set('vs-tab',name);
+ if(!quiet){const t=VB.querySelector('.ctabs');if(t&&t.getBoundingClientRect().top<0)V.scrollTo({top:t.offsetTop-60})}
 }
 function closeV(){V.hidden=true;document.body.style.overflow='';}
 $('#vClose').onclick=()=>{history.pushState('',document.title,location.pathname+location.search);closeV()};
@@ -186,7 +219,7 @@ function setupTest(c){
  function start(){
   const n=c.q.length;
   const set=shuffle(c.q).slice(0,n);let done=0,right=0;
-  box.innerHTML=`<div class="score" id="tSc"></div>`+set.map((q,i)=>`<article class="qcard" data-i="${i}"><div class="qhead"><span class="n">${i+1}/${n}</span><span>${q.id}</span></div><p class="stem">${q.s}</p><div class="opts">${q.o.map((t,j)=>`<button type="button" data-j="${j}"><span class="L">${L[j]}.</span><span>${t}</span></button>`).join('')}</div><div class="ans"></div></article>`).join('')+`<div id="tEnd"></div>`;
+  box.innerHTML=`<div class="score" id="tSc"></div>`+set.map((q,i)=>`<article class="qcard" data-i="${i}"><div class="qhead"><span class="n">${i+1}/${n}</span><span>${q.id}</span></div><div class="ql"><p class="stem">${q.s}</p><div class="opts">${q.o.map((t,j)=>`<button type="button" data-j="${j}"><span class="L">${L[j]}.</span><span>${t}</span></button>`).join('')}</div></div><div class="ans"><div class="wait">Chọn một đáp án để xem lời giải.</div></div></article>`).join('')+`<div id="tEnd"></div>`;
   const sc=box.querySelector('#tSc');
   const upd=()=>{sc.innerHTML=`<span>Đã làm: <b>${done}/${n}</b></span><span>Đúng: <b>${right}</b></span><span>Sai: <b>${done-right}</b></span>`};upd();
   box.querySelectorAll('article').forEach(art=>{const q=set[+art.dataset.i];
@@ -198,7 +231,7 @@ function setupTest(c){
   function finish(){const p=Math.round(right/n*100);
    const msg=p>=90?'Xuất sắc! Bạn nắm rất chắc bài này.':p>=70?'Tốt lắm! Xem lại vài câu sai là ổn.':p>=50?'Khá rồi, đọc lại phần kiến thức nền của các câu sai nhé.':'Cần ôn thêm: đọc lại lời giải từng câu ở trên rồi làm lại.';
    const end=box.querySelector('#tEnd');end.innerHTML=`<div class="result"><h3>${right}/${n} câu đúng (${p}%)</h3><p>${msg}</p></div><button class="btn pri" type="button" id="tNew">Làm bài mới</button>`;
-   end.querySelector('#tNew').onclick=()=>{setup();V.scrollTo({top:VB.querySelector('#tBox').offsetTop-70,behavior:'smooth'})};}
+   end.querySelector('#tNew').onclick=()=>{setup();V.scrollTo({top:VB.querySelector('.ctabs').offsetTop-60})};}
  }
  setup();
 }

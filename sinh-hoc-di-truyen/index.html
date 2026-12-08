@@ -152,6 +152,24 @@ details.quick{margin-bottom:16px}
 .wronglist a{display:block;padding:6px 0;color:var(--ink)}
 .empty{padding:30px;text-align:center;color:var(--mute)}
 @media (max-width:480px){.score{top:106px}}
+
+/* ---- bố cục máy tính ---- */
+.qr .wait{display:none}
+@media (min-width:1024px){
+  .hrow,.pickbar .in{max-width:1180px}
+  main,#app{max-width:1244px;padding-left:32px;padding-right:32px}
+  header.hero,.pickbar{padding-left:32px;padding-right:32px}
+  .vbar{padding-left:max(32px,calc((100% - 1180px)/2));padding-right:max(32px,calc((100% - 1180px)/2))}
+  .grid{grid-template-columns:repeat(3,1fr);gap:16px}
+  .qcard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:24px;align-items:start;padding:18px 20px}
+  .qcard>.qhead{grid-column:1/-1}
+  .qr>:first-child{margin-top:0}
+  .qr .wait{display:flex;align-items:center;justify-content:center;min-height:120px;border:1.5px dashed var(--line);border-radius:10px;color:var(--mute);font-size:14px}
+  .cpane .qgrid{grid-template-columns:repeat(auto-fill,minmax(78px,1fr))}
+  .intro,.ccard{max-width:none}
+}
+
+@media (max-width:600px){.ctabs{flex-wrap:nowrap;gap:0}.ctabs button{flex:1 1 0;padding:0 4px;font-size:14px;white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -309,9 +327,9 @@ function cauHTML(C){
  <section class="cpane" data-pane="nhanh"><h2 class="vis">Đáp án nhanh</h2><p class="muted">Bấm vào một câu để xem đáp án chi tiết. Ô màu vàng là câu có nhãn ⚠️ (đáp án tô vàng lệch giáo trình hoặc đề có lỗi).</p><div class="qgrid">${qs.map(q=>`<a href="#q${q.n}" data-q="${q.n}" class="${q.f?'w':''}">${q.n}<b>${L[q.a]}</b></a>`).join('')}</div></section>
  <section class="cpane" data-pane="chitiet" hidden><h2 class="vis">Đáp án chi tiết</h2><p class="muted">Đáp án (phần tô vàng trong file) được tô xanh đậm có dấu ✓. Câu có nhãn ⚠️ là câu mà đáp án tô vàng lệch với giáo trình hoặc đề có lỗi; xem khung vàng dưới câu đó.</p>`+
  qs.map(q=>`<article class="qcard" id="q${q.n}"><div class="qhead"><span class="qn">Câu ${q.n}</span>${q.tf?'<span class="badge">Đúng / Sai</span>':''}${q.f?'<span class="badge w">⚠️ cần hỏi lại</span>':''}</div>
-  <h3 class="vis">Câu ${q.n}</h3><div class="stem">${q.s}</div>
-  <div class="opts">${q.o.map((o,i)=>`<div class="opt ${i===q.a?'right':''}"><span class="L">${L[i]}</span><span class="tx">${optText(q,i)}</span></div>`).join('')}</div>
-  ${expHTML(q)}${flagHTML(q)}${bgHTML(q)}</article>`).join('')+`</section>
+  <h3 class="vis">Câu ${q.n}</h3><div class="ql"><div class="stem">${q.s}</div>
+  <div class="opts">${q.o.map((o,i)=>`<div class="opt ${i===q.a?'right':''}"><span class="L">${L[i]}</span><span class="tx">${optText(q,i)}</span></div>`).join('')}</div></div>
+  <div class="qr">${expHTML(q)}${flagHTML(q)}${bgHTML(q)}</div></article>`).join('')+`</section>
  <section class="cpane" data-pane="kiemtra" hidden><h2 class="vis">Tự kiểm tra</h2><div class="card"><p style="margin-top:0">Làm cả ${qs.length} câu của chương này, trộn thứ tự câu hỏi và đảo lựa chọn. Đáp án chỉ hiện sau khi bạn chọn.</p><button class="btn pri" data-quiz="${C.id}" data-num="${qs.length}">Bắt đầu tự kiểm tra (${qs.length} câu)</button></div></section>`+
  navHTML(C,'cau');
 }
@@ -392,11 +410,11 @@ function quizQ(){
  const n=P.list[P.i],q=qOf(n),ord=P.orders[n],pos={};ord.forEach((orig,d)=>pos[orig]=d);
  const chosen=P.ans[n];const done=chosen!==undefined;
  return `<article class="qcard" id="pq"><div class="qhead"><span class="qn">${P.i+1}/${P.list.length}</span><span class="badge">Chương ${q.c} · câu gốc ${q.n}</span>${q.f&&done?'<span class="badge w">⚠️</span>':''}</div>
- <div class="stem">${q.s}</div>
+ <div class="ql"><div class="stem">${q.s}</div>
  <div class="opts" id="pOpts">${ord.map((orig,d)=>{let cls='';if(done){if(orig===q.a)cls='ok';else if(orig===chosen)cls='no'}
-  return `<button class="opt ${cls}" data-o="${orig}" ${done?'disabled':''}><span class="L">${L[d]}</span><span class="tx">${optText(q,orig,pos)}${done&&P.shufOpts&&!q.tf?`<span class="orig">(đề gốc: ${L[orig]})</span>`:''}</span></button>`}).join('')}</div>
- ${done?`<div class="exp"><div class="h">${chosen===q.a?'✅ Chính xác!':'❌ Chưa đúng. Đáp án: '+L[pos[q.a]]+(P.shufOpts&&!q.tf?' (đề gốc: '+L[q.a]+')':'')}</div>${q.e}${P.shufOpts&&!q.tf?'<div class="src">Chữ cái A–D trong lời giải là theo thứ tự trong đề gốc.</div>':''}<div class="src">${srcLine(q)}</div></div>${flagHTML(q)}${bgHTML(q)}
- <div class="navrow"><span></span><button class="btn pri" id="pNext">${P.i+1<P.list.length?'Câu tiếp ›':'Xem kết quả'}</button></div>`:''}</article>`;
+  return `<button class="opt ${cls}" data-o="${orig}" ${done?'disabled':''}><span class="L">${L[d]}</span><span class="tx">${optText(q,orig,pos)}${done&&P.shufOpts&&!q.tf?`<span class="orig">(đề gốc: ${L[orig]})</span>`:''}</span></button>`}).join('')}</div></div>
+ <div class="qr">${done?'':'<div class="wait">Chọn một đáp án để xem lời giải.</div>'}${done?`<div class="exp"><div class="h">${chosen===q.a?'✅ Chính xác!':'❌ Chưa đúng. Đáp án: '+L[pos[q.a]]+(P.shufOpts&&!q.tf?' (đề gốc: '+L[q.a]+')':'')}</div>${q.e}${P.shufOpts&&!q.tf?'<div class="src">Chữ cái A–D trong lời giải là theo thứ tự trong đề gốc.</div>':''}<div class="src">${srcLine(q)}</div></div>${flagHTML(q)}${bgHTML(q)}
+ <div class="navrow"><span></span><button class="btn pri" id="pNext">${P.i+1<P.list.length?'Câu tiếp ›':'Xem kết quả'}</button></div>`:''}</div></article>`;
 }
 function scoreHTML(){const a=Object.keys(P.ans).length;return `<div class="score"><span>Câu ${Math.min(P.i+1,P.list.length)}/${P.list.length}</span><div class="pb"><i style="width:${Math.round(a/P.list.length*100)}%"></i></div><span>Đúng <b>${P.right}</b>/${a}</span></div>`}
 function renderQuiz(){
