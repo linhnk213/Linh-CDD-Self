@@ -332,7 +332,7 @@ function ctxOf(items,idx){
   return '';
 }
 function quizQ(it,i,ctx){
-  var h='<div class="qc" data-a="'+it.a+'"><div class="ql"><span class="qn">Câu '+(i+1)+' / '+QZ.n+' · BCH '+it.n+'</span>'+(ctx?'<div class="grp" style="margin:6px 0 8px">'+fx(ctx)+'</div>':'')+'<div class="qs">'+fx(it.s)+'</div><div class="op">';
+  var h='<div class="qc" data-a="'+it.a+'"><div class="ql"><span class="qn">Câu '+(i+1)+' / '+QZ.n+'</span>'+(ctx?'<div class="grp" style="margin:6px 0 8px">'+fx(ctx)+'</div>':'')+'<div class="qs">'+fx(it.s)+'</div><div class="op">';
   it.o.forEach(function(o){h+='<button type="button" class="opt" data-l="'+o[0]+'"><b>'+o[0]+'.</b><span>'+fx(o[1])+'</span></button>';});
   return h+'</div></div><div class="wait">Chọn một đáp án để xem lời giải.</div>'+exBlock(it)+'</div>';
 }

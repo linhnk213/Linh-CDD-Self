@@ -222,7 +222,7 @@ function setupTest(c){
  function start(){
   const n=c.q.length;
   const set=shuffle(c.q).slice(0,n);let done=0,right=0;
-  box.innerHTML=`<div class="score" id="tSc"></div>`+set.map((q,i)=>`<article class="qcard" data-i="${i}"><div class="qhead"><span class="n">${i+1}/${n}</span><span>${q.id}</span></div><div class="ql"><p class="stem">${q.s}</p><div class="opts">${q.o.map((t,j)=>`<button type="button" data-j="${j}"><span class="L">${L[j]}.</span><span>${t}</span></button>`).join('')}</div></div><div class="ans"><div class="wait">Chọn một đáp án để xem lời giải.</div></div></article>`).join('')+`<div id="tEnd"></div>`;
+  box.innerHTML=`<div class="score" id="tSc"></div>`+set.map((q,i)=>`<article class="qcard" data-i="${i}"><div class="qhead"><span class="n">${i+1}/${n}</span></div><div class="ql"><p class="stem">${q.s}</p><div class="opts">${q.o.map((t,j)=>`<button type="button" data-j="${j}"><span class="L">${L[j]}.</span><span>${t}</span></button>`).join('')}</div></div><div class="ans"><div class="wait">Chọn một đáp án để xem lời giải.</div></div></article>`).join('')+`<div id="tEnd"></div>`;
   const sc=box.querySelector('#tSc');
   const upd=()=>{sc.innerHTML=`<span>Đã làm: <b>${done}/${n}</b></span><span>Đúng: <b>${right}</b></span><span>Sai: <b>${done-right}</b></span>`};upd();
   box.querySelectorAll('article').forEach(art=>{const q=set[+art.dataset.i];
