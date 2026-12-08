@@ -112,6 +112,10 @@ details.quick{margin-bottom:16px}
 .qgrid a{display:flex;justify-content:center;gap:4px;padding:6px 0;border-radius:8px;background:var(--pribg);color:var(--ink);text-decoration:none;font-size:14px}
 .qgrid a b{color:var(--pri)}
 .qgrid a.w{background:var(--warnbg)}
+.ctabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 16px;border-bottom:2px solid var(--line)}
+.ctabs button{font:600 15px "Be Vietnam Pro",sans-serif;min-height:44px;padding:0 16px;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;background:none;color:var(--mute);cursor:pointer}
+.ctabs button[aria-selected="true"]{color:var(--pri);border-bottom-color:var(--pri)}
+.cpane .qgrid{padding:14px;background:var(--card);border:1px solid var(--line);border-radius:14px}
 .navrow{display:flex;gap:8px;justify-content:space-between;margin-top:22px;flex-wrap:wrap}
 /* flashcards */
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
@@ -301,15 +305,17 @@ function nenHTML(C){
 function cauHTML(C){
  const qs=chQs(C.id);
  return chHead(C,'Bộ câu hỏi & đáp án')+
- `<p class="muted">Đáp án (phần tô vàng trong file) được tô xanh đậm có dấu ✓. Câu có nhãn ⚠️ là câu mà đáp án tô vàng lệch với giáo trình hoặc đề có lỗi; xem khung vàng dưới câu đó.</p>
- <details class="bg quick"><summary>Bảng đáp án nhanh (${qs.length} câu)</summary><div class="qgrid">${qs.map(q=>`<a href="#q${q.n}" data-q="${q.n}" class="${q.f?'w':''}">${q.n}<b>${L[q.a]}</b></a>`).join('')}</div></details>`+
+ `<div class="ctabs" role="tablist"><button role="tab" data-ctab="nhanh" aria-selected="true">Đáp án nhanh</button><button role="tab" data-ctab="chitiet" aria-selected="false">Đáp án chi tiết</button><button role="tab" data-ctab="kiemtra" aria-selected="false">Tự kiểm tra</button></div>
+ <section class="cpane" data-pane="nhanh"><h2 class="vis">Đáp án nhanh</h2><p class="muted">Bấm vào một câu để xem đáp án chi tiết. Ô màu vàng là câu có nhãn ⚠️ (đáp án tô vàng lệch giáo trình hoặc đề có lỗi).</p><div class="qgrid">${qs.map(q=>`<a href="#q${q.n}" data-q="${q.n}" class="${q.f?'w':''}">${q.n}<b>${L[q.a]}</b></a>`).join('')}</div></section>
+ <section class="cpane" data-pane="chitiet" hidden><h2 class="vis">Đáp án chi tiết</h2><p class="muted">Đáp án (phần tô vàng trong file) được tô xanh đậm có dấu ✓. Câu có nhãn ⚠️ là câu mà đáp án tô vàng lệch với giáo trình hoặc đề có lỗi; xem khung vàng dưới câu đó.</p>`+
  qs.map(q=>`<article class="qcard" id="q${q.n}"><div class="qhead"><span class="qn">Câu ${q.n}</span>${q.tf?'<span class="badge">Đúng / Sai</span>':''}${q.f?'<span class="badge w">⚠️ cần hỏi lại</span>':''}</div>
   <h3 class="vis">Câu ${q.n}</h3><div class="stem">${q.s}</div>
   <div class="opts">${q.o.map((o,i)=>`<div class="opt ${i===q.a?'right':''}"><span class="L">${L[i]}</span><span class="tx">${optText(q,i)}</span></div>`).join('')}</div>
-  ${expHTML(q)}${flagHTML(q)}${bgHTML(q)}</article>`).join('')+
- `<h2>Bài tự kiểm tra chương ${C.id}</h2><div class="card"><p style="margin-top:0">Làm thử câu hỏi của chương này theo thứ tự ngẫu nhiên, lựa chọn cũng được đảo. Đáp án chỉ hiện sau khi bạn chọn.</p><div class="row" style="display:flex;gap:8px;flex-wrap:wrap">${[10,20,40].map(n=>`<button class="btn ${n===20?'pri':''}" data-quiz="${C.id}" data-num="${n}">${n===40?'Cả 40 câu':n+' câu'}</button>`).join('')}</div></div>`+
+  ${expHTML(q)}${flagHTML(q)}${bgHTML(q)}</article>`).join('')+`</section>
+ <section class="cpane" data-pane="kiemtra" hidden><h2 class="vis">Tự kiểm tra</h2><div class="card"><p style="margin-top:0">Làm cả ${qs.length} câu của chương này, trộn thứ tự câu hỏi và đảo lựa chọn. Đáp án chỉ hiện sau khi bạn chọn.</p><button class="btn pri" data-quiz="${C.id}" data-num="${qs.length}">Bắt đầu tự kiểm tra (${qs.length} câu)</button></div></section>`+
  navHTML(C,'cau');
 }
+function ctab(name){app.querySelectorAll('.ctabs [data-ctab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.ctab===name?'true':'false'));app.querySelectorAll('.cpane').forEach(p=>p.hidden=p.dataset.pane!==name);}
 function navHTML(C,sec){const p=CH.find(x=>x.id===C.id-1),n=CH.find(x=>x.id===C.id+1);
  return `<div class="navrow">${p?`<button class="btn" data-go="c${p.id}-${sec}">‹ Chương ${p.id}</button>`:'<span></span>'}${n?`<button class="btn" data-go="c${n.id}-${sec}">Chương ${n.id} ›</button>`:'<button class="btn" data-go="luyen">Luyện tập 200 câu ›</button>'}</div>`}
 
@@ -443,8 +449,12 @@ function show(key){
   if(P&&P.i<P.list.length){renderQuiz()}else{P=null;app.innerHTML=setupHTML(key.split(':')[1]);bindSetup()}}
  fillJump();viewer.hidden=false;viewer.scrollTop=0;document.body.style.overflow='hidden';
 }
-function fillJump(){const hs=[...app.querySelectorAll('h2,.ccard h3,.qcard')];
- selJ.innerHTML='<option value="">Đi tới mục ('+hs.length+')</option>'+hs.map((h,i)=>`<option value="${i}">${(h.classList.contains('qcard')?(h.querySelector('.qn').textContent+': '+h.querySelector('.stem').textContent):h.textContent).replace(/\s+/g,' ').trim().slice(0,60)}</option>`).join('');
+function fillJump(){
+ const tabs=[...app.querySelectorAll('.ctabs [data-ctab]')];
+ if(tabs.length){selJ.innerHTML='<option value="">Đi tới mục</option>'+tabs.map(b=>`<option value="${b.dataset.ctab}">${b.textContent}</option>`).join('');
+  selJ.onchange=()=>{const v=selJ.value;selJ.value='';if(!v)return;ctab(v);const t=app.querySelector('.ctabs');if(t)t.scrollIntoView({block:'start'})};return}
+ const hs=[...app.querySelectorAll('h2:not(.vis),.ccard h3')];
+ selJ.innerHTML='<option value="">Đi tới mục'+(hs.length?' ('+hs.length+')':'')+'</option>'+hs.map((h,i)=>`<option value="${i}">${h.textContent.replace(/\s+/g,' ').trim().slice(0,60)}</option>`).join('');
  selJ.onchange=()=>{const h=hs[+selJ.value];selJ.value='';if(h)h.scrollIntoView({block:'start'})};}
 function closeV(){try{HubSearch.reset()}catch(e){}viewer.hidden=true;app.innerHTML='';rendered=null;document.body.style.overflow='';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}homeStat()}
 $('#vclose').onclick=closeV;
@@ -455,7 +465,8 @@ selS.onchange=()=>{if(/^c\d/.test(selL.value))go(selL.value+'-'+selS.value)};
 app.addEventListener('click',e=>{
  const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
  const z=e.target.closest('[data-quiz]');if(z){go('luyen');setTimeout(()=>startQuiz(z.dataset.quiz,+z.dataset.num,true),0);return}
- const a=e.target.closest('a[data-q]');if(a){e.preventDefault();const n=+a.dataset.q,k='c'+qOf(n).c+'-cau';if(rendered!==k)show(k),history.replaceState(null,'','#'+k);const el=document.getElementById('q'+n);if(el)el.scrollIntoView({block:'start'})}
+ const t=e.target.closest('[data-ctab]');if(t){ctab(t.dataset.ctab);return}
+ const a=e.target.closest('a[data-q]');if(a){e.preventDefault();const n=+a.dataset.q,k='c'+qOf(n).c+'-cau';if(rendered!==k)show(k),history.replaceState(null,'','#'+k);ctab('chitiet');const el=document.getElementById('q'+n);if(el)el.scrollIntoView({block:'start'})}
 });
 /* home */
 $('#grid').innerHTML=CH.map(C=>`<article class="lcard"><div class="no">CHƯƠNG ${C.id} · CÂU ${C.qs[0]}–${C.qs[1]}</div><div class="t">${C.title}</div><div class="d">${C.concepts.length} thẻ kiến thức nền · 40 câu có giải thích · giáo trình ${C.pages}</div><div class="row"><button class="btn pri sm" data-open="c${C.id}-nen" data-title="Chương ${C.id}. ${C.title}">Vào học</button><button class="btn sm" data-open2="c${C.id}-the">Thẻ học</button></div></article>`).join('')+
