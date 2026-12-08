@@ -415,7 +415,7 @@ let P=null;
 function stats(){return store.get('shdt-stats',{})}
 function setupHTML(pre){
  const st=stats(),wrong=QS.filter(q=>st[q.n]&&st[q.n].last===0).length,done=QS.filter(q=>st[q.n]).length;
- return `<h1>Luyện tập trộn 200 câu</h1><p class="sub">Câu hỏi và các lựa chọn được đảo ngẫu nhiên mỗi lần làm. Sau khi bạn chọn, các lựa chọn tự xếp về thứ tự A–D chuẩn để đối chiếu với lời giải.</p>
+ return `<h1>Luyện tập trộn 200 câu</h1><p class="sub">Câu hỏi và các lựa chọn được đảo ngẫu nhiên mỗi lần làm, để bạn nhớ nội dung chứ không nhớ vị trí chữ cái.</p>
  <div class="stat"><div><b>${done}</b>/200 câu đã làm</div><div><b>${wrong}</b>câu đang sai</div></div>
  <section class="card setup"><h2 style="margin-top:0">Thiết lập bài luyện</h2>
  <label class="f" for="pScope">Phạm vi</label><select id="pScope"><option value="all">Tất cả 200 câu</option>${CH.map(c=>`<option value="${c.id}" ${pre==c.id?'selected':''}>Chương ${c.id}. ${c.title} (câu ${c.qs[0]}–${c.qs[1]})</option>`).join('')}<option value="wrong">Chỉ các câu đang sai (${wrong})</option><option value="new">Các câu chưa làm (${200-done})</option><option value="warn">Các câu ⚠️ cần hỏi lại (${QS.filter(q=>q.f).length})</option></select>
@@ -444,7 +444,7 @@ function startQuiz(scope,num,shufOpts){
 function quizQ(){
  const n=P.list[P.i],q=qOf(n);
  const chosen=P.ans[n];const done=chosen!==undefined;
- const ord=done?q.o.map((_,i)=>i):P.orders[n],pos={};ord.forEach((orig,d)=>pos[orig]=d);
+ const ord=P.orders[n],pos={};ord.forEach((orig,d)=>pos[orig]=d);
  return `<article class="qcard" id="pq"><div class="qhead"><span class="qn">${P.i+1}/${P.list.length}</span>${q.f&&done?'<span class="badge w">⚠️</span>':''}</div>
  <div class="ql"><div class="stem">${q.s}</div>
  <div class="opts" id="pOpts">${ord.map((orig,d)=>{let cls='';if(done){if(orig===q.a)cls='ok';else if(orig===chosen)cls='no'}

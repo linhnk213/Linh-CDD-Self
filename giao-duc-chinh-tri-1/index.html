@@ -222,7 +222,7 @@ function optOrder(q){const n=q.o.length,id=q.o.map((_,i)=>i);
 function setupTest(c){
  const box=VB.querySelector('#tIn');
  function setup(){
-  box.innerHTML=`<p>Làm toàn bộ ${c.q.length} câu của bài, câu hỏi và các lựa chọn được đảo ngẫu nhiên. Sau khi bạn chọn, các lựa chọn tự xếp về thứ tự A–D chuẩn để đối chiếu với lời giải.</p>
+  box.innerHTML=`<p>Làm toàn bộ ${c.q.length} câu của bài, câu hỏi và các lựa chọn được đảo ngẫu nhiên. Đáp án và lời giải chỉ hiện sau khi bạn chọn.</p>
   <button class="btn pri" type="button" id="tGo">Bắt đầu</button>`;
   box.querySelector('#tGo').onclick=start;
  }
@@ -235,8 +235,8 @@ function setupTest(c){
   box.querySelectorAll('article').forEach(art=>{const q=set[+art.dataset.i];
    art.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
     const j=+b.dataset.j;done++;if(j===q.a)right++;
-    const ob=art.querySelector('.opts');ob.innerHTML=q.o.map((t,k)=>`<button type="button" data-j="${k}" disabled class="${k===q.a?'ok':k===j?'bad':''}"><span class="L">${L[k]}.</span><span>${t}</span></button>`).join('');
-    art.querySelector('.ans').innerHTML=`<div class="exp"><h4>${j===q.a?'Chính xác!':'Chưa đúng – đáp án '+L[q.a]}</h4><p>${q.e}</p></div>${q.f?`<div class="flag"><b>Lưu ý:</b> ${q.f}</div>`:''}`;
+    art.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;const k=+x.dataset.j;if(k===q.a)x.classList.add('ok');else if(k===j)x.classList.add('bad')});
+    art.querySelector('.ans').innerHTML=`<div class="exp"><h4>${j===q.a?'Chính xác!':'Chưa đúng – đáp án '+L[ords[+art.dataset.i].indexOf(q.a)]}</h4><p>${q.e}</p></div>${q.f?`<div class="flag"><b>Lưu ý:</b> ${q.f}</div>`:''}`;
     upd();if(done===n)finish();});});
   function finish(){const p=Math.round(right/n*100);
    const msg=p>=90?'Xuất sắc! Bạn nắm rất chắc bài này.':p>=70?'Tốt lắm! Xem lại vài câu sai là ổn.':p>=50?'Khá rồi, đọc lại phần kiến thức nền của các câu sai nhé.':'Cần ôn thêm: đọc lại lời giải từng câu ở trên rồi làm lại.';
