@@ -4,5 +4,6 @@ Web tự học các môn Cao đẳng Dược của Linh, chạy trên GitHub Pag
 
 - `index.html` – trang chủ, danh sách môn (mảng `SUBJECTS`).
 - `sinh-hoc-di-truyen/` – hub Sinh học và Di truyền (200 câu).
+- `vi-sinh-ky-sinh-trung/` – hub Vi Sinh – Ký Sinh Trùng (bộ câu hỏi bài 4, 6, 7, 8, 10, 11).
 
 Thêm môn mới: tạo thư mục `ten-mon/index.html` và thêm một dòng vào `SUBJECTS` trong `index.html`.
