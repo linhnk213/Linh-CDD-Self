@@ -228,6 +228,31 @@ body{font-size:17px}
 .kn .ans,.kn details>summary{font-size:16px}
 
 @media (max-width:600px){.ctabs{flex-wrap:nowrap;gap:0}.ctabs button{flex:1 1 0;padding:0 4px;font-size:15px;white-space:nowrap}}
+
+/* ---- format đáp án chi tiết giống các môn khác ---- */
+:root{--exp-bg:#e4f2f1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--exp-bg:#15302f}}
+:root[data-theme="dark"]{--exp-bg:#15302f}
+.qc{border-radius:14px;padding:16px}
+.qn{font-size:14.5px}
+.qs{font-size:18.5px;font-weight:600;line-height:1.55;margin:4px 0 12px}
+.op{display:grid;gap:8px}
+.opt{background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-size:17.5px;line-height:1.5;gap:10px;min-height:46px}
+.opt>b{flex:none;width:22px}
+.op .opt.ok{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.ex{background:none;padding:0;margin-top:12px;font-size:17px}
+.exp{border-left:4px solid var(--accent);background:var(--exp-bg);border-radius:0 10px 10px 0;padding:12px 16px}
+.exp p{margin:6px 0}
+.exp .h{font-weight:700;color:var(--accent);font-size:16.5px;letter-spacing:0;margin:0 0 4px;text-transform:none}
+.cpane[data-pane="chitiet"] .exp .da{display:none}
+.exp .da{font-weight:700;font-size:16.5px;color:var(--accent);margin:0 0 6px}
+.exp .da.bad{color:var(--warn-ink)}
+.exp .fm{background:var(--surface)}
+.kn{margin-top:12px}
+.kn>.h{font-weight:700;color:var(--ink);font-size:16.5px;margin:0 0 6px;letter-spacing:0}
+.kn details{border:1px solid var(--line);border-radius:10px;margin:0 0 6px;background:var(--bg)}
+.kn details>summary{font-weight:600;font-size:16.5px;padding:10px 14px}
+.kn .ans{font-size:16.5px;padding:0 14px 10px}
 </style>
 
 </head><body>
@@ -291,10 +316,10 @@ function bchTiles(){
 function bchParts(x){return x.map(function(p){return typeof p==='string'?'<p>'+fx(p)+'</p>':F(p.f);}).join('');}
 function knBlock(t){
   if(!t||!t.length)return '';
-  return '<div class="kn"><div class="h">KIẾN THỨC NỀN (bấm để mở)</div>'+t.map(function(k){var c=KN[k];return '<details><summary>'+c.t+'</summary><div class="ans">'+bchParts(c.x)+'</div></details>';}).join('')+'</div>';
+  return '<div class="kn"><div class="h">Kiến thức nền</div>'+t.map(function(k){var c=KN[k];return '<details><summary>'+c.t+'</summary><div class="ans">'+bchParts(c.x)+'</div></details>';}).join('')+'</div>';
 }
 function exBlock(it){
-  return '<div class="ex"><p class="da">Đáp án: '+it.a+'</p><div class="h">GIẢI THÍCH CHI TIẾT</div>'+(it.y?bchParts(it.y):'')+bchParts(it.x)+knBlock(it.t)+'</div>';
+  return '<div class="ex"><div class="exp"><p class="da">Đáp án: '+it.a+'</p><div class="h">Giải thích chi tiết</div>'+(it.y?bchParts(it.y):'')+bchParts(it.x)+'</div>'+knBlock(it.t)+'</div>';
 }
 function bchQ(it){
   var h='<div class="qc" id="q'+it.n+'"><div class="ql"><span class="qn">Câu '+it.n+'</span><div class="qs">'+fx(it.s)+'</div><div class="op">';
@@ -369,6 +394,7 @@ app.addEventListener('click',function(e){
     var q=b.closest('.qc');if(q.classList.contains('done'))return;
     q.classList.add('done');var a=q.getAttribute('data-a'),L0=b.getAttribute('data-l');
     q.querySelectorAll('button.opt').forEach(function(x){var k=x.getAttribute('data-l');x.disabled=true;if(k===a)x.classList.add('ok');else if(k===L0)x.classList.add('no');});
+    var da=q.querySelector('.da');if(da){da.textContent=L0===a?'Chính xác!':'Chưa đúng – đáp án '+a;da.classList.toggle('bad',L0!==a);}
     QZ.done++;if(L0===a)QZ.ok++;quizScore();return;
   }
   var ct=b.getAttribute('data-ctab');if(ct){hubTab(ct);return;}
