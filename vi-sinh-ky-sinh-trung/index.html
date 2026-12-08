@@ -177,17 +177,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!V.hidden)$('#vClos
 
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function setupTest(c){
- const box=VB.querySelector('#tIn');let size=10;
+ const box=VB.querySelector('#tIn');
  function setup(){
-  const opts=[10,20,'all'];
-  box.innerHTML=`<p>Câu hỏi lấy ngẫu nhiên trong bài này. Đáp án và lời giải chỉ hiện sau khi bạn chọn.</p>
-  <div class="chips">${opts.map(o=>`<button class="chip" type="button" data-s="${o}" aria-pressed="${String(o)===String(size)}">${o==='all'?'Tất cả ('+c.q.length+')':o+' câu'}</button>`).join('')}</div>
+  box.innerHTML=`<p>Làm toàn bộ ${c.q.length} câu của bài, thứ tự ngẫu nhiên. Đáp án và lời giải chỉ hiện sau khi bạn chọn.</p>
   <button class="btn pri" type="button" id="tGo">Bắt đầu</button>`;
-  box.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{size=b.dataset.s==='all'?'all':+b.dataset.s;setup()});
   box.querySelector('#tGo').onclick=start;
  }
  function start(){
-  const n=size==='all'?c.q.length:Math.min(size,c.q.length);
+  const n=c.q.length;
   const set=shuffle(c.q).slice(0,n);let done=0,right=0;
   box.innerHTML=`<div class="score" id="tSc"></div>`+set.map((q,i)=>`<article class="qcard" data-i="${i}"><div class="qhead"><span class="n">${i+1}/${n}</span><span>${q.id}</span></div><p class="stem">${q.s}</p><div class="opts">${q.o.map((t,j)=>`<button type="button" data-j="${j}"><span class="L">${L[j]}.</span><span>${t}</span></button>`).join('')}</div><div class="ans"></div></article>`).join('')+`<div id="tEnd"></div>`;
   const sc=box.querySelector('#tSc');
