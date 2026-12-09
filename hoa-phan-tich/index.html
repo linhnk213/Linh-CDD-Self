@@ -3,6 +3,75 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hoá phân tích – Bộ câu hỏi ôn tập (Chương 1–6)</title>
 <style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* ---- làm bài kiểu đề thi ---- */
+.xm{--xp:var(--pri,var(--accent,#13704f));--xpbg:var(--pribg,var(--fm-bg,#e5f3ec));--xcard:var(--card,var(--surface,#fff));--xink:var(--ink,#16211b);--xmute:var(--mute,var(--muted,#5d6b63));--xline:var(--line,#dde5df);--xok:var(--ok,#167a4a);--xokbg:var(--okbg,var(--ok-bg,#e3f4ea));--xbad:var(--bad,var(--warn-ink,#b3261e));--xbadbg:var(--badbg,var(--warn-bg,#fdecea));--xwarnbg:var(--warnbg,var(--eg-bg,#fff4d6));--xwarn:var(--warn,#8a5a00);scroll-margin-top:var(--xtop,120px)}
+.xintro{color:var(--xmute);margin:0 0 14px;font-size:16.5px}
+.xwrap{display:block}
+.xq{background:var(--xcard);border:1px solid var(--xline);border-radius:16px;padding:16px 18px;margin-bottom:14px;scroll-margin-top:var(--xtop,120px)}
+.xhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.xn{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border-radius:999px;background:var(--xp);color:#fff;font-weight:700;font-size:15.5px}
+.xbadge{font-size:14px;font-weight:700;padding:2px 10px;border-radius:999px}
+.xbadge.ok{background:var(--xokbg);color:var(--xok)}.xbadge.bad{background:var(--xbadbg);color:var(--xbad)}.xbadge.skip{background:var(--xline);color:var(--xmute)}.xbadge.warn{background:var(--xwarnbg);color:var(--xwarn)}
+.xctx{background:var(--xwarnbg);border-radius:10px;padding:8px 12px;margin-bottom:8px;font-size:16.5px}
+.xstem{font-weight:700;font-size:18.5px;line-height:1.5;margin-bottom:10px}
+.xops{display:flex;flex-direction:column;gap:8px}
+.xopt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--xline);background:var(--xcard);color:var(--xink);border-radius:10px;padding:10px 12px;font-weight:500;font-size:17.5px;line-height:1.45;font-family:inherit;cursor:pointer}
+.xopt:disabled{cursor:default}
+.xopt .xL{flex:none;font-weight:700;min-width:22px}
+.xopt .xt{flex:1}
+.xopt.sel{border-color:var(--xp);background:var(--xpbg);box-shadow:inset 0 0 0 1px var(--xp)}
+.xopt.sel .xL{color:var(--xp)}
+.xopt.ok{background:var(--xok);border-color:var(--xok);color:#fff}
+.xopt.ok::after{content:"✓";font-weight:800;margin-left:auto}
+.xopt.no{background:var(--xbadbg);border-color:var(--xbad)}
+.xopt.no .xL{color:var(--xbad)}
+.xexp{margin-top:12px;border-left:4px solid var(--xok);background:var(--xokbg);border-radius:10px;padding:10px 14px;font-size:17px}
+.xexp.bad{border-left-color:var(--xbad);background:var(--xpbg)}
+.xexp .xh{font-weight:700;margin-bottom:4px;color:var(--xok)}
+.xexp.bad .xh{color:var(--xbad)}
+.xexp p{margin:4px 0}
+.xend{display:flex;justify-content:center;margin:18px 0 8px}
+.xres{background:var(--xcard);border:1px solid var(--xline);border-radius:16px;padding:18px;margin-bottom:16px;text-align:center}
+.xbig{font-size:50px;font-weight:700;color:var(--xp);line-height:1.1}
+.xmute{color:var(--xmute);font-size:15px}
+.xacts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.xbtn{font-weight:600;font-size:16.5px;font-family:inherit;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--xline);background:var(--xcard);color:var(--xink);cursor:pointer}
+.xbtn.pri{background:var(--xp);border-color:var(--xp);color:#fff}
+.xbtn.sm{min-height:38px;font-size:15.5px;padding:0 12px}
+.xpanel{background:var(--xcard);border:1px solid var(--xline);border-radius:14px;padding:12px;color:var(--xink)}
+.xbar{display:flex;align-items:center;gap:8px}.xbar .xsum{flex:1}
+.xsum{font-size:16px}.xsum b{color:var(--xp);font-size:18px}.xsum b.r{color:var(--xbad)}.xsum b.s{color:var(--xmute)}
+.xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:5px;margin:10px 0 8px;max-height:52vh;overflow-y:auto;padding:2px}
+.xc{display:inline-flex;align-items:center;justify-content:center;height:34px;min-width:0;border-radius:8px;border:1.5px solid var(--xline);background:var(--xcard);color:var(--xink);font-weight:600;font-size:14px;font-family:inherit;cursor:pointer;padding:0}
+.xc.done{background:var(--xp);border-color:var(--xp);color:#fff}
+.xc.ok{background:var(--xok);border-color:var(--xok);color:#fff}
+.xc.bad{background:var(--xbad);border-color:var(--xbad);color:#fff}
+.xc.skip{border-style:dashed;color:var(--xmute)}
+.xleg{display:flex;gap:12px;flex-wrap:wrap;font-size:13.5px;color:var(--xmute)}
+.xleg span{display:inline-flex;align-items:center;gap:5px}.xleg i.xc{width:14px;height:14px;border-radius:4px;cursor:default}
+.xwarn{color:var(--xbad);font-size:15px;margin:8px 0 0}.xwarn:empty{display:none}
+.xsubmit{width:100%;margin-top:10px}
+@media (min-width:900px){
+ .xwrap{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:24px;align-items:start}
+ .xpanel{position:sticky;top:var(--xtop,120px)}
+ .xbar .xtog,.xbar [data-x=submit]{display:none}
+}
+@media (max-width:899px){
+ .xpanel{position:fixed;left:0;right:0;bottom:0;z-index:30;border-radius:16px 16px 0 0;border-bottom:0;box-shadow:0 -8px 20px -12px rgba(0,0,0,.45);padding:10px max(14px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px))}
+ .xpanel .xbody{display:none}.xpanel.open .xbody{display:block}
+ .xpanel .xsubmit{display:none}
+ .xgrid{max-height:40vh}
+ .xbar{padding-right:56px}
+ .xlist{padding-bottom:70px}
+}
+.xstat{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.xstat div{background:var(--xcard);border:1px solid var(--xline);border-radius:12px;padding:8px 12px;font-size:15.5px;color:var(--xmute)}
+.xstat b{color:var(--xink);font-size:20px;margin-right:4px}
+.xf{display:block;font-weight:600;margin:12px 0 6px}
+.xsel{width:100%;min-height:44px;border-radius:10px;border:1.5px solid var(--xline);padding:0 10px;background:var(--xcard);color:var(--xink);font-size:17px;font-family:inherit}
+.xtgl{display:flex;align-items:center;gap:10px;margin-top:12px}.xtgl input{width:22px;height:22px;accent-color:var(--xp)}
+.xnote{font-size:15px;color:var(--xmute);margin:8px 0 0;font-style:italic}
+.xm{--xtop:120px}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
 <style>
@@ -263,6 +332,111 @@ var BCH=[[{"n":1,"s":"Hóa phân tích là môn khoa học chuyên nghiên cứu
 var KN={"hpt":{"t":"Hoá phân tích là gì?","x":["Hoá phân tích là môn học trả lời 2 câu hỏi về một mẫu vật (viên thuốc, nước uống, dịch truyền…): <b>“Trong mẫu có chất gì?”<\/b> và <b>“Mỗi chất có bao nhiêu?”<\/b>.","Ví dụ dễ hình dung: một viên paracetamol ghi 500 mg. Người kiểm nghiệm phải chứng minh viên đó đúng là có paracetamol (câu hỏi “có gì”) và có đúng khoảng 500 mg (câu hỏi “bao nhiêu”)."]},"dtdl":{"t":"Định tính, định lượng, cấu trúc","x":["<b>Định tính<\/b> = tìm xem “có chất gì” (có hay không có). Ví dụ nhỏ thuốc thử vào, thấy kết tủa trắng thì biết có ion bạc.","<b>Định lượng<\/b> = đo “có bao nhiêu” (ra một con số: gam, %, nồng độ).","<b>Cấu trúc<\/b> = các nguyên tử trong phân tử sắp xếp ra sao (dùng máy phổ IR, NMR, MS)."]},"pp":{"t":"Hai nhóm phương pháp phân tích","x":["<b>Phương pháp hoá học<\/b>: cho mẫu phản ứng với hoá chất (thuốc thử) rồi quan sát hoặc đo. Dụng cụ đơn giản, rẻ, nhưng chậm, độ nhạy không cao. Gồm định tính (khô, dung dịch) và định lượng (khối lượng = cân; thể tích = chuẩn độ).","<b>Phương pháp vật lý – hoá lý<\/b> (phương pháp dụng cụ): dùng máy đo một tính chất vật lý liên quan đến chất (hấp thụ ánh sáng, góc quay cực, dòng điện…). Gồm 3 nhóm: quang học, tách (sắc ký), điện hoá. Nhanh, nhạy, chính xác nhưng máy đắt."]},"kl":{"t":"Phương pháp khối lượng (phương pháp cân)","x":["Ý tưởng: biến chất cần tìm thành một chất rắn tinh khiết, đem <b>cân<\/b> bằng cân phân tích, rồi tính ngược ra lượng chất cần tìm.","Có 2 kiểu: <b>kết tủa<\/b> (thêm thuốc thử cho chất cần tìm đóng thành cục rắn không tan, lọc, sấy/nung, cân) và <b>bay hơi<\/b> (làm chất cần tìm bay đi, cân phần mất đi hoặc phần hơi bị giữ lại)."]},"bh":{"t":"Phương pháp bay hơi","x":["<b>Bay hơi bằng nhiệt<\/b>: sấy mẫu cho nước (hoặc chất dễ bay hơi) bay hết. Cân mẫu trước khi sấy (a) và sau khi sấy (b); hiệu a − b là lượng chất đã bay đi. Dùng đo <b>độ ẩm<\/b>, nước kết tinh.","<b>Bay hơi bằng thuốc thử<\/b>: thêm hoá chất (dư) để chất cần tìm biến thành khí; khí được hút vào một bình chứa chất hấp thụ. Bình nặng thêm bao nhiêu (m<sub>2<\/sub> − m<sub>1<\/sub>) thì đó chính là lượng khí.","“Sấy đến khối lượng không đổi” nghĩa là sấy, để nguội, cân; lặp lại tới khi hai lần cân liên tiếp gần như bằng nhau, chứng tỏ chất bay hơi đã hết."]},"F":{"t":"Dạng tủa, dạng cân và hệ số chuyển F","x":["<b>Dạng tủa<\/b>: chất rắn vừa kết tủa ra (ví dụ Fe(OH)<sub>3<\/sub>). <b>Dạng cân<\/b>: chất thật sự đem cân sau khi nung (ví dụ Fe<sub>2<\/sub>O<sub>3<\/sub>). Ta cân dạng cân nhưng cần biết lượng chất khác (ví dụ Fe), nên phải đổi.","<b>Hệ số chuyển F<\/b> = số gam chất cần tìm có trong 1 gam dạng cân. Tính bằng khối lượng mol:",{"f":["F = {{x × M<sub>cần tìm<\/sub>|M<sub>dạng cân<\/sub>}}"]},"x là số nguyên tử (hoặc nhóm) chất cần tìm có trong 1 phân tử dạng cân.","Ví dụ Fe trong Fe<sub>2<\/sub>O<sub>3<\/sub>: 1 phân tử Fe<sub>2<\/sub>O<sub>3<\/sub> (M = 160) chứa 2 Fe (2 × 56 = 112) nên F = {{112|160}} = 0,7.","Hàm lượng % (P) khi cân được b gam dạng cân từ a gam mẫu:",{"f":["P = {{F × b|a}} × 100"]}]},"mol":{"t":"Nguyên tử khối, khối lượng mol M và mol","x":["Mỗi nguyên tố có một <b>nguyên tử khối<\/b> (đề thường cho): H = 1, C = 12, N = 14, O = 16, Na = 23, Mg = 24, S = 32, Cl = 35,5, K = 39, Ca = 40, Fe = 56, Ag = 108, Ba = 137.","<b>Khối lượng mol M<\/b> của một chất = cộng nguyên tử khối của mọi nguyên tử trong công thức. Ví dụ NaOH: 23 + 16 + 1 = 40 g/mol; H<sub>2<\/sub>SO<sub>4<\/sub>: 2×1 + 32 + 4×16 = 98 g/mol. Chỉ số nhỏ phía dưới (như H<sub>2<\/sub>) cho biết có mấy nguyên tử.","<b>Mol<\/b> là đơn vị “đếm” lượng chất: n = {{m|M}}. Ví dụ 40 g NaOH là 1 mol, 4 g NaOH là 0,1 mol."]},"dd":{"t":"Dung dịch và các loại nồng độ phần trăm","x":["<b>Dung dịch<\/b> = chất tan hoà vào dung môi (thường là nước). Nước muối: muối là chất tan, nước là dung môi.","<b>Nồng độ<\/b> cho biết “trong một lượng dung dịch có bao nhiêu chất tan”. Ba kiểu phần trăm, khác nhau ở đơn vị đo:","<b>C% (kl/kl)<\/b>: số gam chất tan trong 100 <b>gam<\/b> dung dịch (hay ghi trên chai hoá chất đặc, ví dụ HCl 37%).","<b>C% (kl/tt)<\/b>: số gam chất tan trong 100 <b>ml<\/b> dung dịch (hay dùng cho thuốc, ví dụ NaCl 0,9%).","<b>C% (tt/tt)<\/b>: số ml chất tan trong 100 ml dung dịch (dùng cho chất lỏng như cồn; cồn 70° = 70 ml ethanol trong 100 ml).","Lưu ý: “100 g dung dịch” khác “100 g nước”: dung dịch đã gồm cả chất tan."]},"d":{"t":"Khối lượng riêng d","x":["<b>d<\/b> (g/ml) cho biết 1 ml dung dịch nặng bao nhiêu gam. Nó giúp đổi qua lại giữa thể tích và khối lượng:",{"f":["m<sub>dd<\/sub> = V × d"]},"Nước có d = 1, nên với dung dịch loãng thì 100 ml ≈ 100 g; dung dịch đặc thì không (HCl 37% có d = 1,19, tức 100 ml nặng 119 g)."]},"E":{"t":"Đương lượng gam E (rất hay thi)","x":["Khi hai chất phản ứng, chúng “đổi” cho nhau từng đơn vị nhỏ: 1 ion H⁺, hoặc 1 nhóm OH⁻, hoặc 1 electron. <b>Đương lượng gam E<\/b> là số gam chất ứng với đúng 1 đơn vị trao đổi đó:",{"f":["E = {{M|n}}"]},"<b>n<\/b> là số đơn vị mà <b>một phân tử<\/b> chất trao đổi <b>trong phản ứng đang xét<\/b>:","• Acid: số H⁺ thực sự nhường (HCl: 1; H<sub>2<\/sub>SO<sub>4<\/sub>: 2).","• Base: số OH⁻ thực sự dùng (NaOH: 1; Ba(OH)<sub>2<\/sub>: 2).","• Muối: tổng điện tích ion kim loại tham gia (Na<sub>2<\/sub>CO<sub>3<\/sub> → CO<sub>2<\/sub>: 2).","• Chất oxy hoá – khử: số electron nhận hoặc nhường (KMnO<sub>4<\/sub> trong acid: 5).","Vì n phụ thuộc phản ứng, cùng một chất có thể có E khác nhau ở hai phản ứng khác nhau."]},"N":{"t":"Nồng độ mol C<sub>M<\/sub>, nồng độ đương lượng C<sub>N<\/sub> và định luật đương lượng","x":["<b>C<sub>M<\/sub><\/b> (M, mol/l): số mol chất tan trong 1 lít dung dịch. <b>C<sub>N<\/sub><\/b> (N): số đương lượng gam chất tan trong 1 lít; C<sub>N<\/sub> = C<sub>M<\/sub> × n.",{"f":["C<sub>N<\/sub> = {{m|E × V<sub>(ml)<\/sub>}} × 1000"]},"Đổi ngược để tìm khối lượng cần cân khi pha:",{"f":["m = {{C<sub>N<\/sub> × E × V<sub>(ml)<\/sub>|1000}}"]},"<b>Định luật đương lượng<\/b>: hai chất phản ứng vừa đủ khi số đương lượng của chúng bằng nhau. Số mili đương lượng = N × V(ml), nên:",{"f":["N<sub>1<\/sub> × V<sub>1<\/sub> = N<sub>2<\/sub> × V<sub>2<\/sub>"]},"Công thức này dùng cho cả <b>chuẩn độ<\/b> (hai chất phản ứng) và <b>pha loãng<\/b> (lượng chất tan không đổi khi thêm nước)."]},"T":{"t":"Độ chuẩn T","x":["<b>T<\/b> (g/ml) = số gam chất tan có trong 1 ml dung dịch. Nhân 1000 sẽ ra g/l.","<b>T<sub>A/B<\/sub><\/b> (độ chuẩn theo chất cần xác định) = số gam chất B phản ứng vừa đủ với 1 ml dung dịch A:",{"f":["T<sub>A/B<\/sub> = {{N<sub>A<\/sub> × E<sub>B<\/sub>|1000}}"]}]},"cd":{"t":"Chuẩn độ là gì? Các từ hay gặp","x":["<b>Chuẩn độ<\/b>: cho từ từ một dung dịch đã biết chính xác nồng độ (<b>dung dịch chuẩn<\/b>, đựng trong <b>buret<\/b> – ống thuỷ tinh dài có vạch) vào dung dịch mẫu (trong <b>bình nón<\/b>) cho tới khi phản ứng vừa đủ. Đọc thể tích đã dùng trên buret rồi tính ra lượng chất trong mẫu.","<b>Điểm tương đương<\/b>: lúc lượng thuốc thử thêm vào vừa đủ phản ứng hết chất cần tìm (trên lý thuyết).","<b>Chất chỉ thị<\/b>: chất thêm vài giọt vào bình nón, đổi màu khi gần điểm tương đương để ta biết lúc dừng.","<b>Điểm kết thúc<\/b>: lúc chỉ thị đổi màu và ta dừng. Nó thường lệch rất ít so với điểm tương đương; độ lệch này là <b>sai số chỉ thị<\/b>.","<b>Bình định mức<\/b>: bình cổ hẹp có 1 vạch, dùng pha dung dịch đúng thể tích (ví dụ 100 ml). <b>Pipet<\/b>: ống hút đúng một thể tích chính xác."]},"cach":{"t":"Bốn cách chuẩn độ","x":["<b>Trực tiếp<\/b>: nhỏ thẳng dung dịch chuẩn vào chất cần tìm đến khi vừa đủ. Hình dung: rót nước vào cốc đến vạch.","<b>Thừa trừ (chuẩn độ ngược)<\/b>: cho <b>dư<\/b> một lượng thuốc thử đã biết chính xác, đợi phản ứng xong, rồi chuẩn độ phần thuốc thử <b>còn thừa<\/b>. Lượng đã phản ứng = lượng cho vào − lượng thừa. Dấu hiệu nhận ra: đề ghi “thêm … dư” hoặc “định lượng lượng … dư/thừa”.","<b>Thế (thay thế)<\/b>: chất cần tìm không chuẩn độ thẳng được, nên cho nó phản ứng với một thuốc thử dư để <b>sinh ra<\/b> một chất khác với lượng tương đương, rồi chuẩn độ chất mới sinh ra. Ví dụ KMnO<sub>4<\/sub> + KI dư sinh ra I<sub>2<\/sub>, rồi chuẩn độ I<sub>2<\/sub>.","<b>Phân đoạn<\/b>: trong cùng một mẫu có 2 chất, chuẩn độ lần lượt từng chất bằng cách đổi điều kiện (pH), ghi 2 thể tích V<sub>1<\/sub>, V<sub>2<\/sub>.","Việc pha loãng mẫu trước khi chuẩn độ không làm thay đổi tên cách chuẩn độ."]},"K":{"t":"Dung dịch chuẩn và hệ số hiệu chỉnh K","x":["Dung dịch chuẩn có 3 cách pha: dùng <b>ống chuẩn<\/b> (ống chứa sẵn đúng lượng hoá chất, đổ hết vào bình định mức 1000 ml, thêm nước tới vạch); cân <b>hoá chất tinh khiết<\/b>; hoặc <b>pha gần đúng<\/b> rồi xác định lại nồng độ (với chất không tinh khiết, hút ẩm như NaOH).","<b>Hệ số hiệu chỉnh K<\/b> = nồng độ thực / nồng độ ghi trên nhãn. K = 1 là pha đúng; K &gt; 1 là đặc hơn; K &lt; 1 là loãng hơn.",{"f":["N<sub>thực<\/sub> = K × N<sub>lý thuyết<\/sub>"]},"Xác định K bằng dung dịch chuẩn (V<sub>0<\/sub> ml, hệ số K<sub>0<\/sub>) tốn V ml dung dịch cần xác định:",{"f":["K = {{V<sub>0<\/sub>|V}} × K<sub>0<\/sub>"]},"Xác định K bằng a gam hoá chất tinh khiết, tốn V ml, T là độ chuẩn lý thuyết:",{"f":["K = {{a|V × T}}"]},"Điều chỉnh về đúng nồng độ: nếu K &gt; 1 thêm nước V<sub>H2O<\/sub> = (K − 1) × V<sub>đc<\/sub>; nếu K &lt; 1 thêm hoá chất."]},"ct":{"t":"Công thức tính hàm lượng trong chuẩn độ (đọc từng ký hiệu)","x":["Công thức gốc: lượng chất (gam) trong phần đem chuẩn độ = {{N × V<sub>chuẩn độ<\/sub> × E|1000}}. Từ đó suy ra % bằng cách “phóng to” về cả mẫu:",{"f":["C% = {{N<sub>2<\/sub> × V<sub>2<\/sub> × E × V<sub>đm<\/sub>|a × 10 × V<sub>1<\/sub>}}"]},"<b>N<sub>2<\/sub>, V<sub>2<\/sub><\/b>: nồng độ (đã nhân K) và số ml dung dịch chuẩn đọc trên buret. <b>E<\/b>: đương lượng gam của chất cần tìm.","<b>a<\/b>: số gam mẫu đã cân (mẫu rắn) → ra % khối lượng. <b>V<\/b>: số ml mẫu lỏng đã lấy → ra % (g/100 ml).","<b>V<sub>đm<\/sub><\/b>: thể tích bình định mức nếu có pha loãng; <b>V<sub>1<\/sub><\/b>: số ml lấy từ bình đó ra đem chuẩn độ. Nếu không pha loãng thì bỏ cặp {{V<sub>đm<\/sub>|V<sub>1<\/sub>}}.","Thừa trừ: thay N<sub>2<\/sub>V<sub>2<\/sub> bằng (N<sub>2<\/sub>V<sub>2<\/sub> − N<sub>3<\/sub>V<sub>3<\/sub>) = lượng cho vào trừ lượng thừa.","Số 10 ở mẫu số đến từ {{100|1000}}: nhân 100 để ra phần trăm, chia 1000 để đổi ml ra lít."]},"ab":{"t":"Acid, base và phản ứng trung hoà","x":["<b>Acid<\/b> là chất cho được H⁺ (proton), ví dụ HCl, CH<sub>3<\/sub>COOH. <b>Base<\/b> là chất nhận H⁺, ví dụ NaOH (qua OH⁻), NH<sub>3<\/sub>, Na<sub>2<\/sub>CO<sub>3<\/sub>.","<b>Mạnh<\/b> nghĩa là tan vào nước thì tách ra (phân ly) gần như hoàn toàn (HCl, H<sub>2<\/sub>SO<sub>4<\/sub>, NaOH). <b>Yếu<\/b> là chỉ phân ly một phần (CH<sub>3<\/sub>COOH, NH<sub>3<\/sub>).","<b>Phản ứng trung hoà<\/b>: H⁺ + OH⁻ → H<sub>2<\/sub>O; acid + base → muối + nước. Phương pháp chuẩn độ acid – base dựa trên phản ứng này.","<b>Muối có tính acid<\/b>: muối của base yếu với acid mạnh (NH<sub>4<\/sub>Cl, novocain hydroclorid, atropin sulfat). <b>Muối có tính base<\/b>: muối của acid yếu với base mạnh (Na<sub>2<\/sub>CO<sub>3<\/sub>, CH<sub>3<\/sub>COONa, K<sub>3<\/sub>PO<sub>4<\/sub>). Muối của acid mạnh + base mạnh (NaCl, KCl) thì trung tính."]},"pH":{"t":"pH là gì và cách tính","x":["<b>pH<\/b> là thang đo độ chua: pH &lt; 7 là acid, pH = 7 trung tính, pH &gt; 7 là base. Công thức:",{"f":["pH = −lg[H⁺]","pOH = −lg[OH⁻]","pH + pOH = 14"]},"[H⁺] là nồng độ mol của ion H⁺. Ví dụ [H⁺] = 0,1 = 10<sup>−1<\/sup> thì pH = 1; [H⁺] = 10<sup>−3<\/sup> thì pH = 3.","Acid mạnh: [H⁺] = nồng độ × số H. Base mạnh: [OH⁻] = nồng độ × số OH.","Acid yếu: pH = {{1|2}}(pK<sub>a<\/sub> − lg C). Base yếu: pOH = {{1|2}}(pK<sub>b<\/sub> − lg C). Đệm: pH = pK<sub>a<\/sub> + lg{{C<sub>muối<\/sub>|C<sub>acid<\/sub>}}.","(pK = −lg K; K<sub>a<\/sub>, K<sub>b<\/sub> cho biết acid/base yếu phân ly mạnh hay yếu.)"]},"ct_ab":{"t":"Chất chỉ thị acid – base","x":["Chỉ thị là chất có màu thay đổi theo pH. Mỗi chỉ thị có một <b>khoảng đổi màu<\/b>:","• <b>Phenolphtalein<\/b>: pH 8–10, không màu → hồng (vùng base).","• <b>Methyl đỏ<\/b>: pH 4,2–6,2, đỏ → vàng.","• <b>Methyl da cam<\/b>: pH 3,1–4,4, đỏ → vàng (vùng acid).","Gần điểm tương đương pH thay đổi đột ngột (<b>bước nhảy pH<\/b>). Chọn chỉ thị có khoảng đổi màu nằm trong bước nhảy:","• Acid mạnh ↔ base mạnh: bước nhảy rộng (4–10), dùng được cả 3.","• Acid yếu chuẩn bằng base mạnh: pH tương đương &gt; 7 → phenolphtalein.","• Base yếu (hoặc muối có tính base) chuẩn bằng acid mạnh: pH tương đương &lt; 7 → methyl đỏ hoặc methyl da cam."]},"ss":{"t":"Sai số chỉ thị","x":["Khi chỉ thị đổi màu ở pH (gọi là <b>pT<\/b>) khác pH tương đương, ta dừng hơi sớm hoặc hơi muộn, còn dư một ít acid hoặc base:","• Dư acid mạnh → <b>sai số hydro<\/b>; dư base mạnh → <b>sai số hydroxyl<\/b> (tính theo [H⁺] = 10<sup>−pT<\/sup> hoặc [OH⁻] = 10<sup>−(14 − pT)<\/sup>).","• Còn acid yếu chưa chuẩn độ → <b>sai số acid<\/b>; còn base yếu → <b>sai số base<\/b> (tính theo pK<sub>A<\/sub>, pK<sub>B<\/sub>).","Sai số nhỏ (khoảng 0,1% trở xuống) thì chỉ thị dùng được; sai số lớn thì phải đổi chỉ thị."]},"phuc":{"t":"Phức chất, EDTA và chuẩn độ complexon","x":["<b>Phức chất<\/b>: một ion kim loại ở giữa “ôm” lấy nhiều phân tử/ion khác (gọi là phối tử) tạo thành một khối bền, ít phân ly. Ví dụ Fe²⁺ + 6CN⁻ → [Fe(CN)<sub>6<\/sub>]⁴⁻. Phần trong ngoặc vuông là <b>cầu nội<\/b>, ion bên ngoài là <b>cầu ngoại<\/b>.","<b>Hằng số bền β<\/b>: càng lớn thì phức càng bền. β = {{[phức]|[ion kim loại][phối tử]<sup>số phối tử<\/sup>}}.","<b>EDTA<\/b> là thuốc thử hữu cơ ôm được hầu hết ion kim loại theo tỉ lệ <b>1 : 1<\/b> (1 mol EDTA với 1 mol kim loại). Complexon I = NTA, complexon II = EDTA (dạng acid H<sub>4<\/sub>Y), complexon III = muối Na<sub>2<\/sub>H<sub>2<\/sub>Y (dạng hay dùng nhất).","Trong nước EDTA tồn tại ở nhiều dạng tuỳ pH: pH 4–6 là H<sub>2<\/sub>Y²⁻, pH 7–10 là HY³⁻."]},"ctkl":{"t":"Chỉ thị màu kim loại và độ cứng nước","x":["Chỉ thị kim loại tạo phức có màu với ion kim loại; màu phức khác màu chỉ thị tự do. Lúc đầu kim loại còn nhiều nên dung dịch mang màu phức; khi EDTA “cướp” hết kim loại thì chỉ thị được thả ra, đổi sang màu tự do: đó là điểm kết thúc.","• <b>ET-00<\/b> (đen eriocrom T), pH 7–10 (đệm amoniac): phức với Mg²⁺/Zn²⁺ màu đỏ → chỉ thị tự do màu <b>xanh<\/b>.","• <b>Murexid<\/b>, môi trường kiềm mạnh (thêm NaOH): phức với Ca²⁺ màu đỏ → tự do màu <b>tím<\/b>.","<b>Độ cứng nước<\/b> = lượng Ca²⁺ + Mg²⁺. <b>1 độ Đức<\/b> = 1 g CaO trong 100 lít nước (= 1 mg CaO trong 100 ml). Thang: &lt; 4° rất mềm, 4–8° mềm, 8–16° vừa, 16–24° cứng. KCN được thêm làm “chất che” giữ các kim loại nặng lại."]},"oxh":{"t":"Oxy hoá – khử, số oxy hoá, electron","x":["Phản ứng oxy hoá – khử là phản ứng có <b>trao đổi electron<\/b> (e⁻).","<b>Chất khử<\/b> = chất nhường electron → số oxy hoá <b>tăng<\/b> → nó “bị oxy hoá”.","<b>Chất oxy hoá<\/b> = chất nhận electron → số oxy hoá <b>giảm<\/b> → nó “bị khử”.","Mẹo nhớ: “khử cho, o nhận” (chất khử cho e, chất oxy hoá nhận e).","<b>Cách tính số oxy hoá<\/b>: O thường là −2, H là +1, K/Na là +1; tổng số oxy hoá trong phân tử bằng 0, trong ion bằng điện tích ion. Ví dụ Mn trong KMnO<sub>4<\/sub>: (+1) + x + 4(−2) = 0 → x = +7. C trong C<sub>2<\/sub>O<sub>4<\/sub>²⁻: 2x + 4(−2) = −2 → x = +3."]},"kmn":{"t":"Phương pháp permanganat (KMnO<sub>4<\/sub>)","x":["KMnO<sub>4<\/sub> là chất oxy hoá mạnh, màu tím. Trong môi trường <b>H<sub>2<\/sub>SO<sub>4<\/sub><\/b>, Mn từ +7 xuống Mn²⁺ (+2), nhận <b>5 e<\/b>, nên E = {{M|5}}.","Dùng H<sub>2<\/sub>SO<sub>4<\/sub> vì HCl, HBr bị KMnO<sub>4<\/sub> oxy hoá còn HNO<sub>3<\/sub> tự nó là chất oxy hoá, đều gây sai số.","KMnO<sub>4<\/sub> <b>tự chỉ thị<\/b>: khi đã phản ứng hết chất khử, 1 giọt KMnO<sub>4<\/sub> thừa làm dung dịch hồng nhạt.","Hay định lượng: H<sub>2<\/sub>O<sub>2<\/sub> (nhường 2 e, E = 17), acid oxalic H<sub>2<\/sub>C<sub>2<\/sub>O<sub>4<\/sub> (nhường 2 e), Fe²⁺ (nhường 1 e)."]},"iod":{"t":"Phương pháp iod – thiosulfat","x":["I<sub>2<\/sub> là chất oxy hoá yếu: I<sub>2<\/sub> + 2e → 2I⁻. Natri thiosulfat Na<sub>2<\/sub>S<sub>2<\/sub>O<sub>3<\/sub> là chất khử dùng để chuẩn độ I<sub>2<\/sub>:",{"f":["I<sub>2<\/sub> + 2Na<sub>2<\/sub>S<sub>2<\/sub>O<sub>3<\/sub> → 2NaI + Na<sub>2<\/sub>S<sub>4<\/sub>O<sub>6<\/sub>"]},"<b>Hồ tinh bột<\/b> gặp I<sub>2<\/sub> cho màu xanh tím. Nó được cho vào <b>gần cuối<\/b> (khi dung dịch nhạt màu vàng rơm), điểm kết thúc là lúc màu xanh biến mất (hoặc xuất hiện, khi nhỏ I<sub>2<\/sub>).","Các kiểu dùng: chuẩn độ <b>trực tiếp<\/b> chất khử bằng I<sub>2<\/sub> (vitamin C, thiosulfat); chất oxy hoá (KMnO<sub>4<\/sub>, Cu²⁺, KIO<sub>3<\/sub>) cho tác dụng với <b>KI dư<\/b> sinh I<sub>2<\/sub> rồi chuẩn độ I<sub>2<\/sub> (<b>chuẩn độ thế<\/b>); chất khử phản ứng chậm (glucose, formaldehyd) cho I<sub>2<\/sub> <b>dư<\/b> rồi chuẩn độ I<sub>2<\/sub> thừa (<b>thừa trừ<\/b>). Môi trường gần trung tính hoặc acid yếu."]},"nernst":{"t":"Thế oxy hoá – khử (phương trình Nernst)","x":["Mỗi cặp oxy hoá/khử (ví dụ Fe³⁺/Fe²⁺) có một “thế” E đo bằng volt, cho biết cặp đó oxy hoá mạnh hay yếu. E° là thế chuẩn (đề cho).",{"f":["E = E° + {{0,059|n}} lg {{[dạng oxy hoá]|[dạng khử]}}"]},"n là số electron trao đổi trong cặp. Khi nồng độ hai dạng bằng nhau, lg 1 = 0 nên E = E°."]},"ktua":{"t":"Kết tủa, tích số tan T và độ tan S","x":["<b>Kết tủa<\/b>: chất rắn rất ít tan tạo ra khi trộn hai dung dịch (AgCl trắng, BaSO<sub>4<\/sub> trắng…).","Phần nhỏ tan được thì tách thành ion theo cân bằng (mũi tên 2 chiều ⇌): AgCl ⇌ Ag⁺ + Cl⁻.","<b>Tích số tan T<\/b> = tích nồng độ các ion lúc bão hoà, mỗi ion mũ bằng hệ số: A<sub>m<\/sub>B<sub>n<\/sub> ⇌ mA + nB thì T = [A]<sup>m<\/sup>[B]<sup>n<\/sup>.","<b>Độ tan S<\/b> = nồng độ chất tan trong dung dịch bão hoà. Đặt S rồi viết nồng độ mỗi ion theo S:","• Dạng AB (AgCl, BaSO<sub>4<\/sub>): T = S × S = S<sup>2<\/sup> → S = √T.","• Dạng A<sub>2<\/sub>B (Ag<sub>2<\/sub>CrO<sub>4<\/sub>): T = (2S)<sup>2<\/sup> × S = 4S<sup>3<\/sup> → S = ∛({{T|4}}).","• Dạng A<sub>3<\/sub>B (Ag<sub>3<\/sub>AsO<sub>4<\/sub>): T = 27S<sup>4<\/sup>; dạng A<sub>3<\/sub>B<sub>2<\/sub> (Ca<sub>3<\/sub>(PO<sub>4<\/sub>)<sub>2<\/sub>): T = 108S<sup>5<\/sup>.","Yếu tố làm thay đổi độ tan: thêm <b>ion chung<\/b> → tan ít đi; thêm acid với tủa của acid yếu, hoặc chất tạo phức → tan nhiều hơn; nhiệt độ (hoà tan thu nhiệt thì nóng tan nhiều hơn)."]},"bac":{"t":"Phương pháp bạc: Mohr, Volhard, Fajans","x":["Dùng Ag⁺ (AgNO<sub>3<\/sub>) tạo kết tủa với Cl⁻, Br⁻, I⁻, SCN⁻.","• <b>Mohr<\/b>: chuẩn độ <b>trực tiếp<\/b> Cl⁻ bằng AgNO<sub>3<\/sub>, chỉ thị K<sub>2<\/sub>CrO<sub>4<\/sub>. Môi trường trung tính/kiềm yếu. Kết thúc: tủa trắng AgCl có thêm tủa Ag<sub>2<\/sub>CrO<sub>4<\/sub> màu đỏ (đỏ gạch).","• <b>Volhard<\/b>: cho AgNO<sub>3<\/sub> <b>dư<\/b>, chuẩn độ Ag⁺ thừa bằng SCN⁻ (<b>thừa trừ<\/b>), chỉ thị phèn sắt amoni (Fe³⁺). Môi trường HNO<sub>3<\/sub>. Kết thúc: dung dịch đỏ máu do Fe(SCN)²⁺.","• <b>Fajans<\/b>: chỉ thị <b>hấp phụ<\/b> (bám lên bề mặt tủa rồi đổi màu). Fluoressein cho Cl⁻ (pH 7–10, tủa trắng → hồng); eosin cho Br⁻, I⁻ (hồng → đỏ tím)."]},"pt":{"t":"Đọc và kiểm tra một phương trình hoá học","x":["Chất bên trái mũi tên là chất tham gia, bên phải là sản phẩm. Số đứng trước công thức là <b>hệ số<\/b> (bao nhiêu phân tử). Phương trình đúng phải <b>cân bằng<\/b>: mỗi nguyên tố có số nguyên tử ở hai vế bằng nhau, và công thức từng chất phải viết đúng (ví dụ K<sub>2<\/sub>SO<sub>4<\/sub> chứ không phải KSO<sub>4<\/sub>, MnSO<sub>4<\/sub> chứ không phải MnO<sub>4<\/sub>).","Mẹo làm trắc nghiệm: đếm một nguyên tố dễ (K, Na, Cl, H) ở hai vế; phương án nào lệch là loại."]},"dly":{"t":"Chất điện ly, mũi tên → và ⇌, điện tích ion","x":["Khi tan trong nước, nhiều chất tách thành <b>ion<\/b> (hạt mang điện): NaCl → Na⁺ + Cl⁻.","Chất tan nhiều và tách hoàn toàn viết mũi tên một chiều →. Chất <b>ít tan<\/b> (kết tủa) hoặc phân ly yếu chỉ tách một phần, cân bằng giữa tách và kết hợp, viết mũi tên hai chiều ⇌.","Điện tích ion: Na⁺, K⁺, Ag⁺ (+1); Ca²⁺, Mg²⁺, Ba²⁺ (+2); Fe³⁺ (+3) hoặc Fe²⁺ (+2); Cl⁻ (−1); SO<sub>4<\/sub>²⁻, CO<sub>3<\/sub>²⁻, CrO<sub>4<\/sub>²⁻ (−2); PO<sub>4<\/sub>³⁻, AsO<sub>4<\/sub>³⁻ (−3). Tổng điện tích hai bên phải bằng nhau."]}};
 </script>
 <script>
+/* ===== XM: làm bài kiểu đề thi (dùng chung) ===== */
+var XM=(function(){
+ var LT='ABCDEF';
+ function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+ function order(texts,shuf){var id=texts.map(function(_,i){return i;});if(!shuf)return id;
+  var plain=texts.map(function(t){return String(t).replace(/<[^>]+>/g,' ');});
+  if(plain.some(function(t){return /(^|[^A-Za-zÀ-ỹ0-9])[A-E]([^A-Za-zÀ-ỹ0-9]|$)/.test(t);}))return id;
+  if(id.length===2&&plain.every(function(t){return /^\s*(Đúng|Sai)\s*$/i.test(t);}))return id;
+  var pinRe=/tất cả|cả hai|cả ba|cả 3|đều đúng|đều sai|(phương án|đáp án|câu|ý) (nào )?trên|không có (phương án|đáp án|câu|ý) nào/i;
+  var pin=id.filter(function(i){return pinRe.test(plain[i]);});var free=shuffle(id.filter(function(i){return pin.indexOf(i)<0;}));
+  return id.map(function(i){return pin.indexOf(i)>=0?i:free.shift();});}
+ function remap(root,f){if(!root)return;var sp=[].slice.call(root.querySelectorAll('.ol'));if(!sp.length)return;
+  sp.forEach(function(s){s.textContent=f(s.getAttribute('data-o'))||s.getAttribute('data-o');});
+  var run=[sp[0]];for(var k=1;k<=sp.length;k++){var a=sp[k-1],b=sp[k],j=false;
+   if(b){var t=a.nextSibling;if(t&&t.nodeType===3&&t.nextSibling===b&&/^\s*(,|và|hoặc)?\s*$/.test(t.textContent))j=true;}
+   if(j)run.push(b);else{if(run.length>1){var ls=run.map(function(x){return x.textContent;}).sort();run.forEach(function(x,i){x.textContent=ls[i];});}run=[b];}}}
+ function getStats(k){try{return JSON.parse(localStorage.getItem(k)||'{}')||{};}catch(e){return {};}}
+ function setStats(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+ function mount(el,cfg){
+  cfg.all=cfg.all||cfg.items;
+  var S={list:shuffle(cfg.items),ans:{},ord:{},sub:false,right:0,sure:false};
+  S.list.forEach(function(q){S.ord[q.id]=order(q.opts,cfg.shuf!==false);});
+  function pos(q){var p={};S.ord[q.id].forEach(function(o,d){p[o]=d;});return p;}
+  function card(q,i){var ch=S.ans[q.id],has=ch!==undefined,p=pos(q),sub=S.sub;
+   var badge=sub?(!has?'<span class="xbadge skip">Chưa làm</span>':ch===q.a?'<span class="xbadge ok">Đúng</span>':'<span class="xbadge bad">Sai</span>'):'';
+   var ops=S.ord[q.id].map(function(o,d){var c='';if(sub){if(o===q.a)c='ok';else if(o===ch)c='no';}else if(o===ch)c='sel';
+    return '<button type="button" class="xopt '+c+'" data-o="'+o+'"'+(sub?' disabled':'')+'><span class="xL">'+LT[d]+'</span><span class="xt">'+q.opts[o]+'</span></button>';}).join('');
+   var head=!has?'Chưa làm – đáp án '+LT[p[q.a]]:ch===q.a?'✅ Chính xác!':'❌ Chưa đúng – đáp án '+LT[p[q.a]];
+   return '<article class="xq" id="xq-'+q.id+'" data-id="'+q.id+'"><div class="xhead"><span class="xn">Câu '+(i+1)+'</span>'+badge+(sub&&q.warn?'<span class="xbadge warn">Hỏi GV</span>':'')+'</div>'+
+    (q.ctx?'<div class="xctx">'+q.ctx+'</div>':'')+'<div class="xstem">'+q.stem+'</div><div class="xops">'+ops+'</div>'+(q.note?'<p class="xnote">'+q.note+'</p>':'')+
+    (sub?'<div class="xexp '+(has&&ch===q.a?'':'bad')+'"><div class="xh">'+head+'</div>'+q.exp+'</div>'+(q.flag||'')+(q.bg||''):'')+'</article>';}
+  function panel(){var tot=S.list.length,done=S.list.filter(function(q){return S.ans[q.id]!==undefined;}).length,skip=tot-done,sub=S.sub;
+   var cells=S.list.map(function(q,i){var ch=S.ans[q.id],c='';if(sub)c=ch===undefined?'skip':ch===q.a?'ok':'bad';else if(ch!==undefined)c='done';
+    return '<button type="button" class="xc '+c+'" data-j="'+q.id+'" aria-label="Câu '+(i+1)+'">'+(i+1)+'</button>';}).join('');
+   var top=sub?'<div class="xsum">Đúng <b>'+S.right+'</b>/'+tot+' · Sai <b class="r">'+(tot-S.right-skip)+'</b>'+(skip?' · Chưa làm <b class="s">'+skip+'</b>':'')+'</div>':'<div class="xsum">Đã làm <b class="xdone">'+done+'</b>/'+tot+'</div>';
+   var leg=sub?'<span><i class="xc ok"></i>Đúng</span><span><i class="xc bad"></i>Sai</span><span><i class="xc skip"></i>Chưa làm</span>':'<span><i class="xc done"></i>Đã làm</span><span><i class="xc"></i>Chưa làm</span>';
+   return '<aside class="xpanel"><div class="xbar">'+top+'<button type="button" class="xbtn sm xtog" data-x="tog">Bảng câu</button>'+(sub?'':'<button type="button" class="xbtn pri sm" data-x="submit">Nộp bài</button>')+'</div>'+
+    '<div class="xbody"><div class="xgrid">'+cells+'</div><div class="xleg">'+leg+'</div>'+
+    (sub?'':'<p class="xwarn" role="status"></p><button type="button" class="xbtn pri xsubmit" data-x="submit">Nộp bài</button>')+'</div></aside>';}
+  function result(){var tot=S.list.length,r=S.right,pct=Math.round(r/tot*100),wrong=S.list.filter(function(q){return S.ans[q.id]!==q.a;}).length,skip=S.list.filter(function(q){return S.ans[q.id]===undefined;}).length;
+   var msg=pct>=90?'Xuất sắc! Bạn đã nắm rất chắc phần này.':pct>=75?'Tốt lắm! Xem lại vài câu sai là ổn.':pct>=50?'Khá rồi. Hãy đọc lại kiến thức nền của các câu sai rồi làm lại.':'Chưa sao cả. Đọc lại lời giải và kiến thức nền, rồi luyện lại nhé.';
+   return '<section class="xres"><div class="xbig">'+r+'/'+tot+'</div><p>'+pct+'% · '+msg+'</p><p class="xmute">Trong bảng câu: ô xanh là câu đúng, ô đỏ là câu sai, ô viền xám là câu chưa làm. Bấm vào ô để tới câu đó.</p>'+
+    '<div class="xacts"><button type="button" class="xbtn pri" data-x="new">Làm bài mới</button>'+(wrong?'<button type="button" class="xbtn" data-x="wrong">Làm lại '+wrong+' câu '+(skip?'sai / chưa làm':'sai')+'</button>':'')+(cfg.onSet?'<button type="button" class="xbtn" data-x="set">Đổi thiết lập</button>':'')+'</div></section>';}
+  function render(){var sub=S.sub;
+   el.innerHTML='<div class="xm"><p class="xintro">'+(sub?'Đã nộp bài. Đáp án và lời giải hiện dưới từng câu.':S.list.length+' câu, câu hỏi và các lựa chọn được đảo ngẫu nhiên. Chọn đáp án cho từng câu rồi bấm <b>Nộp bài</b> để xem kết quả; bạn có thể đổi đáp án trước khi nộp.')+'</p>'+
+    '<div class="xwrap"><div class="xlist">'+(sub?result():'')+S.list.map(card).join('')+(sub?'':'<div class="xend"><button type="button" class="xbtn pri" data-x="submit">Nộp bài</button></div>')+'</div>'+panel()+'</div></div>';
+   if(sub)S.list.forEach(function(q){var p=pos(q);remap(el.querySelector('#xq-'+CSS.escape(String(q.id))),function(l){return LT[p[LT.indexOf(l)]];});});}
+  function top(){var x=el.querySelector('.xm');if(x)x.scrollIntoView({block:'start'});}
+  function submit(){var left=S.list.filter(function(q){return S.ans[q.id]===undefined;}).length;
+   if(left&&!S.sure){S.sure=true;el.querySelectorAll('.xwarn').forEach(function(w){w.textContent='Còn '+left+' câu chưa làm. Bấm "Nộp bài" lần nữa để nộp.';});
+    var pn=el.querySelector('.xpanel');if(pn)pn.classList.add('open');return;}
+   var r=0,st=cfg.statsKey?getStats(cfg.statsKey):null;
+   S.list.forEach(function(q){var ch=S.ans[q.id];if(ch===undefined)return;var ok=ch===q.a;if(ok)r++;
+    if(st){var s=st[q.id]||{r:0,w:0};ok?s.r++:s.w++;s.last=ok?1:0;st[q.id]=s;}});
+   if(st)setStats(cfg.statsKey,st);S.right=r;S.sub=true;render();top();}
+  el.onclick=function(e){
+   var o=e.target.closest('.xopt');
+   if(o&&!S.sub){var art=o.closest('.xq'),id=art.getAttribute('data-id');var q=S.list.filter(function(x){return String(x.id)===id;})[0];
+    S.ans[q.id]=+o.getAttribute('data-o');S.sure=false;
+    art.querySelectorAll('.xopt').forEach(function(b){b.classList.toggle('sel',b===o);});
+    var c=el.querySelector('.xc[data-j="'+CSS.escape(id)+'"]');if(c)c.classList.add('done');
+    var d=el.querySelector('.xdone');if(d)d.textContent=S.list.filter(function(k){return S.ans[k.id]!==undefined;}).length;
+    el.querySelectorAll('.xwarn').forEach(function(w){w.textContent='';});return;}
+   var c2=e.target.closest('.xgrid .xc');
+   if(c2){var t=el.querySelector('#xq-'+CSS.escape(c2.getAttribute('data-j')));if(t)t.scrollIntoView({block:'start'});var pn=el.querySelector('.xpanel');if(pn)pn.classList.remove('open');return;}
+   var x=e.target.closest('[data-x]');if(!x)return;var a=x.getAttribute('data-x');
+   if(a==='submit')submit();
+   else if(a==='tog')el.querySelector('.xpanel').classList.toggle('open');
+   else if(a==='new'){mount(el,Object.assign({},cfg,{items:cfg.all}));top();}
+   else if(a==='wrong'){var w=S.list.filter(function(q){return S.ans[q.id]!==q.a;});mount(el,Object.assign({},cfg,{items:w}));top();}
+   else if(a==='set'&&cfg.onSet)cfg.onSet();
+  };
+  render();
+ }
+ return {mount:mount,stats:getStats,setStats:setStats,shuffle:shuffle};
+})();
+/* trang thiết lập bài trộn */
+XM.mixer=function(el,cfg){
+ function draw(){
+  var st=XM.stats(cfg.statsKey),all=cfg.items,done=all.filter(function(q){return st[q.id];}).length,
+      wrong=all.filter(function(q){return st[q.id]&&st[q.id].last===0;}),fresh=all.filter(function(q){return !st[q.id];}),warn=all.filter(function(q){return q.warn;});
+  var opts='<option value="all">Tất cả '+all.length+' câu</option>'+cfg.groups.map(function(g,i){return '<option value="g'+i+'">'+g.label+' ('+g.items.length+' câu)</option>';}).join('')+
+   '<option value="wrong">Chỉ các câu đang sai ('+wrong.length+')</option><option value="new">Các câu chưa làm ('+fresh.length+')</option>'+(warn.length?'<option value="warn">Các câu cần hỏi lại GV ('+warn.length+')</option>':'');
+  el.innerHTML='<div class="xm xsetup"><p class="xintro">Câu hỏi và các lựa chọn được đảo ngẫu nhiên mỗi lần làm. Làm hết rồi bấm Nộp bài để xem đáp án và các câu sai.</p>'+
+   '<div class="xstat"><div><b>'+done+'</b>/'+all.length+' câu đã làm</div><div><b>'+wrong.length+'</b> câu đang sai</div></div>'+
+   '<section class="xres" style="text-align:left"><h3 style="margin-top:0">Thiết lập bài làm</h3>'+
+   '<label class="xf" for="xScope">Phạm vi</label><select id="xScope" class="xsel">'+opts+'</select>'+
+   '<label class="xf" for="xNum">Số câu</label><select id="xNum" class="xsel"><option value="10">10 câu</option><option value="20">20 câu</option><option value="40">40 câu</option><option value="0" selected>Tất cả câu trong phạm vi</option></select>'+
+   '<label class="xtgl"><input type="checkbox" id="xShuf" checked> Đảo thứ tự các lựa chọn</label>'+
+   '<div class="xacts" style="justify-content:flex-start;margin-top:16px"><button type="button" class="xbtn pri" id="xGo">Bắt đầu</button>'+(done?'<button type="button" class="xbtn" id="xReset">Xóa lịch sử làm bài</button>':'')+'</div><p class="xwarn" id="xMsg" role="status"></p></section></div>';
+  el.querySelector('#xGo').onclick=function(){
+   var v=el.querySelector('#xScope').value,n=+el.querySelector('#xNum').value,pool;
+   pool=v==='all'?all:v==='wrong'?wrong:v==='new'?fresh:v==='warn'?warn:cfg.groups[+v.slice(1)].items;
+   if(!pool.length){el.querySelector('#xMsg').textContent='Không có câu nào trong phạm vi này. Hãy chọn phạm vi khác.';return;}
+   pool=XM.shuffle(pool);if(n)pool=pool.slice(0,n);
+   XM.mount(el,{items:pool,shuf:el.querySelector('#xShuf').checked,statsKey:cfg.statsKey,onSet:draw});
+   var x=el.querySelector('.xm');if(x)x.scrollIntoView({block:'start'});
+  };
+  var r=el.querySelector('#xReset');if(r)r.onclick=function(){if(r.getAttribute('data-sure')){XM.setStats(cfg.statsKey,{});draw();}else{r.setAttribute('data-sure','1');r.textContent='Bấm lần nữa để xóa hẳn';}};
+ }
+ draw();
+};
+
+</script>
+<script>
 /* {{a|b}} -> phân số xếp chồng */
 function fx(s){return (s||'').replace(/\{\{([^|{}]+)\|([^{}]+)\}\}/g,'<span class="fr"><span>$1</span><span>$2</span></span>');}
 function F(lines){return '<div class="fm">'+lines.map(function(l){return '<div>'+fx(l)+'</div>';}).join('')+'</div>';}
@@ -311,7 +485,8 @@ function secBlock(id,title,sub,inner){
   return '<details class="sec2" data-sec="'+id+'"'+(open?' open':'')+'><summary><span>'+title+'<small>'+sub+'</small></span></summary><div class="grid">'+inner+'</div></details>';
 }
 function bchTiles(){
-  return L.map(function(l){return '<a class="tile" href="#bch-'+l.n+'"><div class="thumb bt" style="--h:'+l.h+'"><b>BCH · Chương '+l.n+'</b><span class="g">'+bchCount(l.n)+'</span><small>câu hỏi</small></div><div class="cap"><strong>Chương '+l.n+' · '+l.title+'</strong><span>Đáp án, giải thích, bài tự kiểm tra</span></div></a>';}).join('');
+  var tot=BCH_N.reduce(function(x,y){return x+y;},0);
+  return L.map(function(l){return '<a class="tile" href="#bch-'+l.n+'"><div class="thumb bt" style="--h:'+l.h+'"><b>BCH · Chương '+l.n+'</b><span class="g">'+bchCount(l.n)+'</span><small>câu hỏi</small></div><div class="cap"><strong>Chương '+l.n+' · '+l.title+'</strong><span>Đáp án, giải thích, bài tự kiểm tra</span></div></a>';}).join('')+'<a class="tile mixt" href="#tron"><div class="thumb bt" style="--h:215"><b>Trộn tất cả</b><span class="g">'+tot+'</span><small>câu hỏi</small></div><div class="cap"><strong>Tự kiểm tra trộn tất cả câu</strong><span>Chọn phạm vi, số câu; nộp bài mới chấm</span></div></a>';
 }
 function bchParts(x){return x.map(function(p){return typeof p==='string'?'<p>'+fx(p)+'</p>':F(p.f);}).join('');}
 function knBlock(t){
@@ -351,14 +526,23 @@ function quizQ(it,i,ctx){
   return h+'</div></div><div class="wait">Chọn một đáp án để xem lời giải.</div>'+exBlock(it)+'</div>';
 }
 var QZ={c:0,n:10,list:[],ok:0,done:0};
+function hoaItems(c){var items=BCH[c-1],out=[];
+  items.forEach(function(it,idx){if(!it.o)return;var ctx=ctxOf(items,idx);
+    out.push({id:'c'+c+'-'+it.n,stem:fx(it.s),opts:it.o.map(function(o){return fx(o[1]);}),a:it.o.map(function(o){return o[0];}).indexOf(it.a),
+      exp:(it.y?bchParts(it.y):'')+bchParts(it.x),bg:knBlock(it.t),ctx:ctx?fx(ctx):''});});
+  return out;}
 function quizNew(c,n){
-  var items=BCH[c-1],pool=[];
-  items.forEach(function(it,idx){if(it.o)pool.push({it:it,ctx:ctxOf(items,idx)});});
-  for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=pool[i];pool[i]=pool[j];pool[j]=t;}
-  QZ={c:c,n:Math.min(n,pool.length),list:pool.slice(0,Math.min(n,pool.length)),ok:0,done:0};
   var box=document.getElementById('qzbody');if(!box)return;
-  box.innerHTML=QZ.list.map(function(p,i){return quizQ(p.it,i,p.ctx);}).join('')+'<div class="res" id="qzres" hidden></div>';
-  quizScore();
+  QZ={c:c,n:1,list:[1],ok:0,done:0};
+  XM.mount(box,{items:hoaItems(c),statsKey:'hpt-xstats'});
+}
+function mixPage(){
+  var h='<div class="bar"><span>Tự kiểm tra trộn tất cả câu</span><a class="close" href="#">Đóng ✕</a></div>';
+  h+='<div class="lh"><div class="eyebrow">Bộ câu hỏi ôn tập · chương 1–'+BCH.length+'</div><h1>Tự kiểm tra trộn tất cả câu</h1></div><div id="xMix"></div>';
+  app.innerHTML=h;
+  var all=[],groups=[];
+  for(var c=1;c<=BCH.length;c++){var it=hoaItems(c);groups.push({label:'Chương '+c+' · '+L[c-1].title,items:it});all=all.concat(it);}
+  XM.mixer(document.getElementById('xMix'),{items:all,groups:groups,statsKey:'hpt-xstats'});
 }
 function quizScore(){
   var e=document.getElementById('qzscore');if(e)e.textContent='Điểm: '+QZ.ok+' / '+QZ.n+'  ·  đã làm '+QZ.done;
@@ -383,7 +567,7 @@ function bchPage(c){
     }else{h+=bchQ(it);i++;}
   }
   h+='</section>';
-  h+='<section class="cpane" data-pane="kiemtra"><div class="qz"><p class="muted" style="margin-top:0">Làm toàn bộ '+n+' câu của chương, câu hỏi và các lựa chọn được đảo ngẫu nhiên. Đáp án và lời giải chỉ hiện sau khi bạn chọn.</p><div class="qbar"><span class="score" id="qzscore"></span><button type="button" data-act="new">Làm bài mới</button></div><div id="qzbody"></div></div></section>';
+  h+='<section class="cpane" data-pane="kiemtra"><div id="qzbody"></div></section>';
   h+='<div class="pager">'+(prev?'<a href="#bch-'+prev.n+'"><small>← Chương trước</small>BCH · Chương '+prev.n+'</a>':'<span></span>')+(next?'<a href="#bch-'+next.n+'"><small>Chương sau →</small>BCH · Chương '+next.n+'</a>':'')+'</div>';
   app.innerHTML=h;
   QZ={c:c,n:0,list:[],ok:0,done:0};
@@ -420,7 +604,7 @@ app.addEventListener('click',function(e){
 function route(){
   var b=/^#bch-(\d)$/.exec(location.hash);
   var c=b?parseInt(b[1],10):0;
-  if(c>=1&&c<=BCH.length)bchPage(c);else home();
+  if(c>=1&&c<=BCH.length)bchPage(c);else if(location.hash==='#tron')mixPage();else home();
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
