@@ -205,6 +205,42 @@ a.homebtn:hover{background:#eef4ff}
 .fig.zoom svg{width:600px;max-width:none;cursor:zoom-out}
 .fig .zhint{display:none;font-size:12px;color:var(--mute);text-align:right;margin-top:2px}
 @media (max-width:600px){.fig .zhint{display:block}}
+/* ---- làm bài kiểu đề thi ---- */
+.exam{display:block}
+.qcard.xq{display:block}
+.opt.sel{border-color:var(--pri);background:var(--pribg);box-shadow:inset 0 0 0 1px var(--pri)}
+.opt.sel .L{background:var(--pri);border-color:var(--pri);color:#fff}
+.xbadge{font-size:14px;font-weight:700;padding:2px 10px;border-radius:999px}
+.xbadge.ok{background:var(--okbg);color:var(--ok)}.xbadge.bad{background:var(--badbg);color:var(--bad)}.xbadge.skip{background:var(--line);color:var(--mute)}
+.xend{display:flex;justify-content:center;margin:18px 0 8px}
+.xres{margin-bottom:16px}
+.xpanel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.xsum{font-size:16px}.xsum b{color:var(--pri);font-size:18px}.xsum b.r{color:var(--bad)}.xsum b.s{color:var(--mute)}
+.xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:5px;margin:10px 0 8px;max-height:52vh;overflow-y:auto;padding:2px}
+.xc{display:inline-flex;align-items:center;justify-content:center;height:34px;min-width:0;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14px "Be Vietnam Pro",sans-serif;cursor:pointer;padding:0}
+.xc.done{background:var(--pri);border-color:var(--pri);color:#fff}
+.xc.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.xc.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.xc.skip{background:var(--card);border-style:dashed;color:var(--mute)}
+.xleg{display:flex;gap:12px;flex-wrap:wrap;font-size:13.5px;color:var(--mute)}
+.xleg span{display:inline-flex;align-items:center;gap:5px}.xleg i.xc{width:14px;height:14px;border-radius:4px;cursor:default}
+.xwarn{color:var(--bad);font-size:15px;margin:8px 0 0;min-height:0}
+.xwarn:empty{display:none}
+.xsubmit{width:100%;margin-top:10px}.xquit{width:100%;margin-top:6px}
+.xbar{display:flex;align-items:center;gap:8px}.xbar .xsum{flex:1}
+@media (min-width:900px){
+  .exam{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:24px;align-items:start}
+  .xpanel{position:sticky;top:126px}
+  .xbar .xtog,.xbar [data-x=submit]{display:none}
+}
+@media (max-width:899px){
+  .xpanel{position:fixed;left:0;right:0;bottom:0;z-index:8;border-radius:16px 16px 0 0;border-bottom:0;box-shadow:0 -8px 20px -12px rgba(0,0,0,.45);padding:10px max(14px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px))}
+  .xpanel .xbody{display:none}
+  .xpanel.open .xbody{display:block}
+  .xpanel .xsubmit{display:none}
+  .xgrid{max-height:40vh}
+  .xbar{padding-right:56px}
+}
 </style>
 </head>
 <body>
@@ -365,7 +401,7 @@ function cauHTML(C){
   <h3 class="vis">Câu ${q.n}</h3><div class="ql"><div class="stem">${q.s}</div>
   <div class="opts">${q.o.map((o,i)=>`<div class="opt ${i===q.a?'right':''}"><span class="L">${L[i]}</span><span class="tx">${optText(q,i)}</span></div>`).join('')}</div></div>
   <div class="qr">${expHTML(q)}${flagHTML(q)}${bgHTML(q)}</div></article>`).join('')+`</section>
- <section class="cpane" data-pane="kiemtra" hidden><h2 class="vis">Tự kiểm tra</h2><div class="card"><p style="margin-top:0">Làm cả ${qs.length} câu của chương này, trộn thứ tự câu hỏi và đảo lựa chọn. Đáp án chỉ hiện sau khi bạn chọn.</p><button class="btn pri" data-quiz="${C.id}" data-num="${qs.length}">Bắt đầu tự kiểm tra (${qs.length} câu)</button></div></section>`+
+ <section class="cpane" data-pane="kiemtra" hidden><h2 class="vis">Tự kiểm tra</h2><div class="card"><p style="margin-top:0">Làm cả ${qs.length} câu của chương này, trộn thứ tự câu hỏi và đảo lựa chọn. Làm hết rồi bấm Nộp bài để xem đáp án và các câu sai.</p><button class="btn pri" data-quiz="${C.id}" data-num="${qs.length}">Bắt đầu tự kiểm tra (${qs.length} câu)</button></div></section>`+
  navHTML(C,'cau');
 }
 function ctab(name){app.querySelectorAll('.ctabs [data-ctab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.ctab===name?'true':'false'));app.querySelectorAll('.cpane').forEach(p=>p.hidden=p.dataset.pane!==name);}
@@ -427,62 +463,92 @@ function bindSetup(){
  $('#pGo').onclick=()=>startQuiz($('#pScope').value,+$('#pNum').value,$('#pShuf').checked);
  const r=$('#pReset');if(r)r.onclick=()=>{if(r.dataset.sure){store.set('shdt-stats',{});show('luyen')}else{r.dataset.sure=1;r.textContent='Bấm lần nữa để xóa hẳn'}};
 }
-function startQuiz(scope,num,shufOpts){
- const st=stats();let pool=QS;
- if(scope==='wrong')pool=QS.filter(q=>st[q.n]&&st[q.n].last===0);
- else if(scope==='new')pool=QS.filter(q=>!st[q.n]);
- else if(scope==='warn')pool=QS.filter(q=>q.f);
- else if(scope!=='all')pool=chQs(+scope);
- if(!pool.length){const m=$('#pMsg');if(m)m.textContent='Không có câu nào trong phạm vi này. Hãy chọn phạm vi khác.';return}
- let list=shuffle(pool.map(q=>q.n));if(num)list=list.slice(0,num);
- P={list,i:0,right:0,ans:{},orders:{},shufOpts,scope,num};
- list.forEach(n=>{const q=qOf(n);let ord=q.o.map((_,i)=>i);
-  if(shufOpts&&!q.tf){const pin=q.p||[];const free=shuffle(ord.filter(i=>!pin.includes(i)));ord=free.concat(pin)}
-  P.orders[n]=ord});
- rendered='luyen';renderQuiz();viewer.scrollTop=0;
-}
 function remapOL(root,f){if(!root)return;var sp=[].slice.call(root.querySelectorAll('.ol'));if(!sp.length)return;
  sp.forEach(function(s){s.textContent=f(s.getAttribute('data-o'))||s.getAttribute('data-o');});
  var run=[sp[0]];for(var k=1;k<=sp.length;k++){var a=sp[k-1],b=sp[k],j=false;
   if(b){var t=a.nextSibling;if(t&&t.nodeType===3&&t.nextSibling===b&&/^\s*(,|và|hoặc)?\s*$/.test(t.textContent))j=true;}
   if(j)run.push(b);else{if(run.length>1){var ls=run.map(function(x){return x.textContent;}).sort();run.forEach(function(x,i){x.textContent=ls[i];});}run=[b];}}}
-function quizQ(){
- const n=P.list[P.i],q=qOf(n);
- const chosen=P.ans[n];const done=chosen!==undefined;
- const ord=P.orders[n],pos={};ord.forEach((orig,d)=>pos[orig]=d);
- return `<article class="qcard" id="pq"><div class="qhead"><span class="qn">${P.i+1}/${P.list.length}</span>${q.f&&done?'<span class="badge w">⚠️</span>':''}</div>
- <div class="ql"><div class="stem">${q.s}</div>
- <div class="opts" id="pOpts">${ord.map((orig,d)=>{let cls='';if(done){if(orig===q.a)cls='ok';else if(orig===chosen)cls='no'}
-  return `<button class="opt ${cls}" data-o="${orig}" ${done?'disabled':''}><span class="L">${L[d]}</span><span class="tx">${optText(q,orig,pos)}</span></button>`}).join('')}</div></div>
- <div class="qr">${done?'':'<div class="wait">Chọn một đáp án để xem lời giải.</div>'}${done?`<div class="exp"><div class="h">${chosen===q.a?'✅ Chính xác!':'❌ Chưa đúng. Đáp án: '+L[pos[q.a]]}</div>${q.e}<div class="src">${srcLine(q)}</div></div>${flagHTML(q)}${bgHTML(q)}
- <div class="navrow"><span></span><button class="btn pri" id="pNext">${P.i+1<P.list.length?'Câu tiếp ›':'Xem kết quả'}</button></div>`:''}</div></article>`;
+function startQuiz(scope,num,shufOpts,listIn){
+ const st=stats();let pool=QS;
+ if(scope==='wrong')pool=QS.filter(q=>st[q.n]&&st[q.n].last===0);
+ else if(scope==='new')pool=QS.filter(q=>!st[q.n]);
+ else if(scope==='warn')pool=QS.filter(q=>q.f);
+ else if(scope!=='all')pool=chQs(+scope);
+ if(!listIn&&!pool.length){const m=$('#pMsg');if(m)m.textContent='Không có câu nào trong phạm vi này. Hãy chọn phạm vi khác.';return}
+ let list=listIn?shuffle(listIn):shuffle(pool.map(q=>q.n));if(!listIn&&num)list=list.slice(0,num);
+ P={list,i:0,right:0,ans:{},orders:{},shufOpts,scope,num,submitted:false,sure:false};
+ list.forEach(n=>{const q=qOf(n);let ord=q.o.map((_,i)=>i);
+  if(shufOpts&&!q.tf){const pin=q.p||[];const free=shuffle(ord.filter(i=>!pin.includes(i)));ord=free.concat(pin)}
+  P.orders[n]=ord});
+ rendered='luyen';renderQuiz();viewer.scrollTop=0;
 }
-function scoreHTML(){const a=Object.keys(P.ans).length;return `<div class="score"><span>Câu ${Math.min(P.i+1,P.list.length)}/${P.list.length}</span><div class="pb"><i style="width:${Math.round(a/P.list.length*100)}%"></i></div><span>Đúng <b>${P.right}</b>/${a}</span></div>`}
-function renderQuiz(){
- if(!P){show('luyen');return}
- if(P.i>=P.list.length){renderResult();return}
- app.innerHTML=`<h1>Luyện tập</h1>`+scoreHTML()+quizQ()+`<div class="navrow"><button class="btn sm" id="pQuit">Dừng bài</button></div>`;
- fillJump();
- {const n=P.list[P.i],ord=P.orders[n],pos={};ord.forEach((orig,d)=>pos[orig]=d);remapOL(app.querySelector('#pq'),l=>L[pos[L.indexOf(l)]]);}
- $('#pOpts').onclick=e=>{const b=e.target.closest('button.opt');if(!b||b.disabled)return;const n=P.list[P.i],q=qOf(n),o=+b.dataset.o;
-  P.ans[n]=o;const ok=o===q.a;if(ok)P.right++;
-  const st=stats();const s=st[n]||{r:0,w:0};ok?s.r++:s.w++;s.last=ok?1:0;st[n]=s;store.set('shdt-stats',st);
-  renderQuiz();const ex=app.querySelector('.exp');if(ex&&!ok)ex.scrollIntoView({block:'nearest',behavior:'smooth'})};
- const nx=$('#pNext');if(nx)nx.onclick=()=>{P.i++;renderQuiz();viewer.scrollTop=0};
- $('#pQuit').onclick=()=>{P.i=P.list.length;P.list=P.list.filter(n=>P.ans[n]!==undefined);if(!P.list.length){P=null;show('luyen');return}renderQuiz()};
+function posOf(n){const pos={};P.orders[n].forEach((orig,d)=>pos[orig]=d);return pos}
+function exTitle(){return /^\d$/.test(String(P.scope))?'Tự kiểm tra – Chương '+P.scope:'Luyện tập'}
+function exCard(n,i){
+ const q=qOf(n),ord=P.orders[n],pos=posOf(n),ch=P.ans[n],sub=P.submitted,has=ch!==undefined;
+ let badge='';if(sub)badge=!has?'<span class="xbadge skip">Chưa làm</span>':ch===q.a?'<span class="xbadge ok">Đúng</span>':'<span class="xbadge bad">Sai</span>';
+ const opts=ord.map((orig,d)=>{let cls='';if(sub){if(orig===q.a)cls='ok';else if(orig===ch)cls='no'}else if(orig===ch)cls='sel';
+  return `<button class="opt ${cls}" data-o="${orig}" ${sub?'disabled':''}><span class="L">${L[d]}</span><span class="tx">${optText(q,orig,pos)}</span></button>`}).join('');
+ const head=sub?(!has?'Chưa làm – đáp án '+L[pos[q.a]]:ch===q.a?'✅ Chính xác!':'❌ Chưa đúng – đáp án '+L[pos[q.a]]):'';
+ return `<article class="qcard xq" id="x${n}" data-n="${n}"><div class="qhead"><span class="qn">Câu ${i+1}</span>${badge}${sub&&q.f?'<span class="badge w">⚠️ cần hỏi lại</span>':''}</div>
+ <div class="stem">${q.s}</div><div class="opts">${opts}</div>
+ ${sub?`<div class="exp"><div class="h">${head}</div>${q.e}<div class="src">${srcLine(q)}</div></div>${flagHTML(q)}${bgHTML(q)}`:''}</article>`;
 }
-function renderResult(){
+function exResult(){
  const tot=P.list.length,r=P.right,pct=Math.round(r/tot*100);
  const msg=pct>=90?'Xuất sắc! Bạn đã nắm rất chắc phần này.':pct>=75?'Tốt lắm! Xem lại vài câu sai là ổn.':pct>=50?'Khá rồi. Hãy đọc lại kiến thức nền của các câu sai rồi làm lại.':'Chưa sao cả. Đọc lại phần Kiến thức nền và Bộ câu hỏi của chương, rồi luyện lại nhé.';
- const wrong=P.list.filter(n=>P.ans[n]!==qOf(n).a);
- app.innerHTML=`<h1>Kết quả</h1><section class="card result"><div class="big">${r}/${tot}</div><p>${pct}% · ${msg}</p>
- <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn pri" id="rNew">Làm bài mới</button>${wrong.length?'<button class="btn" id="rWrong">Làm lại '+wrong.length+' câu sai</button>':''}<button class="btn" id="rSet">Đổi thiết lập</button></div></section>
- ${wrong.length?`<h2>Các câu làm sai</h2><div class="card wronglist">${wrong.map(n=>`<a href="#c${qOf(n).c}-cau" data-q="${n}">Câu ${n}: ${qOf(n).s.replace(/<[^>]+>/g,' ').slice(0,90)}…</a>`).join('')}</div>`:''}`;
- fillJump();
- $('#rNew').onclick=()=>startQuiz(P.scope,P.num,P.shufOpts);
- const w=$('#rWrong');if(w)w.onclick=()=>{const L2=shuffle(wrong);P={list:L2,i:0,right:0,ans:{},orders:P.orders,shufOpts:P.shufOpts,scope:P.scope,num:P.num};L2.forEach(n=>{const q=qOf(n);if(P.shufOpts&&!q.tf){const pin=q.p||[];P.orders[n]=shuffle(q.o.map((_,i)=>i).filter(i=>!pin.includes(i))).concat(pin)}});renderQuiz();viewer.scrollTop=0};
- $('#rSet').onclick=()=>{P=null;show('luyen')};
+ const wrong=P.list.filter(n=>P.ans[n]!==qOf(n).a).length,skip=P.list.filter(n=>P.ans[n]===undefined).length;
+ return `<section class="card result xres"><div class="big">${r}/${tot}</div><p>${pct}% · ${msg}</p><p class="muted">Trong bảng câu: ô xanh là câu đúng, ô đỏ là câu sai, ô viền xám là câu chưa làm. Bấm vào ô để tới câu đó.</p>
+ <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn pri" data-x="new">Làm bài mới</button>${wrong?`<button class="btn" data-x="wrong">Làm lại ${wrong} câu ${skip?'sai / chưa làm':'sai'}</button>`:''}<button class="btn" data-x="set">Đổi thiết lập</button></div></section>`;
 }
+function exPanel(){
+ const tot=P.list.length,done=P.list.filter(n=>P.ans[n]!==undefined).length,sub=P.submitted;
+ const cells=P.list.map((n,i)=>{const q=qOf(n),ch=P.ans[n];let c='';
+  if(sub)c=ch===undefined?'skip':ch===q.a?'ok':'bad';else if(ch!==undefined)c='done';
+  return `<button class="xc ${c}" data-j="${n}" aria-label="Câu ${i+1}">${i+1}</button>`}).join('');
+ const skip=P.list.filter(n=>P.ans[n]===undefined).length;
+ const top=sub?`<div class="xsum">Đúng <b>${P.right}</b>/${tot} · Sai <b class="r">${tot-P.right-skip}</b>${skip?` · Chưa làm <b class="s">${skip}</b>`:''}</div>`:`<div class="xsum">Đã làm <b id="xDone">${done}</b>/${tot}</div>`;
+ const leg=sub?'<span><i class="xc ok"></i>Đúng</span><span><i class="xc bad"></i>Sai</span><span><i class="xc skip"></i>Chưa làm</span>':'<span><i class="xc done"></i>Đã làm</span><span><i class="xc"></i>Chưa làm</span>';
+ return `<aside class="xpanel" id="xPanel"><div class="xbar">${top}<button class="btn sm xtog" data-x="tog">Bảng câu</button>${sub?'':'<button class="btn pri sm" data-x="submit">Nộp bài</button>'}</div>
+ <div class="xbody"><div class="xgrid">${cells}</div><div class="xleg">${leg}</div>
+ ${sub?'':`<p class="xwarn" id="xWarn" role="status"></p><button class="btn pri xsubmit" data-x="submit">Nộp bài</button><button class="btn sm xquit" data-x="quit">Hủy bài</button>`}</div></aside>`;
+}
+function renderQuiz(){
+ if(!P){show('luyen');return}
+ const sub=P.submitted;
+ app.innerHTML=`<h1>${exTitle()}</h1><p class="sub">${sub?'Đã nộp bài. Đáp án và lời giải hiện dưới từng câu.':P.list.length+' câu · chọn đáp án cho từng câu rồi bấm <b>Nộp bài</b> để xem kết quả. Bạn có thể đổi đáp án trước khi nộp.'}</p>
+ <div class="exam"><div class="xlist">${sub?exResult():''}${P.list.map(exCard).join('')}
+ ${sub?'':'<div class="xend"><button class="btn pri" data-x="submit">Nộp bài</button></div>'}</div>${exPanel()}</div>`;
+ fillJump();
+ if(sub)P.list.forEach(n=>{const pos=posOf(n);remapOL(document.getElementById('x'+n),l=>L[pos[L.indexOf(l)]])});
+}
+function exSubmit(){
+ const tot=P.list.length,left=P.list.filter(n=>P.ans[n]===undefined).length;
+ if(left&&!P.sure){P.sure=true;app.querySelectorAll('.xwarn').forEach(w=>w.textContent='Còn '+left+' câu chưa làm. Bấm "Nộp bài" lần nữa để nộp.');
+  const pn=$('#xPanel');if(pn)pn.classList.add('open');return}
+ let r=0;const st=stats();
+ P.list.forEach(n=>{const q=qOf(n),ch=P.ans[n];if(ch===undefined)return;const ok=ch===q.a;if(ok)r++;
+  const s=st[n]||{r:0,w:0};ok?s.r++:s.w++;s.last=ok?1:0;st[n]=s});
+ store.set('shdt-stats',st);P.right=r;P.submitted=true;renderQuiz();viewer.scrollTop=0;
+}
+app.addEventListener('click',e=>{
+ if(rendered!=='luyen'||!P)return;
+ const o=e.target.closest('.xq button.opt');
+ if(o&&!P.submitted){const art=o.closest('.xq'),n=+art.dataset.n;P.ans[n]=+o.dataset.o;P.sure=false;
+  art.querySelectorAll('button.opt').forEach(b=>b.classList.toggle('sel',b===o));
+  const c=app.querySelector('.xc[data-j="'+n+'"]');if(c)c.classList.add('done');
+  const d=$('#xDone');if(d)d.textContent=P.list.filter(k=>P.ans[k]!==undefined).length;
+  app.querySelectorAll('.xwarn').forEach(w=>w.textContent='');return}
+ const c=e.target.closest('.xgrid .xc');
+ if(c){const el=document.getElementById('x'+c.dataset.j);if(el)el.scrollIntoView({block:'start'});const pn=$('#xPanel');if(pn)pn.classList.remove('open');return}
+ const x=e.target.closest('[data-x]');if(!x)return;const a=x.dataset.x;
+ if(a==='submit')exSubmit();
+ else if(a==='tog'){$('#xPanel').classList.toggle('open')}
+ else if(a==='quit'){if(x.dataset.sure){P=null;show('luyen')}else{x.dataset.sure=1;x.textContent='Bấm lần nữa để hủy'}}
+ else if(a==='new')startQuiz(P.scope,P.num,P.shufOpts);
+ else if(a==='wrong')startQuiz(P.scope,P.num,P.shufOpts,P.list.filter(n=>P.ans[n]!==qOf(n).a));
+ else if(a==='set'){P=null;show('luyen')}
+});
 
 /* questions to ask */
 function hoiHTML(){
@@ -506,7 +572,7 @@ function show(key){
   if(sec==='the')bindFC(C);
  }else if(key==='hoi'){rendered='hoi';selL.value='hoi';selS.innerHTML='<option>Danh sách câu</option>';selS.disabled=true;app.innerHTML=hoiHTML();}
  else{rendered='luyen';selL.value='luyen';selS.innerHTML='<option>Thiết lập & làm bài</option>';selS.disabled=true;
-  if(P&&P.i<P.list.length){renderQuiz()}else{P=null;app.innerHTML=setupHTML(key.split(':')[1]);bindSetup()}}
+  if(P){renderQuiz()}else{P=null;app.innerHTML=setupHTML(key.split(':')[1]);bindSetup()}}
  fillJump();viewer.hidden=false;viewer.scrollTop=0;document.body.style.overflow='hidden';
 }
 function fillJump(){
