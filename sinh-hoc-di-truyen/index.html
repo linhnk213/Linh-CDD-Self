@@ -241,6 +241,16 @@ a.homebtn:hover{background:#eef4ff}
   .xgrid{max-height:40vh}
   .xbar{padding-right:56px}
 }
+.qa-item{padding:12px 0;border-bottom:1px solid var(--line)}
+.qa-item:last-child{border-bottom:0}
+.qa-item .qa-n{font-weight:700;color:var(--pri);margin-right:6px}
+.qa-item .qa-s{font-weight:600}
+.qa-item .qa-a{margin-top:6px;padding:8px 12px;border-radius:10px;background:var(--okbg,var(--pribg));color:var(--ink);border-left:4px solid var(--pri)}
+.qa-item .qa-a b.k{color:var(--pri)}
+.qa-item .qa-a ul{margin:4px 0 0;padding-left:20px}
+.qa-item .qa-a img{max-width:100%;height:auto;vertical-align:middle;background:#fff;border-radius:6px}
+.qa-item .qa-w{font-size:14px;color:var(--mute);margin-top:4px}
+.qa-ch{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 16px;margin-bottom:16px}
 </style>
 </head>
 <body>
@@ -558,10 +568,19 @@ function hoiHTML(){
   <div class="opts">${q.o.map((o,i)=>`<div class="opt ${i===q.a?'right':''}"><span class="L">${L[i]}</span><span class="tx">${optText(q,i)}</span></div>`).join('')}</div>${flagHTML(q)}</article>`).join(''):''}).join('');
 }
 
+function ansHTML(q){const t=q.o[q.a];
+ if(/\{\d\}/.test(t)){const ks=[...t.matchAll(/\{(\d)\}/g)].map(m=>+m[1]).sort();return ks.map(k=>q.o[k]).join(' <b class="k">và</b> ')}
+ if(/^Tất cả/i.test(t))return 'Tất cả các ý sau:<ul>'+q.o.filter((o,i)=>i!==q.a).map(o=>'<li>'+o+'</li>').join('')+'</ul>';
+ return t}
+function hoidapHTML(){
+ return `<h1>Câu hỏi &amp; đáp án (200 câu)</h1><p class="sub">Chỉ gồm câu hỏi và đáp án đúng, không liệt kê các lựa chọn. Đáp án theo phần tô vàng trong file (câu 101 theo giáo trình). Câu có ⚠️ xem thêm ở trang "Câu cần hỏi lại giảng viên".</p>`+
+ CH.map(C=>`<h2>Chương ${C.id}. ${C.title}</h2><div class="qa-ch">`+chQs(C.id).map(q=>`<div class="qa-item" id="qa${q.n}"><div><span class="qa-n">Câu ${q.n}.</span><span class="qa-s">${q.s}</span></div><div class="qa-a">✓ ${ansHTML(q)}</div>${q.f?'<div class="qa-w">⚠️ Câu cần hỏi lại giảng viên</div>':''}</div>`).join('')+'</div>').join('');
+}
+
 /* ---------- routing ---------- */
 const PAGES=[];CH.forEach(C=>['nen','cau','the'].forEach(s=>PAGES.push('c'+C.id+'-'+s)));
 let rendered=null;
-selL.innerHTML=`<optgroup label="Theo chương">${CH.map(C=>`<option value="c${C.id}">Chương ${C.id}. ${C.title}</option>`).join('')}</optgroup><optgroup label="Ôn tổng hợp"><option value="luyen">Luyện tập trộn 200 câu</option><option value="hoi">Câu cần hỏi lại giảng viên</option></optgroup>`;
+selL.innerHTML=`<optgroup label="Theo chương">${CH.map(C=>`<option value="c${C.id}">Chương ${C.id}. ${C.title}</option>`).join('')}</optgroup><optgroup label="Ôn tổng hợp"><option value="hoidap">Câu hỏi &amp; đáp án (200 câu)</option><option value="luyen">Luyện tập trộn 200 câu</option><option value="hoi">Câu cần hỏi lại giảng viên</option></optgroup>`;
 function show(key){
  let m=/^c(\d)-(nen|cau|the)$/.exec(key);
  try{HubSearch.reset()}catch(e){}
@@ -570,7 +589,8 @@ function show(key){
   if(fc.c!==C.id){fc={c:C.id,filter:'all',i:0,order:null}}
   app.innerHTML=sec==='nen'?nenHTML(C):sec==='cau'?cauHTML(C):theHTML(C);
   if(sec==='the')bindFC(C);
- }else if(key==='hoi'){rendered='hoi';selL.value='hoi';selS.innerHTML='<option>Danh sách câu</option>';selS.disabled=true;app.innerHTML=hoiHTML();}
+ }else if(key==='hoidap'){rendered='hoidap';selL.value='hoidap';selS.innerHTML='<option>Theo chương</option>';selS.disabled=true;app.innerHTML=hoidapHTML();}
+ else if(key==='hoi'){rendered='hoi';selL.value='hoi';selS.innerHTML='<option>Danh sách câu</option>';selS.disabled=true;app.innerHTML=hoiHTML();}
  else{rendered='luyen';selL.value='luyen';selS.innerHTML='<option>Thiết lập & làm bài</option>';selS.disabled=true;
   if(P){renderQuiz()}else{P=null;app.innerHTML=setupHTML(key.split(':')[1]);bindSetup()}}
  fillJump();viewer.hidden=false;viewer.scrollTop=0;document.body.style.overflow='hidden';
@@ -597,8 +617,9 @@ app.addEventListener('click',e=>{
 /* home */
 $('#grid').innerHTML=CH.map(C=>`<article class="lcard"><div class="no">CHƯƠNG ${C.id} · CÂU ${C.qs[0]}–${C.qs[1]}</div><div class="t">${C.title}</div><div class="d">${C.concepts.length} thẻ kiến thức nền · 40 câu có giải thích · giáo trình ${C.pages}</div><div class="row"><button class="btn pri sm" data-open="c${C.id}-nen" data-title="Chương ${C.id}. ${C.title}">Vào học</button><button class="btn sm" data-open2="c${C.id}-the">Thẻ học</button></div></article>`).join('')+
  `<article class="lcard special"><div class="no">ÔN TỔNG HỢP</div><div class="t">Luyện tập trộn 200 câu</div><div class="d">Đảo thứ tự câu hỏi và lựa chọn, chấm điểm ngay, lưu câu sai để làm lại.</div><div class="row"><button class="btn pri sm" data-open="luyen" data-title="Luyện tập trộn 200 câu">Bắt đầu</button></div></article>
+ <article class="lcard special"><div class="no">ÔN TỔNG HỢP</div><div class="t">Câu hỏi &amp; đáp án (200 câu)</div><div class="d">Chỉ câu hỏi và đáp án đúng, không có các lựa chọn. Đọc nhanh để ôn cả 200 câu.</div><div class="row"><button class="btn pri sm" data-open="hoidap" data-title="Câu hỏi &amp; đáp án (200 câu)">Xem</button></div></article>
  <article class="lcard special"><div class="no">LƯU Ý</div><div class="t">Câu cần hỏi lại giảng viên</div><div class="d">${QS.filter(q=>q.f).length} câu có đáp án tô vàng lệch giáo trình hoặc đề có lỗi.</div><div class="row"><button class="btn sm" data-open="hoi" data-title="Câu cần hỏi lại giảng viên">Xem danh sách</button></div></article>`;
-$('#homeSel').innerHTML='<option value="">— Chọn bài để mở —</option><optgroup label="Theo chương">'+CH.map(C=>`<option value="c${C.id}-nen">Chương ${C.id}. ${C.title}</option>`).join('')+'</optgroup><optgroup label="Ôn tổng hợp"><option value="luyen">Luyện tập trộn 200 câu</option><option value="hoi">Câu cần hỏi lại giảng viên</option></optgroup>';
+$('#homeSel').innerHTML='<option value="">— Chọn bài để mở —</option><optgroup label="Theo chương">'+CH.map(C=>`<option value="c${C.id}-nen">Chương ${C.id}. ${C.title}</option>`).join('')+'</optgroup><optgroup label="Ôn tổng hợp"><option value="hoidap">Câu hỏi &amp; đáp án (200 câu)</option><option value="luyen">Luyện tập trộn 200 câu</option><option value="hoi">Câu cần hỏi lại giảng viên</option></optgroup>';
 $('#homeSel').onchange=e=>{const v=e.target.value;e.target.value='';if(v)go(v)};
 $('#grid').onclick=e=>{const b=e.target.closest('[data-open],[data-open2]');if(b)go(b.dataset.open||b.dataset.open2)};
 function homeStat(){const st=stats(),k=knownSet(),done=QS.filter(q=>st[q.n]).length,ok=QS.filter(q=>st[q.n]&&st[q.n].last===1).length;
@@ -607,9 +628,9 @@ homeStat();
 function route(){const k=location.hash.slice(1);if(!k){if(!viewer.hidden)closeV();return}if(k===rendered)return;if(/^q\d+$/.test(k))return;show(k)}
 window.addEventListener('hashchange',route);route();
 HubSearch.init({
- pages:()=>{const out=[];CH.forEach(C=>{[['nen',nenHTML(C)],['cau',cauHTML(C)]].forEach(([s,h])=>{const d=document.createElement('div');d.innerHTML=h;out.push({id:'c'+C.id+'-'+s,title:'Chương '+C.id+' · '+SECT[s],root:d})})});return out},
+ pages:()=>{const out=[];CH.forEach(C=>{[['nen',nenHTML(C)],['cau',cauHTML(C)]].forEach(([s,h])=>{const d=document.createElement('div');d.innerHTML=h;out.push({id:'c'+C.id+'-'+s,title:'Chương '+C.id+' · '+SECT[s],root:d})})});out.push({id:'hoidap',title:'Câu hỏi & đáp án (200 câu)',root:(()=>{const d=document.createElement('div');d.innerHTML=hoidapHTML();return d})()});return out},
  open:(id,done)=>{if(rendered!==id){show(id);try{history.replaceState(null,'','#'+id)}catch(e){}}done()},
- current:()=>(rendered&&!viewer.hidden&&/^c\d-(nen|cau)$/.test(rendered))?{id:rendered,root:app}:null
+ current:()=>(rendered&&!viewer.hidden&&(/^c\d-(nen|cau)$/.test(rendered)||rendered==='hoidap'))?{id:rendered,root:app}:null
 });
 }
 </script>
