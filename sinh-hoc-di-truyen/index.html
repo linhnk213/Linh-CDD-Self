@@ -250,6 +250,12 @@ a.homebtn:hover{background:#eef4ff}
 .qa-item .qa-a ul{margin:4px 0 0;padding-left:20px}
 .qa-item .qa-a img{max-width:100%;height:auto;vertical-align:middle;background:#fff;border-radius:6px}
 .qa-item .qa-w{font-size:14px;color:var(--mute);margin-top:4px}
+.qa-item .qa-e{margin-top:8px;font-size:15.5px;line-height:1.6}
+.qa-item .qa-e .h{font-weight:700;color:var(--pri);font-size:14.5px}
+.qa-item .qa-e .qa-o{font-style:normal;font-weight:600}
+.qa-item img.qa-img{height:30px;width:auto;vertical-align:middle;background:#fff;border-radius:4px}
+.qa-item .qa-e .src{font-size:13.5px;color:var(--mute);margin-top:4px}
+.qa-item .qa-f{margin-top:8px;border-radius:10px;background:var(--warnbg);border:1px solid rgba(160,110,0,.35);padding:8px 12px;font-size:15px}
 .qa-ch{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 16px;margin-bottom:16px}
 </style>
 </head>
@@ -572,9 +578,22 @@ function ansHTML(q){const t=q.o[q.a];
  if(/\{\d\}/.test(t)){const ks=[...t.matchAll(/\{(\d)\}/g)].map(m=>+m[1]).sort();return ks.map(k=>q.o[k]).join(' <b class="k">và</b> ')}
  if(/^Tất cả/i.test(t))return 'Tất cả các ý sau:<ul>'+q.o.filter((o,i)=>i!==q.a).map(o=>'<li>'+o+'</li>').join('')+'</ul>';
  return t}
+function qaOpt(q,i){const t=q.o[i];
+ if(/^<img/.test(t))return t.replace('<img ','<img class="qa-img" ');
+ if(/\{\d\}/.test(t))return '“'+[...t.matchAll(/\{(\d)\}/g)].map(m=>+m[1]).sort().map(k=>q.o[k].replace(/<[^>]+>/g,'')).join('” và “')+'”';
+ if(/^Tất cả/i.test(t))return '“Tất cả các ý”';
+ let p=t.replace(/<(?!\/?su[bp]>)[^>]+>/g,'');if(p.replace(/<[^>]+>/g,'').length>70)p=p.replace(/<[^>]+>/g,'').slice(0,68).replace(/\s+\S*$/,'')+'…';return '“'+p+'”'}
+function qaNoL(h,q){
+ h=h.replace(/<b><span class="ol" data-o="([A-D])">[A-D]<\/span>\.\s*/g,'<b>');
+ const pl=x=>x.replace(/<[^>]+>/g,'').trim().toLowerCase();
+ return h.replace(/<span class="ol" data-o="([A-D])">[A-D]<\/span>(\s*(?:\(([^)]*)\)|"([^"]*)"))?/g,(m,x,tail,a,b)=>{
+  if(tail&&/^\s*\(Autosomes\)/.test(tail))return m.replace(/<[^>]+>/g,'');
+  const i=L.indexOf(x),o=pl(q.o[i]),d=a!==undefined?a:b;
+  const keep=tail&&!(d!==undefined&&(pl(d)===o||o.startsWith(pl(d))))?tail:'';
+  return '<i class="qa-o">'+qaOpt(q,i)+'</i>'+keep})}
 function hoidapHTML(){
- return `<h1>Câu hỏi &amp; đáp án (200 câu)</h1><p class="sub">Chỉ gồm câu hỏi và đáp án đúng, không liệt kê các lựa chọn. Đáp án theo phần tô vàng trong file (câu 101 theo giáo trình). Câu có ⚠️ xem thêm ở trang "Câu cần hỏi lại giảng viên".</p>`+
- CH.map(C=>`<h2>Chương ${C.id}. ${C.title}</h2><div class="qa-ch">`+chQs(C.id).map(q=>`<div class="qa-item" id="qa${q.n}"><div><span class="qa-n">Câu ${q.n}.</span><span class="qa-s">${q.s}</span></div><div class="qa-a">✓ ${ansHTML(q)}</div>${q.f?'<div class="qa-w">⚠️ Câu cần hỏi lại giảng viên</div>':''}</div>`).join('')+'</div>').join('');
+ return `<h1>Câu hỏi &amp; đáp án (200 câu)</h1><p class="sub">Mỗi câu gồm đề, đáp án đúng và giải thích ngắn theo giáo trình, không liệt kê các lựa chọn. Đáp án theo phần tô vàng trong file (câu 101 theo giáo trình). Câu có ⚠️ xem thêm ở trang "Câu cần hỏi lại giảng viên".</p>`+
+ CH.map(C=>`<h2>Chương ${C.id}. ${C.title}</h2><div class="qa-ch">`+chQs(C.id).map(q=>`<div class="qa-item" id="qa${q.n}"><div><span class="qa-n">Câu ${q.n}.</span><span class="qa-s">${q.s}</span></div><div class="qa-a">✓ ${ansHTML(q)}</div><div class="qa-e"><div class="h">Giải thích</div>${qaNoL(q.e,q)}<div class="src">${srcLine(q)}</div></div>${q.f?`<div class="qa-f"><b>⚠️ Câu cần hỏi lại giảng viên.</b> ${qaNoL(q.f,q)}</div>`:''}</div>`).join('')+'</div>').join('');
 }
 
 /* ---------- routing ---------- */
@@ -617,7 +636,7 @@ app.addEventListener('click',e=>{
 /* home */
 $('#grid').innerHTML=CH.map(C=>`<article class="lcard"><div class="no">CHƯƠNG ${C.id} · CÂU ${C.qs[0]}–${C.qs[1]}</div><div class="t">${C.title}</div><div class="d">${C.concepts.length} thẻ kiến thức nền · 40 câu có giải thích · giáo trình ${C.pages}</div><div class="row"><button class="btn pri sm" data-open="c${C.id}-nen" data-title="Chương ${C.id}. ${C.title}">Vào học</button><button class="btn sm" data-open2="c${C.id}-the">Thẻ học</button></div></article>`).join('')+
  `<article class="lcard special"><div class="no">ÔN TỔNG HỢP</div><div class="t">Luyện tập trộn 200 câu</div><div class="d">Đảo thứ tự câu hỏi và lựa chọn, chấm điểm ngay, lưu câu sai để làm lại.</div><div class="row"><button class="btn pri sm" data-open="luyen" data-title="Luyện tập trộn 200 câu">Bắt đầu</button></div></article>
- <article class="lcard special"><div class="no">ÔN TỔNG HỢP</div><div class="t">Câu hỏi &amp; đáp án (200 câu)</div><div class="d">Chỉ câu hỏi và đáp án đúng, không có các lựa chọn. Đọc nhanh để ôn cả 200 câu.</div><div class="row"><button class="btn pri sm" data-open="hoidap" data-title="Câu hỏi &amp; đáp án (200 câu)">Xem</button></div></article>
+ <article class="lcard special"><div class="no">ÔN TỔNG HỢP</div><div class="t">Câu hỏi &amp; đáp án (200 câu)</div><div class="d">Câu hỏi, đáp án đúng và giải thích, không có các lựa chọn. Đọc nhanh để ôn cả 200 câu.</div><div class="row"><button class="btn pri sm" data-open="hoidap" data-title="Câu hỏi &amp; đáp án (200 câu)">Xem</button></div></article>
  <article class="lcard special"><div class="no">LƯU Ý</div><div class="t">Câu cần hỏi lại giảng viên</div><div class="d">${QS.filter(q=>q.f).length} câu có đáp án tô vàng lệch giáo trình hoặc đề có lỗi.</div><div class="row"><button class="btn sm" data-open="hoi" data-title="Câu cần hỏi lại giảng viên">Xem danh sách</button></div></article>`;
 $('#homeSel').innerHTML='<option value="">— Chọn bài để mở —</option><optgroup label="Theo chương">'+CH.map(C=>`<option value="c${C.id}-nen">Chương ${C.id}. ${C.title}</option>`).join('')+'</optgroup><optgroup label="Ôn tổng hợp"><option value="hoidap">Câu hỏi &amp; đáp án (200 câu)</option><option value="luyen">Luyện tập trộn 200 câu</option><option value="hoi">Câu cần hỏi lại giảng viên</option></optgroup>';
 $('#homeSel').onchange=e=>{const v=e.target.value;e.target.value='';if(v)go(v)};
