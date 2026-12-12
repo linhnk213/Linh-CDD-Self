@@ -251,7 +251,11 @@ a.homebtn:hover{background:#eef4ff}
 .qa-item .qa-a img{max-width:100%;height:auto;vertical-align:middle;background:#fff;border-radius:6px}
 .qa-item .qa-w{font-size:14px;color:var(--mute);margin-top:4px}
 .qa-item .qa-e{margin-top:8px;font-size:15.5px;line-height:1.6}
-.qa-item .qa-e .h{font-weight:700;color:var(--pri);font-size:14.5px}
+.qa-item .qa-e summary{cursor:pointer;font-weight:700;color:var(--pri);font-size:15px;min-height:36px;display:flex;align-items:center;gap:6px;list-style:none}
+.qa-item .qa-e summary::-webkit-details-marker{display:none}
+.qa-item .qa-e summary::before{content:"▸";transition:transform .15s}
+.qa-item .qa-e[open] summary::before{transform:rotate(90deg)}
+.qa-item .qa-e .qa-eb{padding:4px 0 2px}
 .qa-item .qa-e .qa-o{font-style:normal;font-weight:600}
 .qa-item img.qa-img{height:30px;width:auto;vertical-align:middle;background:#fff;border-radius:4px}
 .qa-item .qa-e .src{font-size:13.5px;color:var(--mute);margin-top:4px}
@@ -592,8 +596,8 @@ function qaNoL(h,q){
   const keep=tail&&!(d!==undefined&&(pl(d)===o||o.startsWith(pl(d))))?tail:'';
   return '<i class="qa-o">'+qaOpt(q,i)+'</i>'+keep})}
 function hoidapHTML(){
- return `<h1>Câu hỏi &amp; đáp án (200 câu)</h1><p class="sub">Mỗi câu gồm đề, đáp án đúng và giải thích ngắn theo giáo trình, không liệt kê các lựa chọn. Đáp án theo phần tô vàng trong file (câu 101 theo giáo trình). Câu có ⚠️ xem thêm ở trang "Câu cần hỏi lại giảng viên".</p>`+
- CH.map(C=>`<h2>Chương ${C.id}. ${C.title}</h2><div class="qa-ch">`+chQs(C.id).map(q=>`<div class="qa-item" id="qa${q.n}"><div><span class="qa-n">Câu ${q.n}.</span><span class="qa-s">${q.s}</span></div><div class="qa-a">✓ ${ansHTML(q)}</div><div class="qa-e"><div class="h">Giải thích</div>${qaNoL(q.e,q)}<div class="src">${srcLine(q)}</div></div>${q.f?`<div class="qa-f"><b>⚠️ Câu cần hỏi lại giảng viên.</b> ${qaNoL(q.f,q)}</div>`:''}</div>`).join('')+'</div>').join('');
+ return `<h1>Câu hỏi &amp; đáp án (200 câu)</h1><p class="sub">Mỗi câu gồm đề và đáp án đúng, không liệt kê các lựa chọn. Bấm "Giải thích" dưới mỗi câu khi cần xem lời giải theo giáo trình. Đáp án theo phần tô vàng trong file (câu 101 theo giáo trình). Câu có ⚠️ xem thêm ở trang "Câu cần hỏi lại giảng viên".</p>`+
+ CH.map(C=>`<h2>Chương ${C.id}. ${C.title}</h2><div class="qa-ch">`+chQs(C.id).map(q=>`<div class="qa-item" id="qa${q.n}"><div><span class="qa-n">Câu ${q.n}.</span><span class="qa-s">${q.s}</span></div><div class="qa-a">✓ ${ansHTML(q)}</div>${q.f?'<div class="qa-w">⚠️ Câu cần hỏi lại giảng viên</div>':''}<details class="qa-e"><summary>Giải thích</summary><div class="qa-eb">${qaNoL(q.e,q)}<div class="src">${srcLine(q)}</div>${q.f?`<div class="qa-f"><b>⚠️ Chỗ cần hỏi lại:</b> ${qaNoL(q.f,q)}</div>`:''}</div></details></div>`).join('')+'</div>').join('');
 }
 
 /* ---------- routing ---------- */
