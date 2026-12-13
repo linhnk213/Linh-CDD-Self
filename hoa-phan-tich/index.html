@@ -481,11 +481,15 @@ var L=[{"n": 1, "title": "Đại cương về Hoá phân tích", "h": 200}, {"n"
 var app=document.getElementById('app');
 function home(){
   var total=BCH_N.reduce(function(x,y){return x+y;},0);
-  var h='<div class="top hero"><a class="homebtn" href="../"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Về trang chủ</a><h1>Hoá phân tích</h1><p>Bộ câu hỏi ôn tập chương 1–6: '+total+' câu, đáp án tô màu, giải thích chi tiết cho người mới học và bài tự kiểm tra cuối mỗi chương.</p></div>';
-  h+=secBlock('bch','Bộ câu hỏi ôn tập (BCH)',total+' câu theo 6 chương: đáp án, giải thích chi tiết, bài tự kiểm tra',bchTiles());
+  var h='<div class="top hero"><a class="homebtn" href="../"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Về trang chủ</a><h1>Hoá phân tích</h1><p>Phần lý thuyết: bộ câu hỏi ôn tập chương 1–6 ('+total+' câu, đáp án tô màu, giải thích chi tiết và bài tự kiểm tra). Phần thực hành: báo cáo, hình minh hoạ, video và giải thích từng bước của các bài.</p></div>';
+  h+=secBlock('bch','Phần lý thuyết','Bộ câu hỏi ôn tập: '+total+' câu theo 6 chương, đáp án, giải thích chi tiết, bài tự kiểm tra',bchTiles());
+  h+=secBlock('th','Phần thực hành',TH.length+' bài: báo cáo, hình minh hoạ, video, giải thích từng bước',thTiles());
   h+='<p class="foot">Lời giải theo giáo trình Hoá phân tích, kèm ghi chú ở những câu đề in nhầm. Hãy đối chiếu với giảng viên khi cần.</p>';
   app.innerHTML=h;
 }
+/* ---------------- Thực hành (trang riêng: thuc-hanh/) ---------------- */
+var TH=[{n:1,t:'Định lượng NaHCO₃',s:'Phương pháp acid – base',h:205},{n:2,t:'Pha dung dịch chuẩn độ',s:'H₂C₂O₄ 0,1 N · NaOH 0,1 N',h:335},{n:3,t:'Định lượng bằng phương pháp complexon',s:'MgCl₂ 0,1 M · EDTA · độ cứng nước',h:265},{n:4,t:'Định lượng KMnO₄ bằng phương pháp iod',s:'Chuẩn độ thay thế · Na₂S₂O₃ 0,1 N',h:290}];
+function thTiles(){return TH.map(function(l){return '<a class="tile" href="thuc-hanh/#bai-'+l.n+'"><div class="thumb bt" style="--h:'+l.h+'"><b>Thực hành</b><span class="g">Bài '+l.n+'</span><small>báo cáo · hình · video</small></div><div class="cap"><strong>Bài '+l.n+' · '+l.t+'</strong><span>'+l.s+'</span></div></a>';}).join('');}
 
 /* ---------------- BCH ---------------- */
 var BCH_N=[22, 40, 23, 53, 89, 45];
