@@ -215,6 +215,22 @@ a.homebtn:hover{background:#f6ebdb}
 .kfig svg .seg1{fill:#7fb3d5}.kfig svg .seg2{fill:#e2a35f}
 .kfig svg .sp1{fill:#9a5b1f;fill-opacity:.8}.kfig svg .sp2{fill:#3f7d2c;fill-opacity:.8}
 .kfig figcaption{font-size:14.5px;color:var(--mute);text-align:center;margin-top:6px}
+
+/* Tra cứu A–Z */
+.azbar{background:var(--bg);padding:8px 0;margin:0 0 8px;border-bottom:1px solid var(--line)}
+.azbar input{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:500 17px "Be Vietnam Pro",sans-serif;background:var(--card);color:var(--ink);margin-bottom:8px}
+.azl{display:flex;flex-wrap:wrap;gap:6px}
+.azl button{min-width:36px;height:36px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--pri);font:700 16px "Be Vietnam Pro",sans-serif;cursor:pointer}
+.azl button[disabled]{opacity:.35;cursor:default}
+@media (min-width:900px){.azbar{position:sticky;top:var(--vbh,56px);z-index:5}}
+.azh{margin:18px 0 8px;font-size:22px;font-weight:700;color:var(--pri);scroll-margin-top:calc(var(--vbh,56px) + 120px)}
+.qcard.azc{display:block}
+.azc .hid{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.azc .hid>summary{cursor:pointer;padding:10px 12px;font-weight:600;font-size:16.5px;color:var(--pri)}
+.azc .hid>.exp{margin:0 10px 10px}
+.azc .hid>.bg{margin:0 10px 10px}
+.azc .hid>.bg h4{display:none}
+.azempty{color:var(--mute);padding:20px 0}
 </style>
 </head>
 <body>
@@ -361,6 +377,7 @@ CH.forEach(c=>{const b=document.createElement('button');b.type='button';b.classN
  b.innerHTML=`<span class="no">${c.id}</span><span><b>Bài ${c.id}: ${c.t}</b><span class="d">${c.q.length} câu</span></span>`;
  b.onclick=()=>{location.hash='bai-'+c.id};list.appendChild(b);});
 {const b=document.createElement('button');b.type='button';b.className='item mix';b.innerHTML=`<span class="no">∑</span><span><b>Tự kiểm tra trộn tất cả câu</b><span class="d">${total} câu · chọn phạm vi, số câu, nộp bài mới chấm</span></span>`;b.onclick=()=>{location.hash='tron'};list.appendChild(b);}
+{const b=document.createElement('button');b.type='button';b.className='item';b.innerHTML=`<span class="no">A–Z</span><span><b>Tra cứu câu hỏi theo alphabet</b><span class="d">${total} câu · đáp án hiện sẵn, giải thích và kiến thức nền bấm mới mở</span></span>`;b.onclick=()=>{location.hash='az'};list.appendChild(b);}
 // remember open sections
 ['secLT','secQ'].forEach(id=>{const el=document.getElementById(id);if(store.get('dl-open-'+id)==='1')el.open=true;
  el.addEventListener('toggle',()=>store.set('dl-open-'+id,el.open?'1':'0'));});
@@ -403,7 +420,7 @@ function tab(name,quiet){
 }
 function closeV(){V.hidden=true;document.body.style.overflow='';}
 $('#vClose').onclick=()=>{history.pushState('',document.title,location.pathname+location.search);closeV()};
-function route(){const m=location.hash.match(/^#bai-(\d+)/);if(m)openCh(+m[1]);else if(location.hash==='#tron')openMix();else closeV()}
+function route(){const m=location.hash.match(/^#bai-(\d+)/);if(m)openCh(+m[1]);else if(location.hash==='#tron')openMix();else if(location.hash==='#az')openAZ();else closeV()}
 window.addEventListener('hashchange',route);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!V.hidden)$('#vClose').click()});
 
@@ -427,6 +444,31 @@ function openMix(){
  VB.innerHTML='<div id="xMix"></div>';
  XM.mixer(VB.querySelector('#xMix'),{items:[].concat.apply([],CH.map(c=>c.q.map(adapt))),groups:CH.map(c=>({label:'Bài '+c.id+': '+c.t,items:c.q.map(adapt)})),statsKey:'dl-xstats'});
  V.hidden=false;document.body.style.overflow='hidden';V.scrollTop=0;
+}
+function plain(t){return String(t).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()}
+function azCard(q,bai){
+ return `<article class="qcard azc"><div class="qhead"><span class="n">Bài ${bai} · Câu ${q.n}</span>${q.f?'<span class="tag">Hỏi GV</span>':''}</div>
+ <p class="stem">${q.s}</p><ul class="opts">${optList(q)}</ul>${q.note?`<p class="note">${q.note}</p>`:''}
+ <details class="hid"><summary>Giải thích chi tiết</summary><div class="exp"><p>${q.e}</p></div>${q.f?`<div class="flag" style="margin:0 10px 10px"><b>Lưu ý:</b> ${q.f}</div>`:''}</details>
+ ${q.k&&q.k.length?`<details class="hid"><summary>Kiến thức nền</summary>${bgHtml(q.k)}</details>`:''}</article>`}
+function openAZ(){
+ const all=[];CH.forEach(c=>c.q.forEach(q=>all.push({q,bai:c.id,key:plain(q.s)})));
+ all.sort((a,b)=>a.key.localeCompare(b.key,'vi',{sensitivity:'base'}));
+ const letter=k=>{const ch=(k.match(/[A-Za-zÀ-ỹĐđ]/)||['#'])[0];return ch.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/,'D').toUpperCase()};
+ $('#vTitle').innerHTML='Tra cứu câu hỏi A–Z<small>'+total+' câu</small>';
+ const letters=[...new Set(all.map(x=>letter(x.key)))].sort((a,b)=>a.localeCompare(b,'vi'));
+ VB.innerHTML=`<div class="azbar"><input type="search" id="azq" placeholder="Tìm trong câu hỏi…" aria-label="Tìm câu hỏi"><div class="azl">${letters.map(l=>`<button type="button" data-l="${l}">${l}</button>`).join('')}</div></div><p class="muted">Sắp xếp theo chữ cái đầu của đề. Đáp án đúng đã tô màu; bấm “Giải thích chi tiết” hoặc “Kiến thức nền” để mở.</p><div id="azList"></div>`;
+ const box=VB.querySelector('#azList');
+ function render(f){
+  const fl=plain(f||'').toLowerCase();let h='',last='',n=0;const have=new Set();
+  all.forEach(x=>{if(fl&&!(x.key+' '+x.q.o.map(plain).join(' ')).toLowerCase().includes(fl))return;
+   const l=letter(x.key);have.add(l);if(l!==last){h+=`<h3 class="azh" id="az-${l}">${l}</h3>`;last=l}h+=azCard(x.q,x.bai);n++});
+  box.innerHTML=n?h:'<p class="azempty">Không có câu nào khớp.</p>';
+  VB.querySelectorAll('.azl button').forEach(b=>b.disabled=!have.has(b.dataset.l));}
+ render('');
+ VB.querySelector('#azq').addEventListener('input',e=>render(e.target.value));
+ VB.querySelectorAll('.azl button').forEach(b=>b.onclick=()=>{const t=document.getElementById('az-'+b.dataset.l);if(t)t.scrollIntoView({block:'start'})});
+ V.hidden=false;const sb=()=>V.style.setProperty('--vbh',document.querySelector('.vbar').offsetHeight+'px');sb();document.body.style.overflow='hidden';V.scrollTop=0;
 }
 route();
 })();
