@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Hoá phân tích – Bộ câu hỏi ôn tập (Chương 1–6)</title>
+<title>Hoá phân tích – Bộ câu hỏi ôn tập (Chương 2–6)</title>
 <style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* ---- làm bài kiểu đề thi ---- */
 .xm{--xp:var(--pri,var(--accent,#13704f));--xpbg:var(--pribg,var(--fm-bg,#e5f3ec));--xcard:var(--card,var(--surface,#fff));--xink:var(--ink,#16211b);--xmute:var(--mute,var(--muted,#5d6b63));--xline:var(--line,#dde5df);--xok:var(--ok,#167a4a);--xokbg:var(--okbg,var(--ok-bg,#e3f4ea));--xbad:var(--bad,var(--warn-ink,#b3261e));--xbadbg:var(--badbg,var(--warn-bg,#fdecea));--xwarnbg:var(--warnbg,var(--eg-bg,#fff4d6));--xwarn:var(--warn,#8a5a00);scroll-margin-top:var(--xtop,120px)}
@@ -483,9 +483,9 @@ var L=[{"n": 1, "title": "Đại cương về Hoá phân tích", "h": 200}, {"n"
 /* ---------------- render ---------------- */
 var app=document.getElementById('app');
 function home(){
-  var total=BCH_N.reduce(function(x,y){return x+y;},0);
-  var h='<div class="top hero"><a class="homebtn" href="../"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Về trang chủ</a><h1>Hoá phân tích</h1><p>Phần lý thuyết: bộ câu hỏi ôn tập chương 1–6 ('+total+' câu, đáp án tô màu, giải thích chi tiết và bài tự kiểm tra). Phần thực hành: báo cáo, hình minh hoạ, video và giải thích từng bước của các bài.</p></div>';
-  h+=secBlock('bch','Phần lý thuyết','Bộ câu hỏi ôn tập: '+total+' câu theo 6 chương, đáp án, giải thích chi tiết, bài tự kiểm tra',bchTiles());
+  var total=bchTotal();
+  var h='<div class="top hero"><a class="homebtn" href="../"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Về trang chủ</a><h1>Hoá phân tích</h1><p>Phần lý thuyết: bộ câu hỏi ôn tập chương '+bchRange()+' ('+total+' câu, đáp án tô màu, giải thích chi tiết và bài tự kiểm tra). Phần thực hành: báo cáo, hình minh hoạ, video và giải thích từng bước của các bài.</p></div>';
+  h+=secBlock('bch','Phần lý thuyết','Bộ câu hỏi ôn tập: '+total+' câu theo '+(BCH.length-Object.keys(BCH_OFF).length)+' chương, đáp án, giải thích chi tiết, bài tự kiểm tra',bchTiles());
   h+=secBlock('th','Phần thực hành',TH.length+' bài: báo cáo, hình minh hoạ, video, giải thích từng bước',thTiles());
   h+='<p class="foot">Lời giải theo giáo trình Hoá phân tích, kèm ghi chú ở những câu đề in nhầm. Hãy đối chiếu với giảng viên khi cần.</p>';
   app.innerHTML=h;
@@ -496,6 +496,12 @@ function thTiles(){return TH.map(function(l){return '<a class="tile" href="thuc-
 
 /* ---------------- BCH ---------------- */
 var BCH_N=[22, 40, 23, 53, 89, 45];
+var BCH_OFF={1:1};/* chương đã bỏ khỏi bộ câu hỏi */
+function bchOn(c){return !BCH_OFF[c];}
+function bchPrev(c){for(var k=c-1;k>=1;k--)if(bchOn(k))return L[k-1];return null;}
+function bchNext(c){for(var k=c+1;k<=BCH.length;k++)if(bchOn(k))return L[k-1];return null;}
+function bchTotal(){return BCH_N.reduce(function(x,y,i){return x+(bchOn(i+1)?y:0);},0);}
+function bchRange(){var a=[];for(var k=1;k<=BCH.length;k++)if(bchOn(k))a.push(k);return a.length?a[0]+'–'+a[a.length-1]:'';}
 function bchCount(c){return BCH_N[c-1];}
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
 function secBlock(id,title,sub,inner){
@@ -503,8 +509,8 @@ function secBlock(id,title,sub,inner){
   return '<details class="sec2" data-sec="'+id+'"'+(open?' open':'')+'><summary><span>'+title+'<small>'+sub+'</small></span></summary><div class="grid">'+inner+'</div></details>';
 }
 function bchTiles(){
-  var tot=BCH_N.reduce(function(x,y){return x+y;},0);
-  return L.map(function(l){return '<a class="tile" href="#bch-'+l.n+'"><div class="thumb bt" style="--h:'+l.h+'"><b>BCH · Chương '+l.n+'</b><span class="g">'+bchCount(l.n)+'</span><small>câu hỏi</small></div><div class="cap"><strong>Chương '+l.n+' · '+l.title+'</strong><span>Đáp án, giải thích, bài tự kiểm tra</span></div></a>';}).join('')+'<a class="tile mixt" href="#tron"><div class="thumb bt" style="--h:215"><b>Trộn tất cả</b><span class="g">'+tot+'</span><small>câu hỏi</small></div><div class="cap"><strong>Tự kiểm tra trộn tất cả câu</strong><span>Chọn phạm vi, số câu; nộp bài mới chấm</span></div></a>';
+  var tot=bchTotal();
+  return L.filter(function(l){return bchOn(l.n);}).map(function(l){return '<a class="tile" href="#bch-'+l.n+'"><div class="thumb bt" style="--h:'+l.h+'"><b>BCH · Chương '+l.n+'</b><span class="g">'+bchCount(l.n)+'</span><small>câu hỏi</small></div><div class="cap"><strong>Chương '+l.n+' · '+l.title+'</strong><span>Đáp án, giải thích, bài tự kiểm tra</span></div></a>';}).join('')+'<a class="tile mixt" href="#tron"><div class="thumb bt" style="--h:215"><b>Trộn chương '+bchRange()+'</b><span class="g">'+tot+'</span><small>câu hỏi</small></div><div class="cap"><strong>Tự kiểm tra trộn các chương '+bchRange()+'</strong><span>Chọn phạm vi, số câu; nộp bài mới chấm</span></div></a>';
 }
 function bchParts(x){return x.map(function(p){return typeof p==='string'?'<p>'+fx(p)+'</p>':p.svg?'<figure class="kfig">'+p.svg+(p.cap?'<figcaption>'+p.cap+'</figcaption>':'')+'</figure>':F(p.f);}).join('');}
 function knBlock(t){
@@ -556,11 +562,11 @@ function quizNew(c,n){
   XM.mount(box,{items:hoaItems(c),statsKey:'hpt-xstats'});
 }
 function mixPage(){
-  var h='<div class="bar"><span>Tự kiểm tra trộn tất cả câu</span><a class="close" href="#">Đóng ✕</a></div>';
-  h+='<div class="lh"><div class="eyebrow">Bộ câu hỏi ôn tập · chương 1–'+BCH.length+'</div><h1>Tự kiểm tra trộn tất cả câu</h1></div><div id="xMix"></div>';
+  var h='<div class="bar"><span>Tự kiểm tra trộn các chương '+bchRange()+'</span><a class="close" href="#">Đóng ✕</a></div>';
+  h+='<div class="lh"><div class="eyebrow">Bộ câu hỏi ôn tập · chương '+bchRange()+'</div><h1>Tự kiểm tra trộn các chương '+bchRange()+'</h1></div><div id="xMix"></div>';
   app.innerHTML=h;
   var all=[],groups=[];
-  for(var c=1;c<=BCH.length;c++){var it=hoaItems(c);groups.push({label:'Chương '+c+' · '+L[c-1].title,items:it});all=all.concat(it);}
+  for(var c=1;c<=BCH.length;c++){if(!bchOn(c))continue;var it=hoaItems(c);groups.push({label:'Chương '+c+' · '+L[c-1].title,items:it});all=all.concat(it);}
   XM.mixer(document.getElementById('xMix'),{items:all,groups:groups,statsKey:'hpt-xstats'});
 }
 function quizScore(){
@@ -569,7 +575,7 @@ function quizScore(){
   if(r){if(QZ.done===QZ.n){var pct=Math.round(QZ.ok*100/QZ.n);r.hidden=false;r.innerHTML='<b>Hoàn thành: đúng '+QZ.ok+'/'+QZ.n+' câu ('+pct+'%).</b> '+(pct>=80?'Rất tốt, bạn đã nắm chắc chương này.':pct>=50?'Khá ổn. Xem lại lời giải của các câu sai rồi làm bài mới.':'Nên đọc lại phần lý thuyết và các câu sai, sau đó làm bài mới.');}else r.hidden=true;}
 }
 function bchPage(c){
-  var l=L[c-1],items=BCH[c-1],prev=L[c-2],next=L[c],n=bchCount(c);
+  var l=L[c-1],items=BCH[c-1],prev=bchPrev(c),next=bchNext(c),n=bchCount(c);
   var h='<div class="bar"><span>BCH · Chương '+c+' · '+l.title+'</span><a class="close" href="#">Đóng ✕</a></div>';
   h+='<div class="lh"><div class="eyebrow">Bộ câu hỏi ôn tập · Chương '+c+'</div><h1>'+l.title+'</h1></div>';
   h+='<p class="sub">'+n+' câu · đáp án đúng tô xanh, giải thích chi tiết ngay bên cạnh, kiến thức nền bấm để mở.</p>';
@@ -623,7 +629,7 @@ app.addEventListener('click',function(e){
 function route(){
   var b=/^#bch-(\d)$/.exec(location.hash);
   var c=b?parseInt(b[1],10):0;
-  if(c>=1&&c<=BCH.length)bchPage(c);else if(location.hash==='#tron')mixPage();else home();
+  if(c>=1&&c<=BCH.length&&bchOn(c))bchPage(c);else if(location.hash==='#tron')mixPage();else home();
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
@@ -738,7 +744,7 @@ window.HubSearch={init:function(a){A=a;document.body.appendChild(fab);document.b
 function rend(f){var real=app,doc=document.implementation.createHTMLDocument(''),d=doc.createElement('div'),q=QZ;app=d;try{f();}finally{app=real;QZ=q;}return d;}
 HubSearch.init({
  pages:function(){var out=[];
-  for(var c=1;c<=BCH.length;c++){(function(c){out.push({id:'bch-'+c,title:'BCH · Chương '+c+' · '+L[c-1].title,root:rend(function(){bchPage(c);})});})(c);}return out;},
+  for(var c=1;c<=BCH.length;c++){if(!bchOn(c))continue;(function(c){out.push({id:'bch-'+c,title:'BCH · Chương '+c+' · '+L[c-1].title,root:rend(function(){bchPage(c);})});})(c);}return out;},
  open:function(id,done){if(location.hash==='#'+id){done();return;}window.addEventListener('hashchange',function h(){window.removeEventListener('hashchange',h);setTimeout(done,30);});location.hash='#'+id;},
  current:function(){var h=location.hash.slice(1);return /^bch-\d+$/.test(h)?{id:h,root:app}:null;}
 });
