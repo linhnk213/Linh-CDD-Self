@@ -300,7 +300,7 @@ body{font-size:17px}
 /* thẻ học (flashcards) */
 .ctabs button[data-ctab="the"]{white-space:nowrap}
 @media (max-width:600px){.ctabs button{font-size:13.5px;padding:0 2px}}
-.fc{scroll-margin-top:112px;max-width:860px;margin:0 auto}
+.fc{scroll-margin-top:112px;max-width:860px;margin:0 auto;touch-action:pan-y pinch-zoom;overscroll-behavior-x:none}
 .fcst{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:15.5px;color:var(--muted);margin:2px 0 8px}
 .fcst b{color:var(--accent)}
 .fcprog{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:12px}
@@ -320,6 +320,13 @@ body{font-size:17px}
 .fcrow.sm button{min-height:40px;font-size:15px;font-weight:500;color:var(--muted)}
 .fcend{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:22px 18px;text-align:center}
 .fcend h3{margin:0 0 6px;font-size:20px}
+.fchint .sw{display:none}
+@media (hover:none){.fchint .sw{display:inline}}
+.fcard.b{cursor:pointer}
+@keyframes fcL{from{opacity:.25;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes fcR{from{opacity:.25;transform:translateX(-36px)}to{opacity:1;transform:none}}
+.fcard.sl{animation:fcL .22s ease-out}.fcard.sr{animation:fcR .22s ease-out}
+@media (prefers-reduced-motion:reduce){.fcard.sl,.fcard.sr{animation:none}}
 @media (max-width:600px){.fcrow button{flex:1 1 100%}.fcrow.two button{flex:1 1 40%}}
 
 /* ---- format đáp án chi tiết giống các môn khác ---- */
@@ -621,12 +628,12 @@ function fcDraw(){
     if(!FC.side){
       h+='<div class="fcard f" data-fc="flip" tabindex="0" role="button" aria-label="Lật thẻ">'+tag+ctx+'<div class="qs">'+fx(it.s)+'</div><div class="op">';
       x.ord.forEach(function(q,p){var o=it.o[q];h+='<div class="opt"><b>'+'ABCDEF'.charAt(p)+'.</b><span>'+fx(o[1])+'</span></div>';});
-      h+='</div><p class="fchint">Nghĩ đáp án trước, rồi bấm vào thẻ để lật</p></div>';
+      h+='</div><p class="fchint">Nghĩ đáp án trước, rồi bấm vào thẻ để lật<span class="sw"> · vuốt trái/phải để chuyển thẻ</span></p></div>';
       h+='<div class="fcrow"><button type="button" class="pri" data-fc="flip">Lật thẻ</button></div>';
     }else{
-      h+='<div class="fcard b">'+tag+ctx+'<div class="qs">'+fx(it.s)+'</div><div class="op">';
+      h+='<div class="fcard b" data-fc="flip" role="button" tabindex="0" aria-label="Lật lại thẻ">'+tag+ctx+'<div class="qs">'+fx(it.s)+'</div><div class="op">';
       x.ord.forEach(function(q,p){var o=it.o[q];if(o[0]===it.a)h+='<div class="opt ok"><b>'+'ABCDEF'.charAt(p)+'.</b><span>'+fx(o[1])+'</span></div>';});
-      h+='</div>'+exBlock(it)+'</div>';
+      h+='</div>'+exBlock(it)+'<p class="fchint">Bấm vào thẻ để quay lại mặt trước<span class="sw"> · vuốt trái/phải để chuyển thẻ</span></p></div>';
       h+='<div class="fcrow two"><button type="button" class="no" data-fc="no">Chưa nhớ</button><button type="button" class="yes" data-fc="yes">Đã nhớ</button></div>';
     }
     h+='<div class="fcrow sm two"><button type="button" data-fc="prev"'+(FC.i?'':' disabled')+'>← Thẻ trước</button>'+(FC.side?'<button type="button" data-fc="flip">Lật lại</button>':'')+'<button type="button" data-fc="next">Bỏ qua →</button></div>';
@@ -635,10 +642,13 @@ function fcDraw(){
   box.innerHTML=h;
   if(FC.i<d.length&&FC.side){var m2={};d[FC.i].ord.forEach(function(q,p){m2[d[FC.i].it.o[q][0]]='ABCDEF'.charAt(p);});remapOL(box.querySelector('.fcard.b'),function(l){return m2[l];});}
   box.onclick=fcClick;
+  if(FC.dir){var cd=box.querySelector('.fcard');if(cd)cd.classList.add(FC.dir>0?'sl':'sr');FC.dir=0;}
 }
 function fcClick(e){
   var b=e.target.closest('[data-fc]');if(!b||b.disabled)return;
+  if(b.classList.contains('fcard')){if(e.target.closest('details,summary,a'))return;var sel=window.getSelection&&window.getSelection().toString();if(sel)return;}
   var a=b.getAttribute('data-fc'),x=FC.deck[FC.i],k,move=true;
+  FC.dir=(a==='next'||a==='yes'||a==='no')?1:a==='prev'?-1:0;
   if(a==='flip'){FC.side=FC.side?0:1;move=false;}
   else if(a==='next'){FC.i++;FC.side=0;}
   else if(a==='prev'){if(FC.i>0)FC.i--;FC.side=0;}
@@ -656,6 +666,14 @@ document.addEventListener('keydown',function(e){
   var m=e.key==='ArrowRight'?'next':e.key==='ArrowLeft'?'prev':(e.key===' '||e.key==='Enter')?'flip':'';if(!m)return;
   var b=p.querySelector('[data-fc="'+m+'"]');if(b){e.preventDefault();b.click();}
 });
+(function(){var sx=0,sy=0,t0=0,ok=false;
+  document.addEventListener('touchstart',function(e){ok=false;if(!document.querySelector('.cpane.on[data-pane="the"]')||e.touches.length!==1||!e.target.closest)return;
+    if(!e.target.closest('#fcbody .fcard,#fcbody .fcend')||e.target.closest('.fm,svg,table,pre'))return;
+    ok=true;sx=e.touches[0].clientX;sy=e.touches[0].clientY;t0=Date.now();},{passive:true});
+  document.addEventListener('touchend',function(e){if(!ok)return;ok=false;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+    if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5||Date.now()-t0>800)return;
+    var b=document.querySelector('#fcbody [data-fc="'+(dx<0?'next':'prev')+'"]');if(b&&!b.disabled)b.click();},{passive:true});
+})();
 function bchPage(c){
   var l=L[c-1],items=BCH[c-1],prev=bchPrev(c),next=bchNext(c),n=bchCount(c);
   var h='<div class="bar"><span>BCH · Chương '+c+' · '+l.title+'</span><a class="close" href="#">Đóng ✕</a></div>';
