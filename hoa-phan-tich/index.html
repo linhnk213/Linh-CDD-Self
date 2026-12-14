@@ -297,6 +297,30 @@ body{font-size:17px}
 .kn .ans,.kn details>summary{font-size:16px}
 
 @media (max-width:600px){.ctabs{flex-wrap:nowrap;gap:0}.ctabs button{flex:1 1 0;padding:0 4px;font-size:15px;white-space:nowrap}}
+/* thẻ học (flashcards) */
+.ctabs button[data-ctab="the"]{white-space:nowrap}
+@media (max-width:600px){.ctabs button{font-size:13.5px;padding:0 2px}}
+.fc{scroll-margin-top:112px;max-width:860px;margin:0 auto}
+.fcst{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:15.5px;color:var(--muted);margin:2px 0 8px}
+.fcst b{color:var(--accent)}
+.fcprog{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:12px}
+.fcprog i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.fcard{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px 18px}
+.fcard.f{cursor:pointer;min-height:230px}
+.fcard.b{border-color:var(--accent)}
+.fcard .qs{margin:4px 0 12px}
+.fcard .op{display:flex;flex-direction:column;gap:8px}
+.fcard .exp .da{display:none}
+.fchint{color:var(--muted);font-size:14.5px;text-align:center;margin-top:14px}
+.fcrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.fcrow button{flex:1 1 130px;min-height:48px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:600 16.5px var(--font);cursor:pointer}
+.fcrow button.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.fcrow button.no{border-color:#c0392b;color:#c0392b}
+.fcrow button.yes{background:#2f9e6b;border-color:#2f9e6b;color:#fff}
+.fcrow.sm button{min-height:40px;font-size:15px;font-weight:500;color:var(--muted)}
+.fcend{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:22px 18px;text-align:center}
+.fcend h3{margin:0 0 6px;font-size:20px}
+@media (max-width:600px){.fcrow button{flex:1 1 100%}.fcrow.two button{flex:1 1 40%}}
 
 /* ---- format đáp án chi tiết giống các môn khác ---- */
 :root{--exp-bg:#e4f2f1}
@@ -574,12 +598,70 @@ function quizScore(){
   var r=document.getElementById('qzres');
   if(r){if(QZ.done===QZ.n){var pct=Math.round(QZ.ok*100/QZ.n);r.hidden=false;r.innerHTML='<b>Hoàn thành: đúng '+QZ.ok+'/'+QZ.n+' câu ('+pct+'%).</b> '+(pct>=80?'Rất tốt, bạn đã nắm chắc chương này.':pct>=50?'Khá ổn. Xem lại lời giải của các câu sai rồi làm bài mới.':'Nên đọc lại phần lý thuyết và các câu sai, sau đó làm bài mới.');}else r.hidden=true;}
 }
+/* ===== Thẻ học: mỗi câu của chương là một thẻ, trộn thứ tự thẻ và thứ tự đáp án ===== */
+var FC={c:0,deck:[],i:0,side:0,mode:'all'};
+function fcLoad(){try{return JSON.parse(localStorage.getItem('hpt-fc')||'{}')||{};}catch(e){return {};}}
+function fcSave(v){try{localStorage.setItem('hpt-fc',JSON.stringify(v));}catch(e){}}
+function fcAll(c){var items=BCH[c-1],out=[];items.forEach(function(it,idx){if(!it.o)return;out.push({id:'c'+c+'-'+(it.i||it.n),it:it,ctx:ctxOf(items,idx),ord:null});});return out;}
+function fcShuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function fcBuild(c,mode){var k=fcLoad(),all=fcAll(c);if(mode==='miss')all=all.filter(function(x){return !k[x.id];});
+  all=fcShuf(all);all.forEach(function(x){x.ord=optOrderH(x.it);});FC.c=c;FC.mode=mode;FC.deck=all;FC.i=0;FC.side=0;}
+function fcInit(c){if(FC.c!==c)fcBuild(c,'all');fcDraw();}
+function fcDraw(){
+  var box=document.getElementById('fcbody');if(!box)return;
+  var k=fcLoad(),all=fcAll(FC.c),tot=all.length,known=all.filter(function(x){return k[x.id];}).length,d=FC.deck;
+  var h='<div class="fc"><div class="fcst"><span><b>'+known+'</b> / '+tot+' thẻ đã nhớ</span><span>'+(FC.mode==='miss'?'Đang ôn các thẻ chưa nhớ':'Tất cả thẻ của chương')+'</span></div><div class="fcprog"><i style="width:'+(tot?Math.round(known*100/tot):0)+'%"></i></div>';
+  if(FC.i>=d.length){
+    h+='<div class="fcend"><h3>'+(d.length?'Hết lượt thẻ':'Không còn thẻ nào chưa nhớ')+'</h3><p class="muted">Đã nhớ '+known+' / '+tot+' thẻ'+(tot-known>0?'. Còn '+(tot-known)+' thẻ chưa nhớ.':'. Bạn đã nhớ hết thẻ của chương này.')+'</p><div class="fcrow"><button type="button" class="pri" data-fc="again">Trộn và học lại tất cả</button>'+(tot-known>0?'<button type="button" data-fc="miss">Ôn '+(tot-known)+' thẻ chưa nhớ</button>':'')+'</div></div>';
+  }else{
+    var x=d[FC.i],it=x.it,mp={},cor='';
+    x.ord.forEach(function(q,p){mp[it.o[q][0]]='ABCDEF'.charAt(p);});
+    var ctx=x.ctx?'<div class="grp" style="margin:6px 0 8px">'+fx(x.ctx)+'</div>':'';
+    var tag='<span class="qn">Thẻ '+(FC.i+1)+' / '+d.length+'</span>';
+    if(!FC.side){
+      h+='<div class="fcard f" data-fc="flip" tabindex="0" role="button" aria-label="Lật thẻ">'+tag+ctx+'<div class="qs">'+fx(it.s)+'</div><div class="op">';
+      x.ord.forEach(function(q,p){var o=it.o[q];h+='<div class="opt"><b>'+'ABCDEF'.charAt(p)+'.</b><span>'+fx(o[1])+'</span></div>';});
+      h+='</div><p class="fchint">Nghĩ đáp án trước, rồi bấm vào thẻ để lật</p></div>';
+      h+='<div class="fcrow"><button type="button" class="pri" data-fc="flip">Lật thẻ</button></div>';
+    }else{
+      h+='<div class="fcard b">'+tag+ctx+'<div class="qs">'+fx(it.s)+'</div><div class="op">';
+      x.ord.forEach(function(q,p){var o=it.o[q];if(o[0]===it.a)h+='<div class="opt ok"><b>'+'ABCDEF'.charAt(p)+'.</b><span>'+fx(o[1])+'</span></div>';});
+      h+='</div>'+exBlock(it)+'</div>';
+      h+='<div class="fcrow two"><button type="button" class="no" data-fc="no">Chưa nhớ</button><button type="button" class="yes" data-fc="yes">Đã nhớ</button></div>';
+    }
+    h+='<div class="fcrow sm two"><button type="button" data-fc="prev"'+(FC.i?'':' disabled')+'>← Thẻ trước</button>'+(FC.side?'<button type="button" data-fc="flip">Lật lại</button>':'')+'<button type="button" data-fc="next">Bỏ qua →</button></div>';
+  }
+  h+='<div class="fcrow sm two"><button type="button" data-fc="shuf">Trộn lại thẻ</button><button type="button" data-fc="reset">Xoá tiến độ</button></div></div>';
+  box.innerHTML=h;
+  if(FC.i<d.length&&FC.side){var m2={};d[FC.i].ord.forEach(function(q,p){m2[d[FC.i].it.o[q][0]]='ABCDEF'.charAt(p);});remapOL(box.querySelector('.fcard.b'),function(l){return m2[l];});}
+  box.onclick=fcClick;
+}
+function fcClick(e){
+  var b=e.target.closest('[data-fc]');if(!b||b.disabled)return;
+  var a=b.getAttribute('data-fc'),x=FC.deck[FC.i],k,move=true;
+  if(a==='flip'){FC.side=FC.side?0:1;move=false;}
+  else if(a==='next'){FC.i++;FC.side=0;}
+  else if(a==='prev'){if(FC.i>0)FC.i--;FC.side=0;}
+  else if(a==='yes'||a==='no'){k=fcLoad();if(a==='yes')k[x.id]=1;else delete k[x.id];fcSave(k);FC.i++;FC.side=0;}
+  else if(a==='shuf'){fcBuild(FC.c,FC.mode);}
+  else if(a==='again'){fcBuild(FC.c,'all');}
+  else if(a==='miss'){fcBuild(FC.c,'miss');}
+  else if(a==='reset'){if(b.getAttribute('data-sure')){fcSave({});fcBuild(FC.c,'all');}else{b.setAttribute('data-sure','1');b.textContent='Bấm lần nữa để xoá';return;}}
+  fcDraw();
+  if(move){var f=document.querySelector('#fcbody .fc');if(f&&f.getBoundingClientRect().top<110)f.scrollIntoView({block:'start'});}
+}
+document.addEventListener('keydown',function(e){
+  var p=document.querySelector('.cpane.on[data-pane="the"]');if(!p||e.ctrlKey||e.metaKey||e.altKey)return;
+  var t=e.target;if(t&&/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(t.tagName))return;
+  var m=e.key==='ArrowRight'?'next':e.key==='ArrowLeft'?'prev':(e.key===' '||e.key==='Enter')?'flip':'';if(!m)return;
+  var b=p.querySelector('[data-fc="'+m+'"]');if(b){e.preventDefault();b.click();}
+});
 function bchPage(c){
   var l=L[c-1],items=BCH[c-1],prev=bchPrev(c),next=bchNext(c),n=bchCount(c);
   var h='<div class="bar"><span>BCH · Chương '+c+' · '+l.title+'</span><a class="close" href="#">Đóng ✕</a></div>';
   h+='<div class="lh"><div class="eyebrow">Bộ câu hỏi ôn tập · Chương '+c+'</div><h1>'+l.title+'</h1></div>';
   h+='<p class="sub">'+n+' câu · đáp án đúng tô xanh, giải thích chi tiết ngay bên cạnh, kiến thức nền bấm để mở.</p>';
-  h+='<div class="ctabs" role="tablist"><button type="button" role="tab" data-ctab="nhanh">Đáp án nhanh</button><button type="button" role="tab" data-ctab="chitiet">Đáp án chi tiết</button><button type="button" role="tab" data-ctab="kiemtra">Tự kiểm tra</button></div>';
+  h+='<div class="ctabs" role="tablist"><button type="button" role="tab" data-ctab="nhanh">Đáp án nhanh</button><button type="button" role="tab" data-ctab="chitiet">Đáp án chi tiết</button><button type="button" role="tab" data-ctab="kiemtra">Tự kiểm tra</button><button type="button" role="tab" data-ctab="the">Thẻ học</button></div>';
   h+='<section class="cpane" data-pane="nhanh"><p class="muted">Bấm vào một câu để xem lời giải chi tiết của câu đó.</p><div class="key">'+items.filter(function(i){return i.o;}).map(function(i){return '<button type="button" data-go="'+i.n+'">'+i.n+' <b>'+i.a+'</b></button>';}).join('')+'</div></section>';
   h+='<section class="cpane" data-pane="chitiet">';
   var i=0;
@@ -593,16 +675,18 @@ function bchPage(c){
   }
   h+='</section>';
   h+='<section class="cpane" data-pane="kiemtra"><div id="qzbody"></div></section>';
+  h+='<section class="cpane" data-pane="the"><div id="fcbody"></div></section>';
   h+='<div class="pager">'+(prev?'<a href="#bch-'+prev.n+'"><small>← Chương trước</small>BCH · Chương '+prev.n+'</a>':'<span></span>')+(next?'<a href="#bch-'+next.n+'"><small>Chương sau →</small>BCH · Chương '+next.n+'</a>':'')+'</div>';
   app.innerHTML=h;
   QZ={c:c,n:0,list:[],ok:0,done:0};
-  var t=store('hpt-tab');hubTab(t==='chitiet'||t==='kiemtra'?t:'nhanh',true);
+  var t=store('hpt-tab');hubTab(t==='chitiet'||t==='kiemtra'||t==='the'?t:'nhanh',true);
 }
 function hubTab(name,quiet){
   app.querySelectorAll('.ctabs [data-ctab]').forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-ctab')===name?'true':'false');});
   app.querySelectorAll('.cpane').forEach(function(p){p.classList.toggle('on',p.getAttribute('data-pane')===name);});
   store('hpt-tab',name);
   if(name==='kiemtra'&&!QZ.list.length&&QZ.c)quizNew(QZ.c,999);
+  if(name==='the'&&QZ.c)fcInit(QZ.c);
   if(!quiet){var t=app.querySelector('.ctabs');if(t&&t.getBoundingClientRect().top<0)t.scrollIntoView({block:'start'});}
 }
 window.hubTab=hubTab;
