@@ -352,7 +352,7 @@ var XM=(function(){
  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
  function order(texts,shuf){var id=texts.map(function(_,i){return i;});if(!shuf)return id;
   var plain=texts.map(function(t){return String(t).replace(/<[^>]+>/g,' ');});
-  if(plain.some(function(t){return /(^|[^A-Za-zÀ-ỹ0-9])[A-E]([^A-Za-zÀ-ỹ0-9]|$)/.test(t);}))return id;
+  if(plain.some(function(t){return /^\s*(cả\s+)?[A-E](\s*(,|và|hoặc)\s*[A-E])*(\s+đều\s+(đúng|sai))?\s*\.?\s*$/i.test(t);}))return id;
   if(id.length===2&&plain.every(function(t){return /^\s*(Đúng|Sai)\s*$/i.test(t);}))return id;
   var pinRe=/tất cả|cả hai|cả ba|cả 3|đều đúng|đều sai|(phương án|đáp án|câu|ý) (nào )?trên|không có (phương án|đáp án|câu|ý) nào/i;
   var pin=id.filter(function(i){return pinRe.test(plain[i]);});var free=shuffle(id.filter(function(i){return pin.indexOf(i)<0;}));
@@ -532,7 +532,7 @@ function remapOL(root,f){if(!root)return;var sp=[].slice.call(root.querySelector
   if(j)run.push(b);else{if(run.length>1){var ls=run.map(function(x){return x.textContent;}).sort();run.forEach(function(x,i){x.textContent=ls[i];});}run=[b];}}}
 function optOrderH(it){var id=it.o.map(function(_,i){return i;});
   var plain=it.o.map(function(o){return String(o[1]).replace(/<[^>]+>/g,' ');});
-  if(plain.some(function(t){return /(^|[^A-Za-zÀ-ỹ0-9])[A-E]([^A-Za-zÀ-ỹ0-9]|$)/.test(t);}))return id;
+  if(plain.some(function(t){return /^\s*(cả\s+)?[A-E](\s*(,|và|hoặc)\s*[A-E])*(\s+đều\s+(đúng|sai))?\s*\.?\s*$/i.test(t);}))return id;
   if(id.length===2&&plain.every(function(t){return /^\s*(Đúng|Sai)\s*$/i.test(t);}))return id;
   var pinRe=/tất cả|cả hai|cả ba|cả 3|đều đúng|đều sai|(phương án|đáp án|câu|ý) (nào )?trên|không có (phương án|đáp án|câu|ý) nào/i;
   var pin=id.filter(function(i){return pinRe.test(plain[i]);});
