@@ -735,11 +735,10 @@ if(!window.__cfClick){window.__cfClick=1;document.addEventListener('click',funct
 
 var CFD={};
 CFD[2]={lead:'Chương 2 (câu 23–62) xoay quanh các loại nồng độ, đương lượng gam E và định luật đương lượng. Học bảng ôn nhanh trước, rồi xem từng thẻ để hiểu ký hiệu và cách dùng.',s:[
- {h:'1. Nồng độ phần trăm, gam/lít, độ chuẩn',i:[
+ {h:'1. Nồng độ phần trăm và độ chuẩn',i:[
   {n:'Phần trăm kl/kl',d:'Số gam chất tan trong 100 g dung dịch.',q:'23, 42, 52, 57, 58',f:['C% = {{m_{ct}|m_{dd}}} × 100 = {{m_{ct}|V × d}} × 100'],sf:'C% = {{m_{ct}|m_{dd}}} × 100',w:['m_{ct}: số gam chất tan (g)','m_{dd}: khối lượng dung dịch (g)','V: thể tích dung dịch (ml)','d: khối lượng riêng của dung dịch (g/ml)']},
   {n:'Phần trăm kl/tt',d:'Số gam chất tan trong 100 ml dung dịch.',q:'24, 54, 60',f:['C% = {{m_{ct}|V}} × 100'],tip:'Mẹo nhớ: khi d = 1 (dung dịch loãng như nước) thì C% kl/kl bằng C% kl/tt (câu 43, 62).'},
   {n:'Phần trăm tt/tt',d:'Số ml chất tan trong 100 ml dung dịch, chính là độ cồn.',q:'30, 53, 59',f:['C% = {{V_{ct}|V_{dd}}} × 100'],w:['V_{ct}, V_{dd}: thể tích chất tan, thể tích dung dịch (ml)']},
-  {n:'Nồng độ gam/lít',d:'Số gam chất tan trong 1 lít dung dịch.',f:['C (g/l) = {{m_{ct}|V}} × 1000']},
   {n:'Độ chuẩn T',d:'Số gam chất tan trong 1 ml dung dịch (g/ml).',q:'25, 40',f:['T = {{m_{ct}|V}}']},
   {n:'Độ chuẩn theo chất cần xác định',d:'Số gam chất B tác dụng vừa đủ với 1 ml dung dịch chuẩn A.',q:'28, 41, 48',f:['T_{A/B} = {{N_{A} × E_{B}|1000}}'],w:['N_{A}: nồng độ đương lượng của dung dịch chuẩn A','E_{B}: đương lượng gam của chất cần xác định B'],
    ex:[{q:'48',t:'HCl 0,1N định lượng NaOH (E = 40):',f:['T_{HCl/NaOH} = {{0,1 × 40|1000}} = 0,004 g/ml']}]}]},
@@ -751,22 +750,14 @@ CFD[2]={lead:'Chương 2 (câu 23–62) xoay quanh các loại nồng độ, đ�
    tip:'Bẫy hay gặp: cùng một chất, phản ứng khác thì n khác, phải nhìn phản ứng để đếm (bảng dưới).'},
   {n:'Các trường hợp E đã gặp',sum:0,tb:[['Phản ứng','n','E'],[['NaOH + HCl (câu 44)','1','40'],['H₂SO₄ + 2NaOH (câu 44)','2','49'],['CH₃COOH + NaOH (câu 55)','1','60'],['Na₂CO₃ + HCl → NaHCO₃ (câu 35)','1','106'],['Na₂CO₃ + 2HCl → CO₂ (câu 36)','2','53'],['Bi(OH)₃ + 2HCl → Bi(OH)Cl₂ (câu 32)','2','{{M|2}}'],['KMnO₄ trong acid, nhận 5e (câu 45)','5','31,6'],['H₂C₂O₄ bị oxy hoá, nhường 2e (câu 61)','2','45']]]},
   {n:'Nồng độ đương lượng C_{N}',d:'Số đương lượng gam chất tan trong 1 lít dung dịch (viết tắt N).',q:'26, 27',f:['C_{N} = {{m|E × V}} × 1000'],w:['m: số gam chất tan (g)','E: đương lượng gam chất tan','V: thể tích dung dịch (ml)']},
-  {n:'Khối lượng cần cân để pha',d:'Rút m từ công thức C_{N}.',q:'46, 51',f:['m = {{C_{N} × E × V|1000}}'],ex:[{q:'46',t:'Pha 100 ml NaOH 0,1N:',f:['m = {{0,1 × 40 × 100|1000}} = 0,4 g']}]},
-  {n:'Liên hệ C_{N} và C_{M}',d:'n giống n trong E = {{M|n}}.',f:['C_{N} = n × C_{M}']}]},
+  {n:'Khối lượng cần cân để pha',d:'Rút m từ công thức C_{N}.',q:'46, 51',f:['m = {{C_{N} × E × V|1000}}'],ex:[{q:'46',t:'Pha 100 ml NaOH 0,1N:',f:['m = {{0,1 × 40 × 100|1000}} = 0,4 g']}]}]},
  {h:'3. Định luật đương lượng',i:[
   {n:'Định luật đương lượng',d:'Hai dung dịch phản ứng vừa đủ thì số đương lượng gam bằng nhau.',q:'29, 37, 39, 47, 56',f:['N_{1} × V_{1} = N_{2} × V_{2}'],w:['N_{1}, N_{2}: nồng độ đương lượng hai dung dịch','V_{1}, V_{2}: thể tích hai dung dịch (cùng đơn vị)'],
    ex:[{q:'47',t:'20 ml NaOH 0,1N trung hoà vừa đủ 10 ml acid acetic:',f:['N_{CH₃COOH} = {{0,1 × 20|10}} = 0,2N']},{q:'56',t:'10 ml NaCl 0,1N vừa đủ với 10 ml AgNO₃:',f:['N_{AgNO₃} = {{0,1 × 10|10}} = 0,1N']}]},
   {n:'Thể tích tỉ lệ nghịch nồng độ',d:'Hệ quả hay ra đề: N bằng nhau thì V bằng nhau (câu 37, 38); N khác thì V khác (câu 29, 39).',q:'29, 37, 39',f:['{{V_{1}|V_{2}}} = {{N_{2}|N_{1}}}']},
   {n:'Nồng độ thực khi có K',d:'Nhãn ghi 0,1N nhưng có hệ số hiệu chỉnh K.',q:'38',f:['N_{thực} = N_{lý thuyết} × K']}]},
- {h:'4. Chuyển đổi nồng độ và pha dung dịch',i:[
-  {n:'Đổi từ C% sang loại khác',d:'Chỉ cần nhớ: 1 ml dung dịch nặng d gam, trong đó có {{C% × d|100}} gam chất tan.',f:['C% (kl/tt) = C% (kl/kl) × d','C_{N} = {{C% × d × 10|E}}','C_{M} = {{C% × d × 10|M}}','T = {{C% × d|100}}'],sf:'C_{N} = {{C% × d × 10|E}}',w:['C%: nồng độ phần trăm kl/kl','d: khối lượng riêng (g/ml)','E, M: đương lượng gam, khối lượng mol chất tan'],
-   ex:[{t:'Giáo trình: HCl 37,23%, d = 1,19, E = M = 36,5:',f:['C_{N} = {{37,23 × 1,19 × 10|36,5}} ≈ 12,1 N'],k:'Giáo trình in nhầm 1,21N; đúng là 12,1N.'}]},
-  {n:'Pha dung dịch theo phần trăm',d:'Số gam chất tan cần cân.',q:'49',f:['m_{ct} = {{C% × V|100}}'],ex:[{q:'49',t:'3 lít NaCl 10%:',f:['m_{ct} = {{10 × 3000|100}} = 300 g']}]},
-  {n:'Pha từ dung dịch đặc',d:'Tính m_{ct} theo C_{N} rồi đổi ra thể tích dung dịch đặc cần lấy.',f:['V_{đặc} = {{m_{ct}|C% × d}} × 100'],
-   ex:[{t:'Giáo trình: pha 1 lít NH₃ 2N từ NH₃ 27,33%, d = 0,9000 (E = 17), cần m_{ct} = 34 g:',f:['V_{đặc} = {{34|27,33 × 0,9000}} × 100 ≈ 138,2 ml']}]},
-  {n:'Pha từ tinh thể ngậm nước',d:'Dùng E của dạng ngậm nước.',sum:0,ex:[{t:'H₂C₂O₄·2H₂O có E = 63, pha 2 lít 0,1N:',f:['m = {{0,1 × 63 × 2000|1000}} = 12,6 g']}]},
-  {n:'Trộn hai dung dịch cùng chất tan',d:'Theo nồng độ phần trăm khối lượng.',f:['C% = {{m_{1} × C_{1}% + m_{2} × C_{2}%|m_{1} + m_{2}}}'],w:['m_{1}, m_{2}: khối lượng hai dung dịch, m = V × d (g)','C_{1}%, C_{2}%: nồng độ phần trăm hai dung dịch'],
-   ex:[{t:'Giáo trình: 500 ml HNO₃ 30% (d = 1,2) trộn 500 ml HNO₃ 10% (d = 1,05):',f:['C% = {{600 × 30 + 525 × 10|600 + 525}} ≈ 20,7%']}]}]}]};
+ {h:'4. Pha dung dịch theo phần trăm',i:[
+  {n:'Pha dung dịch theo phần trăm',d:'Số gam chất tan cần cân.',q:'49',f:['m_{ct} = {{C% × V|100}}'],ex:[{q:'49',t:'3 lít NaCl 10%:',f:['m_{ct} = {{10 × 3000|100}} = 300 g']}]}]}]};
 
 CFD[3]={lead:'Chương 3 (câu 63–85) chỉ có 3 công thức tính và hệ số chuyển F. Nhìn đề cho số liệu gì là biết dùng công thức nào:',s:[
  {h:'Nhận diện nhanh',i:[{n:'Đề cho gì → dùng gì',sum:0,tb:[['Đề cho','Phương pháp','Công thức'],[['Khối lượng tủa sau sấy/nung (dạng cân)','Kết tủa khối lượng','P = {{F × b|a}} × 100'],['Khối lượng mẫu trước và sau khi sấy','Bay hơi bằng nhiệt','C = {{a − b|a}} × 100'],['Khối lượng bình hấp thụ trước và sau','Bay hơi bằng thuốc thử','C = {{m_{2} − m_{1}|a}} × 100']]]}]},
@@ -774,7 +765,7 @@ CFD[3]={lead:'Chương 3 (câu 63–85) chỉ có 3 công thức tính và hệ 
   {n:'Hàm lượng theo kết tủa',d:'Tạo tủa hoàn toàn, lọc, rửa, sấy hoặc nung đến khối lượng không đổi (dạng cân) rồi cân.',q:'72, 75–81',f:['P = {{F × b|a}} × 100'],w:['P: hàm lượng chất cần xác định (%)','F: hệ số chuyển (thừa số chuyển)','b: khối lượng dạng cân, tức tủa sau sấy/nung (g)','a: khối lượng mẫu ban đầu (g)'],
    ex:[{q:'76',t:'0,3980 g mẫu pyrit cho 1,0780 g BaSO₄ (M = 233). Tính % S:',f:['F = {{S|BaSO₄}} = {{32|233}} = 0,1373','P = {{0,1373 × 1,0780|0,3980}} × 100 ≈ 37,2%']}]},
   {n:'Hệ số chuyển F',d:'Số gam chất cần tìm có trong 1 gam dạng cân.',q:'75–81',f:['F = {{x × M_{chất cần xác định}|y × M_{dạng cân}}}'],w:['x, y: hệ số để số nguyên tử nguyên tố chung ở tử và mẫu bằng nhau (Fe₂O₃ có 2 Fe nên tử là 2Fe)'],
-   tb:[['Cần tìm / dạng cân','F'],[['Fe / Fe₂O₃ (câu 77, 80)','{{2Fe|Fe₂O₃}} = {{112|160}} = 0,7'],['Fe₃O₄ / Fe₂O₃ (câu 81)','{{2Fe₃O₄|3Fe₂O₃}} = {{464|480}} = 0,9667'],['S / BaSO₄ (câu 76)','{{S|BaSO₄}} = {{32|233}} = 0,1373'],['P / Mg₂P₂O₇ (câu 78)','{{2P|Mg₂P₂O₇}} = {{62|222}} = 0,2793'],['P₂O₅ / Mg₂P₂O₇ (câu 79)','{{P₂O₅|Mg₂P₂O₇}} = {{142|222}} = 0,6396'],['CaCl₂ / CaO','{{CaCl₂|CaO}} = {{111|56}} = 1,982']]],
+   tb:[['Cần tìm / dạng cân','F'],[['Fe / Fe₂O₃ (câu 77, 80)','{{2Fe|Fe₂O₃}} = {{112|160}} = 0,7'],['Fe₃O₄ / Fe₂O₃ (câu 81)','{{2Fe₃O₄|3Fe₂O₃}} = {{464|480}} = 0,9667'],['S / BaSO₄ (câu 76)','{{S|BaSO₄}} = {{32|233}} = 0,1373'],['P / Mg₂P₂O₇ (câu 78)','{{2P|Mg₂P₂O₇}} = {{62|222}} = 0,2793'],['P₂O₅ / Mg₂P₂O₇ (câu 79)','{{P₂O₅|Mg₂P₂O₇}} = {{142|222}} = 0,6396']]],
    tip:'Ghi nhớ: một chất có nhiều dạng cân thì nên chọn dạng cân có F nhỏ nhất.'}]},
  {h:'2. Bay hơi bằng nhiệt',i:[
   {n:'Độ ẩm / chất bay hơi',d:'Sấy đến khối lượng không đổi; phần mất đi là chất bay hơi. Dùng xác định độ ẩm dược liệu, hoá chất, nước kết tinh.',q:'63, 68, 70, 82, 84, 85',f:['C = {{a − b|a}} × 100'],w:['C: hàm lượng chất bay hơi, độ ẩm (%)','a: khối lượng mẫu trước khi sấy (g)','b: khối lượng mẫu sau khi sấy (g)'],
@@ -803,8 +794,7 @@ CFD[4]={lead:'Chương 4 (câu 86–141): pha dung dịch chuẩn độ, hệ s�
   {n:'Nồng độ dung dịch cần xác định',q:'101, 194',f:['N_{1} = {{N_{2} × V_{2}|V_{1}}}'],w:['N_{2}, V_{2}: dung dịch chuẩn độ trên buret','V_{1}: thể tích dung dịch đem chuẩn độ (ml)']},
   {n:'Nồng độ % / hàm lượng %',d:'Chọn dòng theo cách lấy mẫu.',q:'116, 118–124',f:['C% = {{N_{2} × V_{2} × E × V_{đm}|V × 10 × V_{1}}}'],w:['E: đương lượng gam chất cần xác định','V_{đm}: thể tích bình định mức (ml)','V: thể tích mẫu (ml); a: khối lượng mẫu (g)'],
    tb:[['Mẫu','Công thức'],[['Thể tích, không pha loãng','C% = {{N_{2} × V_{2} × E|10 × V_{1}}}'],['Thể tích, có pha loãng','C% = {{N_{2} × V_{2} × E × V_{đm}|V × 10 × V_{1}}}'],['Khối lượng, không pha loãng','C% = {{N_{2} × V_{2} × E|a × 10}}'],['Khối lượng, có pha loãng','C% = {{N_{2} × V_{2} × E × V_{đm}|a × 10 × V_{1}}}']]],
-   ex:[{q:'121',t:'0,500 g NaOH pha thành 100 ml, lấy 10 ml chuẩn hết 10 ml acid oxalic 0,1N:',f:['C% = {{0,1 × 10 × 40 × 100|0,500 × 10 × 10}} = 80%']}],tip:'Dung dịch chuẩn có K thì thay N_{2} bằng K × N_{LT}.'},
-  {n:'Tính qua độ chuẩn (cách 2)',d:'Cho kết quả giống hệt công thức trên.',sum:0,f:['T_{R/X} = {{N_{R} × E_{X}|1000}}','m_{1} = V_{2} × T_{R/X}']}]},
+   ex:[{q:'121',t:'0,500 g NaOH pha thành 100 ml, lấy 10 ml chuẩn hết 10 ml acid oxalic 0,1N:',f:['C% = {{0,1 × 10 × 40 × 100|0,500 × 10 × 10}} = 80%']}],tip:'Dung dịch chuẩn có K thì thay N_{2} bằng K × N_{LT}.'}]},
  {h:'5. Chuẩn độ thừa trừ và thay thế',i:[
   {n:'Thừa trừ (chuẩn độ ngược)',d:'Cho dư R (N_{2}, V_{2}), chuẩn phần dư bằng R′ (N_{3}, V_{3}). Thay N_{2}V_{2} bằng phần chênh lệch.',q:'104, 117',f:['N_{1}V_{1} + N_{3}V_{3} = N_{2}V_{2}','C% = {{(N_{2}V_{2} − N_{3}V_{3}) × E × V_{đm}|V × 10 × V_{1}}}'],sf:'C% = {{(N_{2}V_{2} − N_{3}V_{3}) × E × V_{đm}|V × 10 × V_{1}}}',
    ex:[{q:'117',t:'10 ml glucose pha thành 250 ml; 5 ml + 10 ml iod 0,1N; iod dư hết 4 ml thiosulfat 0,1N (E = 90):',f:['C% = {{(0,1 × 10 − 0,1 × 4) × 90 × 250|10 × 10 × 5}} = 27%']}]},
@@ -813,18 +803,16 @@ CFD[4]={lead:'Chương 4 (câu 86–141): pha dung dịch chuẩn độ, hệ s�
 
 CFD[5]={lead:'Chương 5 (câu 142–243): tính pH, chọn chỉ thị, sai số chỉ thị và tính kết quả định lượng acid – base.',s:[
  {h:'1. Các đại lượng cơ bản',i:[
-  {n:'pH và pOH',f:['pH = −lg[H⁺]','pH + pOH = 14'],sf:'pH = −lg[H⁺]; pH + pOH = 14'},
-  {n:'pK của acid, base',f:['pK_{A} = −lg K_{A}; pK_{B} = −lg K_{B}','pK_{A} + pK_{B} = 14'],sf:'pK_{A} + pK_{B} = 14'}]},
+  {n:'pH và pOH',q:'174, 175, 177, 178',f:['pH = −lg[H⁺]','pH + pOH = 14'],sf:'pH = −lg[H⁺]; pH + pOH = 14'}]},
  {h:'2. Tính pH dung dịch',i:[
   {n:'Acid mạnh',q:'174',f:['pH = −lg C_{A}'],ex:[{q:'174',t:'H₂SO₄ 0,05M có [H⁺] = 2 × 0,05 = 0,1:',f:['pH = −lg 0,1 = 1,00']}],tip:'Bẫy: acid nhiều nấc phải nhân số H⁺ trước khi lấy lg.'},
   {n:'Base mạnh',q:'175, 177',f:['pH = 14 + lg C_{B}'],ex:[{q:'175',t:'Ba(OH)₂ 0,05M có [OH⁻] = 0,1:',f:['pH = 14 + lg 0,1 = 13,0']}]},
   {n:'Acid yếu',q:'179',f:['pH = {{1|2}}pK_{A} − {{1|2}}lg C_{A}'],ex:[{q:'179',t:'HCOOH 0,1M, pK_{A} = 4:',f:['pH = {{1|2}} × 4 − {{1|2}} × lg 0,1 = 2,5']}]},
   {n:'Base yếu',q:'178',f:['pH = 14 − {{1|2}}pK_{B} + {{1|2}}lg C_{B}'],ex:[{q:'178',t:'NH₃ 0,1M, pK_{B} = 4,8:',f:['pH = 14 − 2,4 − 0,5 = 11,1']}]},
   {n:'Dung dịch đệm HA/A⁻',q:'176',f:['pH = pK_{A} + lg{{C_{B}|C_{A}}}'],tip:'Mẹo nhớ: C_{A} = C_{B} thì pH = pK_{A} (câu 176: CH₃COOH/CH₃COONa 0,1M → pH = 4,74).'},
-  {n:'Chất lưỡng tính',d:'Ví dụ NaHCO₃, NaHS.',f:['pH = {{1|2}}(pK_{A1} + pK_{A2})']},
-  {n:'pH tại điểm tương đương',d:'Acid mạnh – base mạnh: pH_{tđ} = 7 (câu 143). Acid yếu chuẩn bằng base mạnh: dung dịch muối có tính base, pH_{tđ} > 7. Base yếu chuẩn bằng acid mạnh: pH_{tđ} < 7.',q:'143, 144',f:['pH_{tđ} = 7 + {{1|2}}pK_{A} + {{1|2}}lg C'],sf:'pH_{tđ} = 7 + {{1|2}}pK_{A} + {{1|2}}lg C',ex:[{t:'Giáo trình: CH₃COOH 0,1N chuẩn bằng NaOH 0,1N: pH_{tđ} ≈ 8,87.'}]}]},
+  {n:'pH tại điểm tương đương',d:'Không cần tính, chỉ cần nhớ các giá trị đề hay dùng.',q:'143, 144, 187, 234',tb:[['Phép chuẩn độ','pH_{tđ}'],[['Acid mạnh – base mạnh (câu 143)','= 7'],['CH₃COOH bằng NaOH, còn CH₃COONa (câu 144)','> 7'],['CH₃COOH 0,1N bằng NaOH 0,1N (câu 234)','≈ 8,87'],['Na₂CO₃ bằng HCl, 2 điểm tương đương (câu 187)','8,4 và 3,7']]]}]},
  {h:'3. Chỉ thị acid – base',i:[
-  {n:'Khoảng đổi màu',d:'Mắt chỉ thấy đổi màu khi tỉ lệ hai dạng chỉ thị trong khoảng 0,1 đến 10. pT là pH lúc dừng chuẩn độ, thường bằng pK_{HInd}.',f:['pH = pK_{HInd} ± 1'],
+  {n:'Chỉ thị hay gặp',d:'pT là pH lúc dừng chuẩn độ.',q:'146, 147, 157, 159, 184, 187, 192',
    tb:[['Chỉ thị','Khoảng đổi màu','Màu acid → base','pT'],[['Methyl da cam','3,1 – 4,4','hồng → vàng','4'],['Đỏ methyl','4,2 – 6,2','đỏ → vàng','5'],['Phenolphtalein','8,0 – 10,0','không màu → hồng','9']]],
    tip:'Chọn chỉ thị có khoảng đổi màu nằm trong bước nhảy pH, càng gần pH_{tđ} càng tốt.'}]},
  {h:'4. Sai số chỉ thị',p:'So pT với pH_{tđ}: pT < pH_{tđ} → lúc dừng còn dư acid; pT > pH_{tđ} → còn dư base. Dư chất mạnh hay chất yếu quyết định dùng công thức nào.',i:[
@@ -843,28 +831,21 @@ CFD[5]={lead:'Chương 5 (câu 142–243): tính pH, chọn chỉ thị, sai s�
 CFD[6]={lead:'Chương 6 (câu 244–292): hằng số bền của phức, chuẩn độ bằng EDTA (complexon III), pha dung dịch và độ cứng của nước.',s:[
  {h:'1. Hằng số bền của phức',i:[
   {n:'Hằng số bền β',d:'β càng lớn thì phức càng bền.',q:'244, 271',f:['M + Y ⇌ MY','β = {{[MY]|[M][Y]}}'],sf:'β = {{[MY]|[M][Y]}}',w:['[M], [Y], [MY]: nồng độ cân bằng ion kim loại, phối tử, phức'],
-   ex:[{q:'244',t:'Phức có 6 phối tử CN⁻ thì [CN⁻] có số mũ 6:',f:['β = {{[Fe(CN)₆^{3−}]|[Fe^{3+}][CN⁻]^{6}}}']}]},
-  {n:'Hằng số không bền',d:'Nghịch đảo của hằng số bền.',f:['K_{kb} = {{1|β}}  (K_{b} × K_{kb} = 1)'],sf:'K_{kb} = {{1|β}}'},
-  {n:'Hằng số bền chung',d:'Bằng tích hằng số bền từng nấc.',f:['K_{b} = K_{b1} × K_{b2} × … × K_{bn}']}]},
- {h:'2. Hằng số bền điều kiện β′',i:[
-  {n:'Hằng số bền điều kiện',d:'Tính đến phản ứng phụ của ion kim loại (với OH⁻, NH₃) và của EDTA (với H⁺).',f:['β′ = {{β|α_{M} × α_{Y(H)}}}'],w:['α_{M}: hệ số ảnh hưởng do kim loại tạo phức phụ','α_{Y(H)}: hệ số ảnh hưởng do EDTA bị proton hoá (pH càng thấp càng lớn)'],
-   ex:[{t:'Giáo trình: MgY²⁻ ở pH 11, β = 10^{8,7}, α_{Mg(OH)} = 1,38, α_{Y(H)} = 1,89:',f:['β′ = {{10^{8,7}|1,38 × 1,89}} ≈ 10^{8,28}']}]},
-  {n:'Hệ số α',sum:0,f:['α_{M(OH)} = 1 + β_{MOH}[OH⁻]','α_{Y(H)} = 1 + {{[H⁺]|K_{4}}} + {{[H⁺]^{2}|K_{3}K_{4}}} + {{[H⁺]^{3}|K_{2}K_{3}K_{4}}} + {{[H⁺]^{4}|K_{1}K_{2}K_{3}K_{4}}}'],w:['K_{1} … K_{4}: 4 hằng số acid của H₄Y (EDTA)']}]},
- {h:'3. Chuẩn độ bằng EDTA',p:'EDTA luôn phản ứng với ion kim loại theo tỉ lệ 1 : 1, bất kể hoá trị, nên tính theo mol.',i:[
+   ex:[{q:'244',t:'Phức có 6 phối tử CN⁻ thì [CN⁻] có số mũ 6:',f:['β = {{[Fe(CN)₆^{3−}]|[Fe^{3+}][CN⁻]^{6}}}']}]}]},
+ {h:'2. Chuẩn độ bằng EDTA',p:'EDTA luôn phản ứng với ion kim loại theo tỉ lệ 1 : 1, bất kể hoá trị, nên tính theo mol.',i:[
   {n:'Chuẩn độ trực tiếp',q:'284, 289, 290',f:['C_{M} = {{C_{EDTA} × V_{EDTA}|V_{mẫu}}}'],w:['C_{EDTA}, V_{EDTA}: nồng độ mol và thể tích EDTA đã dùng','V_{mẫu}: thể tích dung dịch ion kim loại (ml)'],
    ex:[{q:'289',t:'10 ml Ca²⁺ hết 8,25 ml EDTA 0,1M:',f:['C_{Ca} = {{0,1 × 8,25|10}} = 0,0825M']}]},
   {n:'Đổi sang nồng độ đương lượng',d:'n là điện tích ion kim loại (Ca²⁺, Ba²⁺: n = 2).',q:'281',f:['C_{N} = n × C_{M}'],ex:[{q:'281',t:'Ba²⁺ 0,125M:',f:['C_{N} = 2 × 0,125 = 0,250N']}]},
   {n:'Chuẩn độ thừa trừ (ngược)',d:'Cho EDTA dư, chuẩn lượng EDTA thừa bằng Mg²⁺.',q:'280, 288',f:['C_{M} = {{C_{EDTA}V_{EDTA} − C_{Mg}V_{Mg}|V_{mẫu}}}'],
    ex:[{q:'280',t:'10 ml Ba²⁺ + 20 ml EDTA 0,1M; EDTA dư hết 7,5 ml MgCl₂ 0,1M:',f:['C_{Ba} = {{0,1 × 20 − 0,1 × 7,5|10}} = 0,125M']}]}]},
- {h:'4. Pha dung dịch',i:[
+ {h:'3. Pha dung dịch',i:[
   {n:'Pha dung dịch EDTA',d:'M của EDTA ngậm 2 nước (C₁₀H₁₄O₈N₂Na₂·2H₂O) = 372.',q:'274, 275',f:['m = C_{M} × M × V_{(lít)}'],ex:[{q:'274',t:'1 lít EDTA 0,01M:',f:['m = 0,01 × 372 × 1 = 3,72 g']}]},
   {n:'Pha MgCl₂ từ MgO',d:'n_{MgO} = n_{MgCl₂} = C_{M} × V; thể tích HCl đặc theo C% và d.',q:'276–278, 292',f:['V_{HCl} = {{m_{HCl}|C% × d}} × 100'],
    ex:[{q:'277–278',t:'100 ml MgCl₂ 0,1M: n = 0,01 mol → m_{MgO} = 0,40 g; cần 0,02 mol HCl = 0,73 g, HCl 37% (d = 1,1):',f:['V_{HCl} = {{0,73|37 × 1,1}} × 100 ≈ 1,79 ml']}]}]},
- {h:'5. Độ cứng của nước',i:[
+ {h:'4. Độ cứng của nước',i:[
   {n:'Độ cứng Đức',d:'1 độ Đức ứng với 1 g CaO trong 100 lít nước (CaO = 56).',q:'267, 285, 291',f:['Độ cứng (°Đ) = {{C_{EDTA} × V_{EDTA} × 56|V_{nước}}} × 100'],w:['C_{EDTA}: nồng độ mol EDTA','V_{EDTA}, V_{nước}: thể tích EDTA và mẫu nước (ml)'],
    tb:[['Độ cứng','Loại nước'],[['dưới 4°','rất mềm'],['4° – 8°','mềm'],['8° – 16°','vừa'],['16° – 24°','cứng']]],
-   ex:[{q:'285',t:'100 ml nước hết 8,5 ml EDTA 0,01M:',f:['Độ cứng = {{0,01 × 8,5 × 56|100}} × 100 = 4,76° → nước mềm']},{q:'291',t:'50 ml nước hết 8,0 ml EDTA 0,01M:',f:['Độ cứng = {{0,01 × 8,0 × 56|50}} × 100 = 8,96° → nước vừa']}]},
-  {n:'Độ cứng Pháp',d:'1 độ Pháp ứng với 1 g CaCO₃ trong 100 lít nước (CaCO₃ = 100): thay 56 bằng 100.',f:['Độ cứng (°P) = {{C_{EDTA} × V_{EDTA} × 100|V_{nước}}} × 100']}]}]};
+   ex:[{q:'285',t:'100 ml nước hết 8,5 ml EDTA 0,01M:',f:['Độ cứng = {{0,01 × 8,5 × 56|100}} × 100 = 4,76° → nước mềm']},{q:'291',t:'50 ml nước hết 8,0 ml EDTA 0,01M:',f:['Độ cứng = {{0,01 × 8,0 × 56|50}} × 100 = 8,96° → nước vừa']}]}]}]};
 
 var CT={2:function(){return cfRender(2,CFD[2]);},3:function(){return cfRender(3,CFD[3]);},4:function(){return cfRender(4,CFD[4]);},5:function(){return cfRender(5,CFD[5]);},6:function(){return cfRender(6,CFD[6]);}};
 
