@@ -297,6 +297,20 @@ body{font-size:17px}
 .kn .ans,.kn details>summary{font-size:16px}
 
 @media (max-width:600px){.ctabs{flex-wrap:nowrap;gap:0}.ctabs button{flex:1 1 0;padding:0 4px;font-size:15px;white-space:nowrap}}
+/* tab Công thức (tổng hợp công thức theo chương) */
+.ctf h2{font-size:19px;color:var(--navy);margin:22px 0 8px;padding-bottom:5px;border-bottom:2px solid var(--line)}
+.ctf h2:first-child{margin-top:4px}
+.ctf .fm{border-radius:8px;margin:8px 0}
+.ctf .td{margin:6px 0 4px;line-height:1.75}
+.ctf .td div{padding-left:14px}
+.ctf table.t{margin:8px 0}
+.ctf table.t td{vertical-align:middle}
+.ctf table.sm td:first-child{white-space:normal}
+.ctf table.t td:last-child{white-space:nowrap}
+@media (max-width:600px){.ctf .fm{font-size:15px;padding:10px 8px}.ctf table.t{font-size:13.5px}.ctf table.t th,.ctf table.t td{padding:4px 5px}}
+.ctf .exp{margin:10px 0}
+.ctf .exp b.h{display:block;color:var(--navy);margin-bottom:4px}
+@media (max-width:600px){.ctabs.c5{overflow-x:auto;scrollbar-width:none}.ctabs.c5::-webkit-scrollbar{display:none}.ctabs.c5 button{flex:0 0 auto;padding:0 9px}}
 /* thẻ học (flashcards) */
 .ctabs button[data-ctab="the"]{white-space:nowrap}
 @media (max-width:600px){.ctabs button{font-size:13.5px;padding:0 2px}}
@@ -674,12 +688,66 @@ document.addEventListener('keydown',function(e){
     if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5||Date.now()-t0>800)return;
     var b=document.querySelector('#fcbody [data-fc="'+(dx<0?'next':'prev')+'"]');if(b&&!b.disabled)b.click();},{passive:true});
 })();
+/* Tổng hợp công thức theo chương (tab "Công thức"); chương nào có mục ở đây mới hiện tab */
+var CT={3:function(){
+  function td(a){return '<div class="td">Trong đó:'+a.map(function(x){return '<div>'+fx(x)+'</div>';}).join('')+'</div>';}
+  var h='<div class="ctf">';
+  h+='<p class="sub">Chương 3 chỉ có 3 công thức. Nhìn đề cho số liệu gì là biết dùng công thức nào:</p>';
+  h+='<table class="t sm"><tr><th>Đề cho</th><th>Phương pháp</th><th>Công thức</th></tr>'
+   +'<tr><td>Khối lượng tủa sau sấy/nung (dạng cân)</td><td>Kết tủa khối lượng</td><td>'+fx('P = {{F × b|a}} × 100')+'</td></tr>'
+   +'<tr><td>Khối lượng mẫu trước và sau khi sấy</td><td>Bay hơi bằng nhiệt</td><td>'+fx('C = {{a − b|a}} × 100')+'</td></tr>'
+   +'<tr><td>Khối lượng bình hấp thụ trước và sau</td><td>Bay hơi bằng thuốc thử</td><td>'+fx('C = {{m<sub>2</sub> − m<sub>1</sub>|a}} × 100')+'</td></tr></table>';
+
+  h+='<h2>1. Kết tủa khối lượng</h2>';
+  h+='<p>Cho thuốc thử tạo tủa hoàn toàn với chất cần tìm, lọc, rửa, sấy hoặc nung đến khối lượng không đổi (dạng cân) rồi cân.</p>';
+  h+=F(['P = {{F × b|a}} × 100']);
+  h+=td(['P: hàm lượng chất cần xác định (%)','F: hệ số chuyển (thừa số chuyển)','b: khối lượng dạng cân, tức tủa sau khi sấy/nung (g)','a: khối lượng mẫu ban đầu (g)']);
+
+  h+='<h2>2. Hệ số chuyển F</h2>';
+  h+='<p>F cho biết 1 gam dạng cân chứa bao nhiêu gam chất cần tìm.</p>';
+  h+=F(['F = {{x × M<sub>chất cần xác định</sub>|y × M<sub>dạng cân</sub>}}']);
+  h+=td(['M: khối lượng mol phân tử (hoặc nguyên tử)','x, y: hệ số để số nguyên tử của nguyên tố chung ở tử và mẫu bằng nhau (ví dụ Fe<sub>2</sub>O<sub>3</sub> có 2 Fe nên tử là 2Fe)']);
+  h+='<table class="t sm"><tr><th>Cần tìm</th><th>Dạng cân</th><th>F</th></tr>'
+   +'<tr><td>Fe</td><td>Fe<sub>2</sub>O<sub>3</sub></td><td>'+fx('{{2Fe|Fe<sub>2</sub>O<sub>3</sub>}} = {{112|160}} = 0,7')+'</td></tr>'
+   +'<tr><td>Fe<sub>3</sub>O<sub>4</sub></td><td>Fe<sub>2</sub>O<sub>3</sub></td><td>'+fx('{{2Fe<sub>3</sub>O<sub>4</sub>|3Fe<sub>2</sub>O<sub>3</sub>}} = {{464|480}} = 0,9667')+'</td></tr>'
+   +'<tr><td>S</td><td>BaSO<sub>4</sub></td><td>'+fx('{{S|BaSO<sub>4</sub>}} = {{32|233}} = 0,1373')+'</td></tr>'
+   +'<tr><td>P</td><td>Mg<sub>2</sub>P<sub>2</sub>O<sub>7</sub></td><td>'+fx('{{2P|Mg<sub>2</sub>P<sub>2</sub>O<sub>7</sub>}} = {{62|222}} = 0,2793')+'</td></tr>'
+   +'<tr><td>P<sub>2</sub>O<sub>5</sub></td><td>Mg<sub>2</sub>P<sub>2</sub>O<sub>7</sub></td><td>'+fx('{{P<sub>2</sub>O<sub>5</sub>|Mg<sub>2</sub>P<sub>2</sub>O<sub>7</sub>}} = {{142|222}} = 0,6396')+'</td></tr>'
+   +'<tr><td>CaCl<sub>2</sub></td><td>CaO</td><td>'+fx('{{CaCl<sub>2</sub>|CaO}} = {{111|56}} = 1,982')+'</td></tr></table>';
+  h+='<div class="tip">Ghi nhớ: nếu một chất có nhiều dạng cân, nên chọn dạng cân có F nhỏ nhất.</div>';
+  h+='<div class="exp"><b class="h">Ví dụ</b>Cân 0,3980 g mẫu pyrit khô, hoà tan và tạo tủa, thu được 1,0780 g BaSO<sub>4</sub>. Tính hàm lượng % S (S = 32; Ba = 137; O = 16).'
+   +'<div class="td">Cho:<div>a = 0,3980 g (mẫu)</div><div>b = 1,0780 g (dạng cân BaSO<sub>4</sub>)</div></div><div class="td">Tìm:<div>P (% S)</div></div>'
+   +'<p>Chất cần tìm là S nhưng thứ đem cân là BaSO<sub>4</sub> (M = 137 + 32 + 64 = 233), nên trước hết tính hệ số chuyển từ BaSO<sub>4</sub> sang S:</p>'
+   +F(['F = {{S|BaSO<sub>4</sub>}} = {{32|233}} = 0,1373'])
+   +'<p>Sau đó thay vào công thức kết tủa khối lượng:</p>'
+   +F(['P = {{F × b|a}} × 100','P = {{0,1373 × 1,0780|0,3980}} × 100 ≈ 37,2%'])+'</div>';
+
+  h+='<h2>3. Bay hơi bằng nhiệt</h2>';
+  h+='<p>Sấy mẫu đến khối lượng không đổi; phần khối lượng bị mất là chất bay hơi. Dùng để xác định độ ẩm dược liệu, hoá chất và nước kết tinh.</p>';
+  h+=F(['C = {{a − b|a}} × 100']);
+  h+=td(['C: hàm lượng chất bay hơi, độ ẩm (%)','a: khối lượng mẫu trước khi sấy (g)','b: khối lượng mẫu sau khi sấy (g)']);
+  h+='<div class="exp"><b class="h">Ví dụ</b>Khối lượng mẫu trước và sau khi sấy đến khối lượng không đổi là 1,5738 g và 1,4779 g. Tính độ ẩm.'
+   +'<div class="td">Cho:<div>a = 1,5738 g</div><div>b = 1,4779 g</div></div><div class="td">Tìm:<div>C (độ ẩm %)</div></div>'
+   +'<p>Phần khối lượng mất đi khi sấy chính là nước, nên lấy hiệu trước và sau chia cho khối lượng ban đầu:</p>'
+   +F(['C = {{a − b|a}} × 100','C = {{1,5738 − 1,4779|1,5738}} × 100 = {{0,0959|1,5738}} × 100 ≈ 6,09%'])+'</div>';
+  h+='<div class="tip">Bẫy hay gặp: đề cho khối lượng cả lọ cân. Phải trừ lọ ra trước. Ví dụ lọ 2,3 g; lọ + mẫu 3,1 g; lọ + mẫu sau sấy 2,9 g thì a = 3,1 − 2,3 = 0,8 g và a − b = 3,1 − 2,9 = 0,2 g, nên'+F(['C = {{0,2|0,8}} × 100 = 25,0%'])+'</div>';
+
+  h+='<h2>4. Bay hơi bằng thuốc thử</h2>';
+  h+='<p>Dùng thuốc thử dư làm chất cần tìm bay hơi, cho khí đi vào bình hấp thụ; bình nặng thêm bao nhiêu thì chất bay hơi nặng bấy nhiêu.</p>';
+  h+=F(['C = {{m<sub>2</sub> − m<sub>1</sub>|a}} × 100']);
+  h+=td(['C: hàm lượng chất bay hơi (%)','m<sub>1</sub>: khối lượng bình trước khi hấp thụ (g)','m<sub>2</sub>: khối lượng bình sau khi hấp thụ (g)','a: khối lượng mẫu thử (g)']);
+  h+='<div class="exp"><b class="h">Ví dụ</b>Cân 1,0000 g thuốc viên, xử lý bằng H<sub>2</sub>SO<sub>4</sub> loãng dư, khí bay ra được hấp thụ vào bình NaOH đặc; bình nặng thêm 0,4110 g. Tính % NaHCO<sub>3</sub>.'
+   +'<div class="td">Cho:<div>a = 1,0000 g</div><div>m<sub>2</sub> − m<sub>1</sub> = 0,4110 g (khí CO<sub>2</sub>)</div></div><div class="td">Tìm:<div>% NaHCO<sub>3</sub></div></div>'
+   +'<p>Công thức gốc chỉ cho % CO<sub>2</sub> (41,1%, đây là đáp án bẫy). Vì đề hỏi NaHCO<sub>3</sub> mà mỗi NaHCO<sub>3</sub> sinh ra 1 CO<sub>2</sub>, ta nhân thêm hệ số chuyển từ CO<sub>2</sub> sang NaHCO<sub>3</sub>:</p>'
+   +F(['F = {{NaHCO<sub>3</sub>|CO<sub>2</sub>}} = {{84|44}} = 1,909','C = F × {{m<sub>2</sub> − m<sub>1</sub>|a}} × 100','C = 1,909 × {{0,4110|1,0000}} × 100 ≈ 78,5%'])+'</div>';
+  return h+'</div>';
+}};
 function bchPage(c){
   var l=L[c-1],items=BCH[c-1],prev=bchPrev(c),next=bchNext(c),n=bchCount(c);
   var h='<div class="bar"><span>BCH · Chương '+c+' · '+l.title+'</span><a class="close" href="#">Đóng ✕</a></div>';
   h+='<div class="lh"><div class="eyebrow">Bộ câu hỏi ôn tập · Chương '+c+'</div><h1>'+l.title+'</h1></div>';
   h+='<p class="sub">'+n+' câu · đáp án đúng tô xanh, giải thích chi tiết ngay bên cạnh, kiến thức nền bấm để mở.</p>';
-  h+='<div class="ctabs" role="tablist"><button type="button" role="tab" data-ctab="nhanh">Đáp án nhanh</button><button type="button" role="tab" data-ctab="chitiet">Đáp án chi tiết</button><button type="button" role="tab" data-ctab="kiemtra">Tự kiểm tra</button><button type="button" role="tab" data-ctab="the">Thẻ học</button></div>';
+  h+='<div class="ctabs'+(CT[c]?' c5':'')+'" role="tablist"><button type="button" role="tab" data-ctab="nhanh">Đáp án nhanh</button><button type="button" role="tab" data-ctab="chitiet">Đáp án chi tiết</button><button type="button" role="tab" data-ctab="kiemtra">Tự kiểm tra</button><button type="button" role="tab" data-ctab="the">Thẻ học</button>'+(CT[c]?'<button type="button" role="tab" data-ctab="congthuc">Công thức</button>':'')+'</div>';
   h+='<section class="cpane" data-pane="nhanh"><p class="muted">Bấm vào một câu để xem lời giải chi tiết của câu đó.</p><div class="key">'+items.filter(function(i){return i.o;}).map(function(i){return '<button type="button" data-go="'+i.n+'">'+i.n+' <b>'+i.a+'</b></button>';}).join('')+'</div></section>';
   h+='<section class="cpane" data-pane="chitiet">';
   var i=0;
@@ -694,10 +762,11 @@ function bchPage(c){
   h+='</section>';
   h+='<section class="cpane" data-pane="kiemtra"><div id="qzbody"></div></section>';
   h+='<section class="cpane" data-pane="the"><div id="fcbody"></div></section>';
+  if(CT[c])h+='<section class="cpane" data-pane="congthuc">'+CT[c]()+'</section>';
   h+='<div class="pager">'+(prev?'<a href="#bch-'+prev.n+'"><small>← Chương trước</small>BCH · Chương '+prev.n+'</a>':'<span></span>')+(next?'<a href="#bch-'+next.n+'"><small>Chương sau →</small>BCH · Chương '+next.n+'</a>':'')+'</div>';
   app.innerHTML=h;
   QZ={c:c,n:0,list:[],ok:0,done:0};
-  var t=store('hpt-tab');hubTab(t==='chitiet'||t==='kiemtra'||t==='the'?t:'nhanh',true);
+  var t=store('hpt-tab');hubTab(t==='chitiet'||t==='kiemtra'||t==='the'||(t==='congthuc'&&CT[c])?t:'nhanh',true);
 }
 function hubTab(name,quiet){
   app.querySelectorAll('.ctabs [data-ctab]').forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-ctab')===name?'true':'false');});
