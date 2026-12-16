@@ -69,6 +69,7 @@
 .xstat b{color:var(--xink);font-size:20px;margin-right:4px}
 .xf{display:block;font-weight:600;margin:12px 0 6px}
 .xsel{width:100%;min-height:44px;border-radius:10px;border:1.5px solid var(--xline);padding:0 10px;background:var(--xcard);color:var(--xink);font-size:17px;font-family:inherit}
+.xchs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 16px;margin:4px 0 2px}.xchs .xtgl{margin-top:6px;align-items:flex-start}.xchs .xtgl input{flex:none;margin-top:2px}.xtgl.xall{font-weight:700;padding-bottom:8px;border-bottom:1px solid var(--xline);margin-bottom:4px}
 .xtgl{display:flex;align-items:center;gap:10px;margin-top:12px}.xtgl input{width:22px;height:22px;accent-color:var(--xp)}
 .xnote{font-size:15px;color:var(--xmute);margin:8px 0 0;font-style:italic}
 .xm{--xtop:120px}
@@ -484,22 +485,37 @@ var XM=(function(){
 })();
 /* trang thiết lập bài trộn */
 XM.mixer=function(el,cfg){
+ var sel=cfg.groups.map(function(){return true;}),kind='all';
  function draw(){
   var st=XM.stats(cfg.statsKey),all=cfg.items,done=all.filter(function(q){return st[q.id];}).length,
-      wrong=all.filter(function(q){return st[q.id]&&st[q.id].last===0;}),fresh=all.filter(function(q){return !st[q.id];}),warn=all.filter(function(q){return q.warn;});
-  var opts='<option value="all">Tất cả '+all.length+' câu</option>'+cfg.groups.map(function(g,i){return '<option value="g'+i+'">'+g.label+' ('+g.items.length+' câu)</option>';}).join('')+
-   '<option value="wrong">Chỉ các câu đang sai ('+wrong.length+')</option><option value="new">Các câu chưa làm ('+fresh.length+')</option>'+(warn.length?'<option value="warn">Các câu cần hỏi lại GV ('+warn.length+')</option>':'');
+      wrongAll=all.filter(function(q){return st[q.id]&&st[q.id].last===0;});
+  function chosen(){var p=[];cfg.groups.forEach(function(g,i){if(sel[i])p=p.concat(g.items);});return p;}
+  function filt(p,k){return k==='wrong'?p.filter(function(q){return st[q.id]&&st[q.id].last===0;}):k==='new'?p.filter(function(q){return !st[q.id];}):k==='warn'?p.filter(function(q){return q.warn;}):p;}
+  var allOn=sel.every(function(x){return x;});
+  var chs='<label class="xtgl xall"><input type="checkbox" id="xAll"'+(allOn?' checked':'')+'> Tất cả các chương ('+all.length+' câu)</label><div class="xchs">'+
+   cfg.groups.map(function(g,i){return '<label class="xtgl"><input type="checkbox" class="xCh" data-i="'+i+'"'+(sel[i]?' checked':'')+'> '+g.label+' ('+g.items.length+' câu)</label>';}).join('')+'</div>';
   el.innerHTML='<div class="xm xsetup"><p class="xintro">Câu hỏi và các lựa chọn được đảo ngẫu nhiên mỗi lần làm. Làm hết rồi bấm Nộp bài để xem đáp án và các câu sai.</p>'+
-   '<div class="xstat"><div><b>'+done+'</b>/'+all.length+' câu đã làm</div><div><b>'+wrong.length+'</b> câu đang sai</div></div>'+
+   '<div class="xstat"><div><b>'+done+'</b>/'+all.length+' câu đã làm</div><div><b>'+wrongAll.length+'</b> câu đang sai</div></div>'+
    '<section class="xres" style="text-align:left"><h3 style="margin-top:0">Thiết lập bài làm</h3>'+
-   '<label class="xf" for="xScope">Phạm vi</label><select id="xScope" class="xsel">'+opts+'</select>'+
+   '<span class="xf">Chọn chương muốn trộn</span>'+chs+
+   '<label class="xf" for="xKind">Loại câu</label><select id="xKind" class="xsel"></select>'+
    '<label class="xf" for="xNum">Số câu</label><select id="xNum" class="xsel"><option value="10">10 câu</option><option value="20">20 câu</option><option value="40">40 câu</option><option value="0" selected>Tất cả câu trong phạm vi</option></select>'+
    '<label class="xtgl"><input type="checkbox" id="xShuf" checked> Đảo thứ tự các lựa chọn</label>'+
    '<div class="xacts" style="justify-content:flex-start;margin-top:16px"><button type="button" class="xbtn pri" id="xGo">Bắt đầu</button>'+(done?'<button type="button" class="xbtn" id="xReset">Xóa lịch sử làm bài</button>':'')+'</div><p class="xwarn" id="xMsg" role="status"></p></section></div>';
+  var ks=el.querySelector('#xKind'),msg=el.querySelector('#xMsg');
+  function fillKinds(){
+   var p=chosen(),w=filt(p,'warn').length;if(kind==='warn'&&!w)kind='all';
+   ks.innerHTML='<option value="all">Tất cả câu trong các chương đã chọn ('+p.length+')</option><option value="wrong">Chỉ các câu đang sai ('+filt(p,'wrong').length+')</option><option value="new">Các câu chưa làm ('+filt(p,'new').length+')</option>'+(w?'<option value="warn">Các câu cần hỏi lại GV ('+w+')</option>':'');
+   ks.value=kind;msg.textContent='';
+  }
+  fillKinds();ks.onchange=function(){kind=ks.value;};
+  var allBox=el.querySelector('#xAll'),boxes=[].slice.call(el.querySelectorAll('.xCh'));
+  allBox.onchange=function(){boxes.forEach(function(b,i){b.checked=allBox.checked;sel[i]=allBox.checked;});fillKinds();};
+  boxes.forEach(function(b){b.onchange=function(){sel[+b.getAttribute('data-i')]=b.checked;allBox.checked=sel.every(function(x){return x;});fillKinds();};});
   el.querySelector('#xGo').onclick=function(){
-   var v=el.querySelector('#xScope').value,n=+el.querySelector('#xNum').value,pool;
-   pool=v==='all'?all:v==='wrong'?wrong:v==='new'?fresh:v==='warn'?warn:cfg.groups[+v.slice(1)].items;
-   if(!pool.length){el.querySelector('#xMsg').textContent='Không có câu nào trong phạm vi này. Hãy chọn phạm vi khác.';return;}
+   if(!sel.some(function(x){return x;})){msg.textContent='Hãy tích chọn ít nhất một chương.';return;}
+   var n=+el.querySelector('#xNum').value,pool=filt(chosen(),ks.value);
+   if(!pool.length){msg.textContent='Không có câu nào trong phạm vi này. Hãy chọn phạm vi khác.';return;}
    pool=XM.shuffle(pool);if(n)pool=pool.slice(0,n);
    XM.mount(el,{items:pool,shuf:el.querySelector('#xShuf').checked,statsKey:cfg.statsKey,onSet:draw});
    var x=el.querySelector('.xm');if(x)x.scrollIntoView({block:'start'});
