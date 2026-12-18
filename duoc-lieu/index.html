@@ -223,6 +223,16 @@ a.homebtn:hover{background:#f6ebdb}
 /* Tra cứu A–Z */
 .azbar{background:var(--bg);padding:8px 0;margin:0 0 8px;border-bottom:1px solid var(--line)}
 .azbar input{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:500 17px "Be Vietnam Pro",sans-serif;background:var(--card);color:var(--ink);margin-bottom:8px}
+.azin{position:relative;margin-bottom:6px}
+.azbar .azin input{margin:0;padding-right:52px;-webkit-appearance:none;appearance:none}
+.azin input::-webkit-search-cancel-button,.azin input::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
+.azx{position:absolute;top:50%;right:6px;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:50%;background:var(--pribg);color:var(--pri);font:700 20px/1 "Be Vietnam Pro",sans-serif;display:grid;place-items:center;cursor:pointer}
+.azx[hidden]{display:none}
+.azcnt{font-size:15px;color:var(--mute);margin:2px 0 6px;min-height:1.2em}
+.azcnt b{color:var(--pri)}
+.azcnt .fz{color:var(--warn)}
+mark.hl{background:#ffe27a;color:#241b12;border-radius:3px;padding:0 1px}
+@media (prefers-color-scheme:dark){mark.hl{background:#7a5c00;color:#fff6d6}}
 .azl{display:flex;flex-wrap:wrap;gap:6px}
 .azl button{min-width:36px;height:36px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--pri);font:700 16px "Be Vietnam Pro",sans-serif;cursor:pointer}
 .azl button[disabled]{opacity:.35;cursor:default}
@@ -482,16 +492,53 @@ function openAZ(){
  const letter=k=>{const ch=(k.match(/[A-Za-zÀ-ỹĐđ]/)||['#'])[0];return ch.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/,'D').toUpperCase()};
  $('#vTitle').innerHTML='Tra cứu câu hỏi A–Z<small>'+total+' câu</small>';
  const letters=[...new Set(all.map(x=>letter(x.key)))].sort((a,b)=>a.localeCompare(b,'vi'));
- VB.innerHTML=`<div class="azbar"><input type="search" id="azq" placeholder="Tìm trong câu hỏi…" aria-label="Tìm câu hỏi"><div class="azl">${letters.map(l=>`<button type="button" data-l="${l}">${l}</button>`).join('')}</div></div><p class="muted">Sắp xếp theo chữ cái đầu của đề. Đáp án đúng đã tô màu; bấm “Giải thích chi tiết” hoặc “Kiến thức nền” để mở.</p><div id="azList"></div>`;
+ VB.innerHTML=`<div class="azbar"><div class="azin"><input type="search" id="azq" placeholder="Tìm trong câu hỏi… (gõ có dấu hoặc không dấu)" aria-label="Tìm câu hỏi" autocomplete="off" enterkeyhint="search"><button type="button" class="azx" id="azx" aria-label="Xoá chữ đang tìm" hidden>✕</button></div><div class="azcnt" id="azcnt" aria-live="polite"></div><div class="azl">${letters.map(l=>`<button type="button" data-l="${l}">${l}</button>`).join('')}</div></div><p class="muted">Sắp xếp theo chữ cái đầu của đề. Đáp án đúng đã tô màu; bấm “Giải thích chi tiết” hoặc “Kiến thức nền” để mở.</p><div id="azList"></div>`;
  const box=VB.querySelector('#azList');
+ const TONE=/[\u0300\u0301\u0303\u0309\u0323\u0340\u0341]/g,WD=/[\p{L}\p{M}\p{N}]+/gu;
+ /* khoá so khớp: dấu thanh dời về cuối mỗi tiếng → "hoá" = "hóa", "thuỷ" = "thủy" */
+ const vkey=s=>String(s).normalize('NFD').toLowerCase().replace(WD,w=>{const m=w.match(TONE);return m?w.replace(TONE,'')+m.join(''):w});
+ /* khoá bỏ hết dấu: "tro hoa" khớp "tro hóa" */
+ const vfold=s=>String(s).normalize('NFD').toLowerCase().replace(/\p{M}/gu,'').replace(/đ/g,'d');
+ all.forEach(x=>{const raw=x.key+' '+x.q.o.map(plain).join(' ');x.k1=vkey(raw);x.k2=vfold(raw)});
+ const toks=(f,fn)=>plain(f||'').split(/\s+/).filter(Boolean).map(fn);
+ /* từ khớp token: cụm từ thì từ đầu khớp đuôi, từ cuối khớp đầu, giữa khớp đủ */
+ const wm=(k,q,i,n,ph)=>!ph||n===1?(q.length>1||k===q?k.includes(q):false):i===0?k.endsWith(q):i===n-1?k.startsWith(q):k===q;
+ const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+ function hilite(card,tk,fn,ph){
+  card.querySelectorAll('.stem,.opts li').forEach(el=>{
+   const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
+   nodes.forEach(nd=>{const s=nd.nodeValue,ws=[];s.replace(WD,(w,i)=>{ws.push({w,i,k:fn(w)});return w});
+    const on=new Array(ws.length).fill(false),n=tk.length;
+    if(ph){for(let i=0;i+n<=ws.length;i++)if(tk.every((q,j)=>wm(ws[i+j].k,q,j,n,true)))for(let j=0;j<n;j++)on[i+j]=true}
+    else ws.forEach((x,i)=>{on[i]=tk.some(q=>wm(x.k,q,0,1,false))});
+    if(!on.some(Boolean))return;let out='',last=0;
+    ws.forEach((x,i)=>{if(!on[i])return;out+=esc(s.slice(last,x.i))+'<mark class="hl">'+esc(x.w)+'</mark>';last=x.i+x.w.length});
+    out+=esc(s.slice(last));const sp=document.createElement('span');sp.innerHTML=out;nd.replaceWith(...sp.childNodes)})})}
+ const cnt=VB.querySelector('#azcnt'),xb=VB.querySelector('#azx');
+ /* thứ tự ưu tiên: đúng cụm từ → đủ các từ (thứ tự bất kỳ) → như trên nhưng bỏ dấu */
+ function search(f){
+  for(const [fn,kk,fold] of [[vkey,'k1',false],[vfold,'k2',true]]){
+   const tk=toks(f,fn);if(!tk.length)return {list:all,tk};const ph=tk.join(' ');
+   let l=all.filter(x=>x[kk].includes(ph));if(l.length)return {list:l,tk,fn,ph:tk.length>1,fold,mode:tk.length>1?'cụm từ':''};
+   l=all.filter(x=>tk.every(q=>x[kk].includes(q)));if(l.length)return {list:l,tk,fn,ph:false,fold,mode:'đủ các từ, không liền nhau'};}
+  return {list:[],tk:toks(f,vkey)}}
  function render(f){
-  const fl=plain(f||'').toLowerCase();let h='',last='',n=0;const have=new Set();
-  all.forEach(x=>{if(fl&&!(x.key+' '+x.q.o.map(plain).join(' ')).toLowerCase().includes(fl))return;
-   const l=letter(x.key);have.add(l);if(l!==last){h+=`<h3 class="azh" id="az-${l}">${l}</h3>`;last=l}h+=azCard(x.q,x.bai);n++});
-  box.innerHTML=n?h:'<p class="azempty">Không có câu nào khớp.</p>';
+  const r=search(f),list=r.list,tk=r.tk;
+  let h='',last='';const have=new Set();
+  list.forEach(x=>{const l=letter(x.key);have.add(l);if(l!==last){h+=`<h3 class="azh" id="az-${l}">${l}</h3>`;last=l}h+=azCard(x.q,x.bai)});
+  box.innerHTML=list.length?h:'<p class="azempty">Không có câu nào khớp. Thử bớt chữ hoặc gõ không dấu.</p>';
+  if(tk.length&&list.length)box.querySelectorAll('.azc').forEach(c=>hilite(c,tk,r.fn,r.ph));
+  const note=[r.mode==='đủ các từ, không liền nhau'?'khớp '+r.mode:'',r.fold?'khớp gần đúng (bỏ dấu)':''].filter(Boolean).join(' · ');
+  cnt.innerHTML=tk.length&&list.length?`Tìm thấy <b>${list.length}</b> / ${all.length} câu`+(note?` <span class="fz">· ${note}</span>`:''):'';
+  xb.hidden=!f;
   VB.querySelectorAll('.azl button').forEach(b=>b.disabled=!have.has(b.dataset.l));}
  render('');
- VB.querySelector('#azq').addEventListener('input',e=>render(e.target.value));setTimeout(()=>{const i=document.getElementById('azq');if(i&&!V.hidden)i.focus({preventScroll:true})},50);
+ const qi=VB.querySelector('#azq');let tmr;
+ qi.addEventListener('input',e=>{clearTimeout(tmr);xb.hidden=!qi.value;tmr=setTimeout(()=>render(qi.value),120)});
+ qi.addEventListener('keydown',e=>{if(e.key==='Escape'&&qi.value){e.preventDefault();e.stopPropagation();clearQ()}else if(e.key==='Enter')qi.blur()});
+ function clearQ(){clearTimeout(tmr);qi.value='';render('');qi.focus({preventScroll:true});V.scrollTo({top:0})}
+ xb.addEventListener('click',clearQ);
+ setTimeout(()=>{const i=document.getElementById('azq');if(i&&!V.hidden)i.focus({preventScroll:true})},50);
  VB.querySelectorAll('.azl button').forEach(b=>b.onclick=()=>{const t=document.getElementById('az-'+b.dataset.l);if(t)t.scrollIntoView({block:'start'})});
  V.hidden=false;const sb=()=>V.style.setProperty('--vbh',document.querySelector('.vbar').offsetHeight+'px');sb();document.body.style.overflow='hidden';V.scrollTop=0;
 }
