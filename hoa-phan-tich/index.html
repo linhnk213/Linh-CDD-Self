@@ -618,7 +618,7 @@ function secBlock(id,title,sub,inner){
 }
 function bchTiles(){
   var tot=bchTotal();
-  return L.filter(function(l){return bchOn(l.n);}).map(function(l){return '<a class="tile" href="#bch-'+l.n+'"><div class="thumb bt" style="--h:'+l.h+'"><b>BCH · Chương '+l.n+'</b><span class="g">'+bchCount(l.n)+'</span><small>câu hỏi</small></div><div class="cap"><strong>Chương '+l.n+' · '+l.title+'</strong><span>Đáp án, giải thích, bài tự kiểm tra</span></div></a>';}).join('')+'<a class="tile mixt" href="#tron"><div class="thumb bt" style="--h:215"><b>Trộn chương '+bchRange()+'</b><span class="g">'+tot+'</span><small>câu hỏi</small></div><div class="cap"><strong>Tự kiểm tra trộn các chương '+bchRange()+'</strong><span>Chọn phạm vi, số câu; nộp bài mới chấm</span></div></a>'+azTile();
+  return L.filter(function(l){return bchOn(l.n);}).map(function(l){return '<a class="tile" href="#bch-'+l.n+'"><div class="thumb bt" style="--h:'+l.h+'"><b>BCH · Chương '+l.n+'</b><span class="g">'+bchCount(l.n)+'</span><small>câu hỏi</small></div><div class="cap"><strong>Chương '+l.n+' · '+l.title+'</strong><span>Đáp án, giải thích, bài tự kiểm tra</span></div></a>';}).join('')+'<a class="tile mixt" href="#tron"><div class="thumb bt" style="--h:215"><b>Trộn chương '+bchRange()+'</b><span class="g">'+tot+'</span><small>câu hỏi</small></div><div class="cap"><strong>Tự kiểm tra trộn các chương '+bchRange()+'</strong><span>Chọn phạm vi, số câu; nộp bài mới chấm</span></div></a>'+azTile()+fcqTile();
 }
 function bchParts(x){return x.map(function(p){return typeof p==='string'?'<p>'+fx(p)+'</p>':p.svg?'<figure class="kfig">'+p.svg+(p.cap?'<figcaption>'+p.cap+'</figcaption>':'')+'</figure>':F(p.f);}).join('');}
 function knBlock(t){
@@ -686,22 +686,22 @@ function quizScore(){
 var FC={c:0,deck:[],i:0,side:0,mode:'all'};
 function fcLoad(){try{return JSON.parse(localStorage.getItem('hpt-fc')||'{}')||{};}catch(e){return {};}}
 function fcSave(v){try{localStorage.setItem('hpt-fc',JSON.stringify(v));}catch(e){}}
-function fcAll(c){var items=BCH[c-1],out=[];items.forEach(function(it,idx){if(!it.o)return;out.push({id:'c'+c+'-'+(it.i||it.n),it:it,ctx:ctxOf(items,idx),ord:null});});return out;}
+function fcAll(c){if(!c)return fcAllQ();var items=BCH[c-1],out=[];items.forEach(function(it,idx){if(!it.o)return;out.push({id:'c'+c+'-'+(it.i||it.n),it:it,ctx:ctxOf(items,idx),ord:null});});return out;}
 function fcShuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function fcBuild(c,mode){var k=fcLoad(),all=fcAll(c);if(mode==='miss')all=all.filter(function(x){return !k[x.id];});
-  all=fcShuf(all);all.forEach(function(x){x.ord=optOrderH(x.it);});FC.c=c;FC.mode=mode;FC.deck=all;FC.i=0;FC.side=0;}
+  if(!c&&fcOrd()==='az'){all.sort(fcAz);all.forEach(function(x){x.ord=x.it.o.map(function(_,i){return i;});});}else{all=fcShuf(all);all.forEach(function(x){x.ord=optOrderH(x.it);});}FC.c=c;FC.mode=mode;FC.deck=all;FC.i=0;FC.side=0;}
 function fcInit(c){if(FC.c!==c)fcBuild(c,'all');fcDraw();}
 function fcDraw(){
   var box=document.getElementById('fcbody');if(!box)return;
   var k=fcLoad(),all=fcAll(FC.c),tot=all.length,known=all.filter(function(x){return k[x.id];}).length,d=FC.deck;
-  var h='<div class="fc"><div class="fcst"><span><b>'+known+'</b> / '+tot+' thẻ đã nhớ</span><span>'+(FC.mode==='miss'?'Đang ôn các thẻ chưa nhớ':'Tất cả thẻ của chương')+'</span></div><div class="fcprog"><i style="width:'+(tot?Math.round(known*100/tot):0)+'%"></i></div>';
+  var h='<div class="fc"><div class="fcst"><span><b>'+known+'</b> / '+tot+' thẻ đã nhớ</span><span>'+(FC.mode==='miss'?'Đang ôn các thẻ chưa nhớ':FC.c?'Tất cả thẻ của chương':'Tất cả câu chương '+bchRange())+(FC.c?'':' · '+(fcOrd()==='az'?'xếp A→Z':'trộn ngẫu nhiên'))+'</span></div><div class="fcprog"><i style="width:'+(tot?Math.round(known*100/tot):0)+'%"></i></div>';
   if(FC.i>=d.length){
-    h+='<div class="fcend"><h3>'+(d.length?'Hết lượt thẻ':'Không còn thẻ nào chưa nhớ')+'</h3><p class="muted">Đã nhớ '+known+' / '+tot+' thẻ'+(tot-known>0?'. Còn '+(tot-known)+' thẻ chưa nhớ.':'. Bạn đã nhớ hết thẻ của chương này.')+'</p><div class="fcrow"><button type="button" class="pri" data-fc="again">Trộn và học lại tất cả</button>'+(tot-known>0?'<button type="button" data-fc="miss">Ôn '+(tot-known)+' thẻ chưa nhớ</button>':'')+'</div></div>';
+    h+='<div class="fcend"><h3>'+(d.length?'Hết lượt thẻ':'Không còn thẻ nào chưa nhớ')+'</h3><p class="muted">Đã nhớ '+known+' / '+tot+' thẻ'+(tot-known>0?'. Còn '+(tot-known)+' thẻ chưa nhớ.':'. Bạn đã nhớ hết thẻ của chương này.')+'</p><div class="fcrow"><button type="button" class="pri" data-fc="again">'+(FC.c||fcOrd()!=='az'?'Trộn và học lại tất cả':'Học lại từ đầu (A→Z)')+'</button>'+(tot-known>0?'<button type="button" data-fc="miss">Ôn '+(tot-known)+' thẻ chưa nhớ</button>':'')+'</div></div>';
   }else{
     var x=d[FC.i],it=x.it,mp={},cor='';
     x.ord.forEach(function(q,p){mp[it.o[q][0]]='ABCDEF'.charAt(p);});
     var ctx=x.ctx?'<div class="grp" style="margin:6px 0 8px">'+fx(x.ctx)+'</div>':'';
-    var tag='<span class="qn">Thẻ '+(FC.i+1)+' / '+d.length+'</span>';
+    var tag='<span class="qn">Thẻ '+(FC.i+1)+' / '+d.length+(FC.c?'':' · Chương '+x.ch+' · Câu '+(it.p||it.n)+(it.mc?' <span class="qm">'+it.mc+'</span>':''))+'</span>';
     if(!FC.side){
       h+='<div class="fcard f" data-fc="flip" tabindex="0" role="button" aria-label="Lật thẻ">'+tag+ctx+'<div class="qs">'+fx(it.s)+'</div><div class="op">';
       x.ord.forEach(function(q,p){var o=it.o[q];h+='<div class="opt"><b>'+'ABCDEF'.charAt(p)+'.</b><span>'+fx(o[1])+'</span></div>';});
@@ -715,8 +715,8 @@ function fcDraw(){
     }
     h+='<div class="fcrow sm two"><button type="button" data-fc="prev"'+(FC.i?'':' disabled')+'>← Thẻ trước</button>'+(FC.side?'<button type="button" data-fc="flip">Lật lại</button>':'')+'<button type="button" data-fc="next">Bỏ qua →</button></div>';
   }
-  h+='<div class="fcrow sm two"><button type="button" data-fc="shuf">Trộn lại thẻ</button><button type="button" data-fc="reset">Xoá tiến độ</button></div></div>';
-  box.innerHTML=h;
+  h+='<div class="fcrow sm two"><button type="button" data-fc="shuf">'+(FC.c||fcOrd()!=='az'?'Trộn lại thẻ':'Về thẻ đầu tiên')+'</button><button type="button" data-fc="reset">Xoá tiến độ</button></div></div>';
+  box.innerHTML=h;fcqSave();
   if(FC.i<d.length&&FC.side){var m2={};d[FC.i].ord.forEach(function(q,p){m2[d[FC.i].it.o[q][0]]='ABCDEF'.charAt(p);});remapOL(box.querySelector('.fcard.b'),function(l){return m2[l];});}
   box.onclick=fcClick;
   if(FC.dir){var cd=box.querySelector('.fcard');if(cd)cd.classList.add(FC.dir>0?'sl':'sr');FC.dir=0;}
@@ -1024,10 +1024,44 @@ function azPage(){
   app.querySelectorAll('.azl button').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById('az-'+b.getAttribute('data-azl'));
     if(t){var off=(bar?bar.offsetHeight:0)+azb.offsetHeight+8;window.scrollTo(0,t.getBoundingClientRect().top+(window.pageYOffset||document.documentElement.scrollTop)-off);}});});
 }
+/* ===== Thẻ học toàn bộ câu hỏi (mọi chương): chọn xếp A→Z hoặc trộn ===== */
+function fcOrd(){return store('hpt-fcord')==='mix'?'mix':'az';}
+function fcAz(a,b){return a.key.localeCompare(b.key,'vi',{sensitivity:'base'});}
+function fcLetter(k){var ch=(String(k).match(/[A-Za-zÀ-ỹĐđ]/)||['#'])[0];return ch.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/,'D').toUpperCase();}
+function fcAllQ(){var out=[];for(var c=1;c<=BCH.length;c++){if(!bchOn(c))continue;var items=BCH[c-1];
+  items.forEach(function(it,idx){if(!it.o)return;out.push({id:'c'+c+'-'+(it.i||it.n),it:it,ch:c,ctx:ctxOf(items,idx),ord:null,key:azPlain(fx(it.s))});});}return out;}
+function fcqTile(){return '<a class="tile mixt" href="#the"><div class="thumb bt" style="--h:150"><b>Thẻ học toàn bộ</b><span class="g">'+bchTotal()+'</span><small>thẻ</small></div><div class="cap"><strong>Thẻ học toàn bộ câu hỏi</strong><span>Chọn xếp theo alphabet (A→Z) hoặc trộn ngẫu nhiên</span></div></a>';}
+function fcqSave(){if(FC.c)return;
+  if(fcOrd()==='az'&&FC.mode==='all')store('hpt-fcpos',String(FC.i));
+  var s=document.getElementById('fcqL');if(!s)return;
+  if(fcOrd()!=='az'||!FC.deck.length){s.hidden=true;return;}
+  if(s.__d!==FC.deck){s.__d=FC.deck;var o='<option value="">Đến chữ…</option>',last='';
+    FC.deck.forEach(function(x,i){var l=fcLetter(x.key);if(l!==last){o+='<option value="'+i+'">'+l+' · thẻ '+(i+1)+'</option>';last=l;}});s.innerHTML=o;}
+  s.hidden=false;}
+function fcqPage(){
+  var tot=bchTotal(),ord=fcOrd();
+  if(!document.getElementById('fcq-css')){var st=document.createElement('style');st.id='fcq-css';
+    st.textContent='.fcqm{display:flex;gap:8px;flex-wrap:wrap;align-items:center;max-width:860px;margin:4px auto 12px}.fcqm .lb{font-weight:700;font-size:15.5px;margin-right:2px}.fcqseg{display:flex;flex:1 1 320px;border:1.5px solid var(--accent);border-radius:12px;overflow:hidden}.fcqseg button{flex:1;min-height:46px;border:0;background:var(--surface);color:var(--accent);font:600 16px var(--font);cursor:pointer;padding:0 8px}.fcqseg button+button{border-left:1.5px solid var(--accent)}.fcqseg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}.fcqL{flex:0 1 190px;min-height:46px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:500 16px var(--font);padding:0 8px}.fcqL[hidden]{display:none}@media (max-width:600px){.fcqm .lb{flex:1 1 100%}.fcqL{flex:1 1 100%}}';
+    document.head.appendChild(st);}
+  var h='<div class="bar"><span>Thẻ học toàn bộ câu hỏi · '+tot+' thẻ</span><a class="close" href="#">Đóng ✕</a></div>';
+  h+='<div class="lh"><div class="eyebrow">Bộ câu hỏi ôn tập · chương '+bchRange()+'</div><h1>Thẻ học toàn bộ câu hỏi</h1></div>';
+  h+='<p class="sub">Mỗi câu là một thẻ: mặt trước là đề, lật ra là đáp án đúng và giải thích. Tiến độ “Đã nhớ” dùng chung với tab Thẻ học của từng chương.</p>';
+  h+='<div class="fcqm"><span class="lb">Thứ tự thẻ:</span><div class="fcqseg" role="group" aria-label="Thứ tự thẻ"><button type="button" data-fcord="az" aria-pressed="'+(ord==='az')+'">Theo alphabet (A→Z)</button><button type="button" data-fcord="mix" aria-pressed="'+(ord==='mix')+'">Trộn ngẫu nhiên</button></div><select class="fcqL" id="fcqL" aria-label="Đến chữ cái" hidden></select></div>';
+  h+='<section class="cpane on" data-pane="the"><div id="fcbody"></div></section>';
+  app.innerHTML=h;
+  fcBuild(0,'all');
+  if(ord==='az'){var p=parseInt(store('hpt-fcpos')||'0',10)||0;FC.i=Math.max(0,Math.min(p,FC.deck.length));}
+  fcDraw();
+  app.querySelectorAll('[data-fcord]').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-fcord');if(v===fcOrd())return;store('hpt-fcord',v);
+    app.querySelectorAll('[data-fcord]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
+    fcBuild(0,FC.mode==='miss'?'miss':'all');if(v==='az')store('hpt-fcpos','0');fcDraw();});});
+  document.getElementById('fcqL').addEventListener('change',function(){var i=parseInt(this.value,10);this.value='';if(isNaN(i))return;FC.i=i;FC.side=0;fcDraw();
+    var f=document.querySelector('#fcbody .fc');if(f)f.scrollIntoView({block:'start'});});
+}
 function route(){
   var b=/^#bch-(\d)$/.exec(location.hash);
   var c=b?parseInt(b[1],10):0;
-  if(c>=1&&c<=BCH.length&&bchOn(c))bchPage(c);else if(location.hash==='#tron')mixPage();else if(location.hash==='#az')azPage();else home();
+  if(c>=1&&c<=BCH.length&&bchOn(c))bchPage(c);else if(location.hash==='#tron')mixPage();else if(location.hash==='#az')azPage();else if(location.hash==='#the')fcqPage();else home();
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
