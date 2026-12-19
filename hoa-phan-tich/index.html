@@ -402,6 +402,35 @@ body{font-size:17px}
 .kfig figcaption{font-size:14.5px;line-height:1.45;color:var(--muted);text-align:center;margin:6px 4px 0}
 </style>
 
+<style>
+/* Tra cứu A–Z */
+.azbar{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--barh,48px));z-index:15;background:var(--bg);padding:8px 0;margin:0 0 8px;border-bottom:1px solid var(--line)}
+.azin{position:relative;margin-bottom:6px}
+.azin input{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:10px;padding:10px 52px 10px 12px;font:500 17px var(--font);background:var(--surface);color:var(--ink);-webkit-appearance:none;appearance:none}
+.azin input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.azin input::-webkit-search-cancel-button,.azin input::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
+.azx{position:absolute;top:50%;right:6px;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:50%;background:var(--fm-bg);color:var(--accent);font:700 20px/1 var(--font);display:grid;place-items:center;cursor:pointer}
+.azx[hidden]{display:none}
+.azcnt{font-size:15px;color:var(--muted);margin:2px 0 6px;min-height:1.2em}
+.azcnt b{color:var(--accent)}
+.azcnt .fz{color:var(--warn-ink)}
+mark.hl{background:#ffe27a;color:#241b12;border-radius:3px;padding:0 1px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) mark.hl{background:#7a5c00;color:#fff6d6}}
+:root[data-theme="dark"] mark.hl{background:#7a5c00;color:#fff6d6}
+.azl{display:flex;flex-wrap:wrap;gap:6px}
+.azl button{min-width:36px;height:36px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--accent);font:700 16px var(--font);cursor:pointer}
+.azl button[disabled]{opacity:.35;cursor:default}
+@media (max-width:899px){.azl{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px;scrollbar-width:none}.azl::-webkit-scrollbar{display:none}.azl button{flex:none}}
+.azh{margin:18px 0 8px;font-size:22px;font-weight:700;color:var(--accent)}
+.qc.azc{display:block!important}
+.qc.azc .grp{margin:4px 0 8px}
+.azc details.hid{margin:10px 0 0;background:var(--bg)}
+.azc details.hid>summary{cursor:pointer;padding:10px 12px;font-weight:600;font-size:16px;color:var(--navy)}
+.azc details.hid>.ex{margin:0;border-radius:0 0 8px 8px}
+.azc details.hid>.kn{margin:0;padding:8px 10px}
+.azc details.hid>.kn>.h{display:none}
+.azempty{color:var(--muted);padding:20px 0}
+</style>
 </head><body>
 <div class="wrap" id="app"></div>
 
@@ -589,7 +618,7 @@ function secBlock(id,title,sub,inner){
 }
 function bchTiles(){
   var tot=bchTotal();
-  return L.filter(function(l){return bchOn(l.n);}).map(function(l){return '<a class="tile" href="#bch-'+l.n+'"><div class="thumb bt" style="--h:'+l.h+'"><b>BCH · Chương '+l.n+'</b><span class="g">'+bchCount(l.n)+'</span><small>câu hỏi</small></div><div class="cap"><strong>Chương '+l.n+' · '+l.title+'</strong><span>Đáp án, giải thích, bài tự kiểm tra</span></div></a>';}).join('')+'<a class="tile mixt" href="#tron"><div class="thumb bt" style="--h:215"><b>Trộn chương '+bchRange()+'</b><span class="g">'+tot+'</span><small>câu hỏi</small></div><div class="cap"><strong>Tự kiểm tra trộn các chương '+bchRange()+'</strong><span>Chọn phạm vi, số câu; nộp bài mới chấm</span></div></a>';
+  return L.filter(function(l){return bchOn(l.n);}).map(function(l){return '<a class="tile" href="#bch-'+l.n+'"><div class="thumb bt" style="--h:'+l.h+'"><b>BCH · Chương '+l.n+'</b><span class="g">'+bchCount(l.n)+'</span><small>câu hỏi</small></div><div class="cap"><strong>Chương '+l.n+' · '+l.title+'</strong><span>Đáp án, giải thích, bài tự kiểm tra</span></div></a>';}).join('')+'<a class="tile mixt" href="#tron"><div class="thumb bt" style="--h:215"><b>Trộn chương '+bchRange()+'</b><span class="g">'+tot+'</span><small>câu hỏi</small></div><div class="cap"><strong>Tự kiểm tra trộn các chương '+bchRange()+'</strong><span>Chọn phạm vi, số câu; nộp bài mới chấm</span></div></a>'+azTile();
 }
 function bchParts(x){return x.map(function(p){return typeof p==='string'?'<p>'+fx(p)+'</p>':p.svg?'<figure class="kfig">'+p.svg+(p.cap?'<figcaption>'+p.cap+'</figcaption>':'')+'</figure>':F(p.f);}).join('');}
 function knBlock(t){
@@ -923,10 +952,82 @@ app.addEventListener('click',function(e){
   var go=b.getAttribute('data-go');
   if(go){hubTab('chitiet',true);var t=document.getElementById('q'+go);if(t)t.scrollIntoView({block:'start'});}
 });
+/* ===== Tra cứu A–Z: toàn bộ câu hỏi các chương, sắp theo chữ cái đầu của đề ===== */
+function azTile(){return '<a class="tile mixt" href="#az"><div class="thumb bt" style="--h:45"><b>Tra cứu A–Z</b><span class="g">'+bchTotal()+'</span><small>câu hỏi</small></div><div class="cap"><strong>Tra cứu câu hỏi theo alphabet</strong><span>Đáp án hiện sẵn; giải thích, kiến thức nền bấm mới mở</span></div></a>';}
+function azPlain(t){return String(t||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();}
+function azCard(x){var it=x.it;
+  var h='<div class="qc azc"><span class="qn">Chương '+x.c+' · Câu '+(it.p||it.n)+(it.mc?' <span class="qm">'+it.mc+'</span>':'')+'</span>';
+  if(x.ctx)h+='<div class="grp"><b>Đề chung:</b> '+fx(x.ctx)+'</div>';
+  h+='<div class="qs">'+fx(it.s)+'</div><div class="op">';
+  it.o.forEach(function(o){h+='<div class="opt'+(o[0]===it.a?' ok':'')+'"><b>'+o[0]+'.</b><span>'+fx(o[1])+'</span></div>';});
+  h+='</div><details class="hid"><summary>Giải thích chi tiết</summary><div class="ex"><div class="exp"><p class="da">Đáp án: '+it.a+'</p>'+(it.y?bchParts(it.y):'')+bchParts(it.x)+'</div>'+tipH(it)+'</div></details>';
+  if(it.t&&it.t.length)h+='<details class="hid"><summary>Kiến thức nền</summary>'+knBlock(it.t)+'</details>';
+  return h+'</div>';}
+function azPage(){
+  var all=[];
+  for(var c=1;c<=BCH.length;c++){if(!bchOn(c))continue;var items=BCH[c-1];
+    items.forEach(function(it,idx){if(!it.o)return;var ctx=ctxOf(items,idx);all.push({it:it,c:c,ctx:ctx,key:azPlain(fx(it.s))});});}
+  all.sort(function(a,b){return a.key.localeCompare(b.key,'vi',{sensitivity:'base'});});
+  var letter=function(k){var ch=(k.match(/[A-Za-zÀ-ỹĐđ]/)||['#'])[0];return ch.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/,'D').toUpperCase();};
+  var letters=[];all.forEach(function(x){var l=letter(x.key);if(letters.indexOf(l)<0)letters.push(l);});letters.sort(function(a,b){return a.localeCompare(b,'vi');});
+  var h='<div class="bar"><span>Tra cứu câu hỏi A–Z · '+all.length+' câu</span><a class="close" href="#">Đóng ✕</a></div>';
+  h+='<div class="lh"><div class="eyebrow">Bộ câu hỏi ôn tập · chương '+bchRange()+'</div><h1>Tra cứu câu hỏi theo alphabet</h1></div>';
+  h+='<div class="azbar"><div class="azin"><input type="search" id="azq" placeholder="Tìm trong câu hỏi… (gõ có dấu hoặc không dấu)" aria-label="Tìm câu hỏi" autocomplete="off" enterkeyhint="search"><button type="button" class="azx" id="azx" aria-label="Xoá chữ đang tìm" hidden>✕</button></div><div class="azcnt" id="azcnt" aria-live="polite"></div><div class="azl">'+letters.map(function(l){return '<button type="button" data-azl="'+l+'">'+l+'</button>';}).join('')+'</div></div>';
+  h+='<p class="sub">Sắp xếp theo chữ cái đầu của đề. Đáp án đúng đã tô xanh; bấm “Giải thích chi tiết” hoặc “Kiến thức nền” để mở.</p><div id="azList"></div>';
+  app.innerHTML=h;
+  var bar=app.querySelector('.bar'),azb=app.querySelector('.azbar'),box=document.getElementById('azList');
+  var setBh=function(){if(bar&&bar.isConnected)document.documentElement.style.setProperty('--barh',bar.offsetHeight+'px');};setBh();window.addEventListener('resize',setBh);
+  var TONE=/[\u0300\u0301\u0303\u0309\u0323\u0340\u0341]/g,WD=/[\p{L}\p{M}\p{N}]+/gu;
+  /* khoá so khớp: dấu thanh dời về cuối mỗi tiếng → "hoá" = "hóa", "thuỷ" = "thủy" */
+  var vkey=function(s){return String(s).normalize('NFD').toLowerCase().replace(WD,function(w){var m=w.match(TONE);return m?w.replace(TONE,'')+m.join(''):w;});};
+  /* khoá bỏ hết dấu: "chuan do" khớp "chuẩn độ" */
+  var vfold=function(s){return String(s).normalize('NFD').toLowerCase().replace(/\p{M}/gu,'').replace(/đ/g,'d');};
+  all.forEach(function(x){var raw=(x.ctx?azPlain(fx(x.ctx))+' ':'')+x.key+' '+x.it.o.map(function(o){return azPlain(fx(o[1]));}).join(' ');x.k1=vkey(raw);x.k2=vfold(raw);});
+  var toks=function(f,fn){return azPlain(f).split(/\s+/).filter(Boolean).map(fn);};
+  /* từ khớp token: cụm từ thì từ đầu khớp đuôi, từ cuối khớp đầu, giữa khớp đủ */
+  var wm=function(k,q,i,n,ph){return !ph||n===1?(q.length>1||k===q?k.indexOf(q)>=0:false):i===0?k.slice(-q.length)===q:i===n-1?k.indexOf(q)===0:k===q;};
+  var esc=function(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});};
+  function hilite(card,tk,fn,ph){
+    card.querySelectorAll('.qs,.op .opt span,.grp').forEach(function(el){
+      var tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
+      nodes.forEach(function(nd){var s=nd.nodeValue,ws=[];s.replace(WD,function(w,i){ws.push({w:w,i:i,k:fn(w)});return w;});
+        var on=ws.map(function(){return false;}),n=tk.length;
+        if(ph){for(var i=0;i+n<=ws.length;i++)if(tk.every(function(q,j){return wm(ws[i+j].k,q,j,n,true);}))for(var j=0;j<n;j++)on[i+j]=true;}
+        else ws.forEach(function(x,i){on[i]=tk.some(function(q){return wm(x.k,q,0,1,false);});});
+        if(on.indexOf(true)<0)return;var out='',last=0;
+        ws.forEach(function(x,i){if(!on[i])return;out+=esc(s.slice(last,x.i))+'<mark class="hl">'+esc(x.w)+'</mark>';last=x.i+x.w.length;});
+        out+=esc(s.slice(last));var sp=document.createElement('span');sp.innerHTML=out;var p=nd.parentNode;while(sp.firstChild)p.insertBefore(sp.firstChild,nd);p.removeChild(nd);});});}
+  var cnt=document.getElementById('azcnt'),xb=document.getElementById('azx'),qi=document.getElementById('azq');
+  /* thứ tự ưu tiên: đúng cụm từ → đủ các từ (thứ tự bất kỳ) → như trên nhưng bỏ dấu */
+  function search(f){
+    var modes=[[vkey,'k1',false],[vfold,'k2',true]];
+    for(var m=0;m<modes.length;m++){var fn=modes[m][0],kk=modes[m][1],fold=modes[m][2];
+      var tk=toks(f,fn);if(!tk.length)return {list:all,tk:tk};var ph=tk.join(' ');
+      var l=all.filter(function(x){return x[kk].indexOf(ph)>=0;});if(l.length)return {list:l,tk:tk,fn:fn,ph:tk.length>1,fold:fold,mode:tk.length>1?'cụm từ':''};
+      l=all.filter(function(x){return tk.every(function(q){return x[kk].indexOf(q)>=0;});});if(l.length)return {list:l,tk:tk,fn:fn,ph:false,fold:fold,mode:'đủ các từ, không liền nhau'};}
+    return {list:[],tk:toks(f,vkey)};}
+  function render(f){
+    var r=search(f),list=r.list,tk=r.tk,out='',last='',have={};
+    list.forEach(function(x){var l=letter(x.key);have[l]=1;if(l!==last){out+='<h3 class="azh" id="az-'+l+'">'+l+'</h3>';last=l;}out+=azCard(x);});
+    box.innerHTML=list.length?out:'<p class="azempty">Không có câu nào khớp. Thử bớt chữ hoặc gõ không dấu.</p>';
+    if(tk.length&&list.length)box.querySelectorAll('.azc').forEach(function(c){hilite(c,tk,r.fn,r.ph);});
+    var note=[r.mode==='đủ các từ, không liền nhau'?'khớp '+r.mode:'',r.fold?'khớp gần đúng (bỏ dấu)':''].filter(Boolean).join(' · ');
+    cnt.innerHTML=tk.length&&list.length?'Tìm thấy <b>'+list.length+'</b> / '+all.length+' câu'+(note?' <span class="fz">· '+note+'</span>':''):'';
+    xb.hidden=!f;
+    app.querySelectorAll('.azl button').forEach(function(b){b.disabled=!have[b.getAttribute('data-azl')];});}
+  render('');
+  var tmr;
+  qi.addEventListener('input',function(){clearTimeout(tmr);xb.hidden=!qi.value;tmr=setTimeout(function(){render(qi.value);},120);});
+  qi.addEventListener('keydown',function(e){if(e.key==='Escape'&&qi.value){e.preventDefault();e.stopPropagation();clearQ();}else if(e.key==='Enter')qi.blur();});
+  function clearQ(){clearTimeout(tmr);qi.value='';render('');qi.focus({preventScroll:true});window.scrollTo(0,0);}
+  xb.addEventListener('click',clearQ);
+  app.querySelectorAll('.azl button').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById('az-'+b.getAttribute('data-azl'));
+    if(t){var off=(bar?bar.offsetHeight:0)+azb.offsetHeight+8;window.scrollTo(0,t.getBoundingClientRect().top+(window.pageYOffset||document.documentElement.scrollTop)-off);}});});
+}
 function route(){
   var b=/^#bch-(\d)$/.exec(location.hash);
   var c=b?parseInt(b[1],10):0;
-  if(c>=1&&c<=BCH.length&&bchOn(c))bchPage(c);else if(location.hash==='#tron')mixPage();else home();
+  if(c>=1&&c<=BCH.length&&bchOn(c))bchPage(c);else if(location.hash==='#tron')mixPage();else if(location.hash==='#az')azPage();else home();
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
