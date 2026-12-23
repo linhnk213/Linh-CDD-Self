@@ -321,6 +321,10 @@ mark.hl{background:#ffe27a;color:inherit;border-radius:3px;padding:0 1px}
 .kfig svg text.k{fill:#14212a}.kfig svg text.w{fill:#fff;font-size:11.5px}.kfig svg text.w2{fill:#fff}.kfig svg text.big{font-size:20px;font-weight:700}
 .kfig figcaption{font-size:14.5px;color:var(--mute);text-align:center;margin-top:6px;line-height:1.45}
 @media (max-width:600px){.cb .kfig{margin-left:-14px;margin-right:-14px}.cb .kfig svg{border-width:1px 0;border-radius:0}.kfig figcaption{padding:0 12px}}
+/* nút về đầu trang */
+.totop{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:25;width:48px;height:48px;border-radius:50%;border:0;background:var(--pri);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}
+.totop.on{opacity:1;visibility:visible;transform:none}
+@media (max-width:899px){.viewer:not([hidden])~.totop{bottom:calc(88px + env(safe-area-inset-bottom,0px))}}
 </style>
 </head>
 <body>
@@ -879,6 +883,17 @@ function openTH(id){
  V.hidden=false;document.body.style.overflow='hidden';V.scrollTop=0;$('#vClose').focus({preventScroll:true});
 }
 route();
+})();
+</script>
+<button type="button" class="totop" id="toTop" aria-label="Về đầu trang"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+<script>
+(function(){
+ var V=document.getElementById('viewer'),T=document.getElementById('toTop');
+ function upd(){T.classList.toggle('on',(V.hidden?window.pageYOffset:V.scrollTop)>300);}
+ window.addEventListener('scroll',upd,{passive:true});V.addEventListener('scroll',upd,{passive:true});
+ new MutationObserver(upd).observe(V,{attributes:true,attributeFilter:['hidden']});
+ T.onclick=function(){(V.hidden?window:V).scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});};
+ upd();
 })();
 </script>
 </body>
