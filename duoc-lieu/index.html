@@ -306,6 +306,7 @@ ol.chk{padding-left:22px}ol.chk li{margin:0 0 4px}
 .gin{padding:0 14px 14px}.gin .kfig{margin-top:0}
 .zm{overflow-x:auto;-webkit-overflow-scrolling:touch}.zm img{cursor:zoom-in}.zm.big img{width:900px;max-width:none;cursor:zoom-out}
 .tw table.cmp{font-size:15.5px}
+.tw table.bc td:nth-child(2){min-width:96px}.tw table.bc td:nth-child(3){min-width:130px}.tw table.bc td:nth-child(4){min-width:110px}.tw table.bc td:nth-child(5){min-width:260px}.tw table.bc td:nth-child(6){min-width:130px}
 </style>
 </head>
 <body>
@@ -354,6 +355,8 @@ const parts=a=>`<div class="thparts">${a.map(x=>`<div><b>${x[0]}</b><span>${x[1]
 const vt=(a)=>a.map((v,i)=>`<details class="dlv"><summary><span class="vn">${i+1}</span><span><b>${v.n}</b><i>${v.l}</i></span></summary><dl>
 <dt>Nguồn gốc</dt><dd>${v.ng}</dd>${v.th?`<dt>Thu hái, chế biến</dt><dd>${v.th}</dd>`:''}<dt>Thành phần hoá học</dt><dd>${v.hh}</dd><dt>Tác dụng</dt><dd>${v.td}</dd>${v.cd?`<dt>Công dụng</dt><dd>${v.cd}</dd>`:''}<dt>Liều dùng</dt><dd><b>${v.lieu}</b></dd><dt>Dạng dùng</dt><dd>${v.dd}</dd></dl>
 ${v.kk?`<p class="kk">⛔ ${v.kk}</p>`:''}<p class="nd"><b>👀 Nhận dạng</b> <em>${v.lt?'GT lý thuyết':'bổ sung ngoài giáo trình'}</em><br>${v.nd}</p></details>`).join('');
+/* Bảng theo đúng mẫu "Nhận thức dược liệu" trong báo cáo kết quả của giáo trình thực hành */
+const vtReport=a=>`<div class="tw"><table class="cmp bc"><tr><th>TT</th><th>Tên dược liệu</th><th>Nguồn gốc</th><th>TPHH</th><th>Tác dụng, công dụng</th><th>Cách dùng, liều dùng</th></tr>${a.map((v,i)=>`<tr><td>${i+1}</td><td><b>${v.n}</b></td><td>${v.ng}</td><td>${v.hh}</td><td>${v.cd?`<b>Tác dụng:</b> ${v.td}<br><b>Công dụng:</b> ${v.cd}`:v.td}</td><td>${v.dd}.<br><b>${v.lieu}/ngày</b>${v.kk?`<br>⛔ ${v.kk}`:''}</td></tr>`).join('')}</table></div>`;
 const vtTable=a=>`<div class="tw"><table class="cmp"><tr><th>Vị thuốc</th><th>Bộ phận dùng</th><th>Thành phần chính</th><th>Liều/ngày</th></tr>${a.map(v=>`<tr><td><b>${v.n}</b></td><td>${v.bp}</td><td>${v.hh}</td><td>${v.lieu}</td></tr>`).join('')}</table></div>`;
 
 const SAY=`<figure class="kfig"><svg viewBox="0 0 360 178" role="img" aria-label="Sấy, để nguội trong bình hút ẩm, cân, lặp lại đến khối lượng không đổi">
@@ -423,7 +426,7 @@ ${cs('Sau khi soi bột Ích mẫu','<ul><li>Màu ……… mùi ……… vị 
 <p class="srcn">Nguồn: Giáo trình Thực hành Dược liệu, Bài 1 (trang 1–9).</p>`;
 const D1=`<p class="muted">Bấm vào từng vị để mở. Thử tự đọc lại nguồn gốc, thành phần, tác dụng, liều trước khi mở.</p><button type="button" class="btn vtall">Mở tất cả</button>
 <h3 class="thh" id="d1-ds">8 vị lợi tiểu, nhuận gan, lợi mật</h3>${vt(V1)}
-<h3 class="thh" id="d1-b">Bảng ôn nhanh</h3>${vtTable(V1)}
+<h3 class="thh" id="d1-b">Bảng ôn nhanh</h3><p class="muted">Các cột giống bảng “3. Nhận thức dược liệu” trong báo cáo kết quả Bài 1 (giáo trình thực hành, trang 8–9).</p>${vtReport(V1)}
 <h3 class="thh" id="d1-n">Điểm để phân biệt</h3>
 <ul><li>Cả 8 vị đều liên quan đến <b>lợi tiểu, thông tiểu</b>; hãy nhớ điểm riêng của từng vị.</li><li><b>An thần, kiện tỳ</b> → Phục linh (là nấm, không phải cây).</li><li><b>Thông mật</b>, viêm túi mật → Râu ngô.</li><li><b>Lợi sữa</b> → Thông thảo (có thai không dùng). Trạch tả cũng dùng cho phụ nữ ít sữa.</li><li><b>Nước tiểu đục</b>, phong thấp → Tỳ giải.</li><li><b>Mát huyết, cầm máu</b> → Bạch mao căn.</li><li><b>Giãn phế quản</b>, chữa ho → Mã đề.</li></ul>
 <div class="thtip">📌 Giáo trình <b>lý thuyết</b> ghi thành phần chính của Mã đề là <b>chất nhầy</b>, giáo trình <b>thực hành</b> ghi <b>flavonoid</b>. Làm báo cáo thực hành thì theo giáo trình thực hành.</div>`;
