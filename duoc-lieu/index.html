@@ -270,6 +270,8 @@ mark.hl{background:#ffe27a;color:#241b12;border-radius:3px;padding:0 1px}
 .sohd b{display:block;color:var(--mute);font-size:15px}.sohd strong{display:block;color:var(--pri);font-size:18.5px;line-height:1.35;margin:2px 0 8px;text-wrap:balance}.sohd p{margin:0;text-align:left;font-size:16px;line-height:1.9}
 .thgoal{background:var(--pribg);border-radius:12px;padding:12px 14px}
 .thtip{background:var(--warnbg);border-radius:12px;padding:10px 14px;margin:12px 0;font-size:16.5px}
+.thvid{margin:12px 0 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}.thvid video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}.thvid figcaption{background:var(--card);color:var(--mute);font-size:14.5px;padding:8px 12px}
+.vspd{display:flex;align-items:center;gap:8px;background:var(--card);padding:10px 12px 0}.vspd span{font-size:15px;font-weight:600;color:var(--ink);margin-right:auto}.vspd button{font:600 16px "Be Vietnam Pro",sans-serif;min-width:62px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer}.vspd button[aria-pressed="true"]{background:var(--pri2);border-color:var(--pri2);color:#fff}
 .thfig{margin:10px 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}
 .thfig img,.qimg{max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px}
 .thfig img{width:100%;max-width:800px}
@@ -349,6 +351,7 @@ const F=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
 const fig=(k,cap)=>`<figure class="thfig"><div class="zm"><img src="${IMG[k]}" alt="${cap}"></div><figcaption>${cap}<br>Chạm vào ảnh để phóng to, chạm lại để thu nhỏ</figcaption></figure>`;
 const qi=(k)=>`<div class="zm"><img class="qimg" src="${IMG[k]}" alt="Ảnh vi học bột dược liệu có đánh số"></div><small>Chạm vào ảnh để phóng to</small>`;
 const head=(n,t)=>`<div class="sohd"><b>BÀI SOẠN THỰC HÀNH DƯỢC LIỆU</b><strong>BÀI ${n}: ${t}</strong><p>Họ và tên: …………………………<br>Lớp: ……… Tổ: ………<br>Ngày thực hành: …… / …… / 20……</p></div>`;
+const vid=(n,cap)=>`<figure class="thvid"><video controls playsinline preload="none" poster="video/TH${n}.jpg" src="video/TH${n}.mp4"></video><div class="vspd" role="group" aria-label="Tốc độ phát"><span>Tốc độ</span>${[['1','1x'],['1.25','1,25x'],['1.5','1,5x']].map(v=>`<button type="button" data-spd="${v[0]}">${v[1]}</button>`).join('')}</div><figcaption>${cap}</figcaption></figure>`;
 const step=a=>`<ol class="flow">${a.map(x=>`<li${x[2]?' class="end"':''}><b>${x[0]}</b>${x[1]?`<span class="wy">${x[1]}</span>`:''}</li>`).join('')}</ol>`;
 const cs=(t,b)=>`<div class="cs"><b class="cst">✍️ ${t}</b>${b}</div>`;
 const parts=a=>`<div class="thparts">${a.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`;
@@ -392,6 +395,7 @@ const V1=[
 ];
 const T1=`${head(1,'XÁC ĐỊNH ĐỘ ẨM DƯỢC LIỆU – KIỂM NGHIỆM BỘT ÍCH MẪU')}
 <div class="thgoal"><b>🎯 Cần làm được:</b> xác định độ ẩm bằng <b>phương pháp sấy</b> và <b>máy đo hàm ẩm</b>; soi được bột Ích mẫu; nhận biết và hướng dẫn dùng <b>8 vị thuốc lợi tiểu, nhuận gan, lợi mật</b>.</div>
+${vid(1,'🎬 Video hướng dẫn từng bước (3 phút 10 giây, có giọng đọc và phụ đề). Số cân trong video chỉ là ví dụ.')}
 <h3 class="thh" id="t1-nt">I. Nguyên tắc</h3>
 <h4 class="thsub">1. Xác định độ ẩm</h4>
 <p>Sấy cho nước bay hơi hết. Khối lượng mất đi so với khối lượng mẫu đem cân chính là độ ẩm (mất khối lượng do làm khô).</p>
@@ -726,7 +730,7 @@ function tab(name,quiet){
  store.set('dl-tab',name);
  if(!quiet){const t=VB.querySelector('.ctabs');if(t&&t.getBoundingClientRect().top<0)V.scrollTo({top:t.offsetTop-60})}
 }
-function closeV(){V.hidden=true;document.body.style.overflow='';document.body.classList.remove('vopen');updTop();}
+function closeV(){VB.querySelectorAll('video').forEach(v=>v.pause());V.hidden=true;document.body.style.overflow='';document.body.classList.remove('vopen');updTop();}
 const TT=$('#toTop');
 function scroller(){return V.hidden?window:V}
 function updTop(){const y=V.hidden?(window.pageYOffset||document.documentElement.scrollTop):V.scrollTop;TT.classList.toggle('on',y>300);$('#vSearch').hidden=location.hash==='#az';document.body.classList.toggle('vopen',!V.hidden)}
@@ -829,11 +833,21 @@ TB.forEach(b=>{const x=document.createElement('button');x.type='button';x.classN
  x.innerHTML=`<span class="no th">TH${b.id}</span><span><b>Bài ${b.id}: ${b.t}</b><span class="d">${b.d}</span></span>`;
  x.onclick=()=>{location.hash='th-'+b.id};$('#thList').appendChild(x);});
 VB.addEventListener('click',e=>{const z=e.target.closest('.zm');if(z&&e.target.tagName==='IMG')z.classList.toggle('big')});
+/* video thực hành: chọn tốc độ 1x / 1,25x / 1,5x, nhớ lựa chọn trên máy */
+function thVideo(){
+ const vs=[...VB.querySelectorAll('.thvid video')];if(!vs.length)return;
+ const set=r=>{vs.forEach(v=>{v.defaultPlaybackRate=r;v.playbackRate=r});VB.querySelectorAll('[data-spd]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.spd===r?'true':'false'))};
+ const cur=()=>{const r=+store.get('dl-vspd');return [1,1.25,1.5].indexOf(r)>=0?r:1};
+ VB.querySelectorAll('[data-spd]').forEach(b=>b.onclick=()=>{store.set('dl-vspd',b.dataset.spd);set(+b.dataset.spd)});
+ vs.forEach(v=>v.addEventListener('loadedmetadata',()=>{const p=VB.querySelector('[data-spd][aria-pressed="true"]');v.playbackRate=p?+p.dataset.spd:1}));
+ set(cur());
+}
 function thTop(el){return el.offsetTop-document.querySelector('.vbar').offsetHeight-VB.querySelector('.thstick').offsetHeight-8}
 function thTab(name,quiet){
  VB.querySelectorAll('[data-ctab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.ctab===name?'true':'false'));
  VB.querySelectorAll('.cpane').forEach(p=>p.classList.toggle('on',p.dataset.pane===name));
  store.set('dl-thtab',name);
+ if(name!=='soan')VB.querySelectorAll('video').forEach(v=>v.pause());
  const pane=VB.querySelector('.cpane.on'),sel=VB.querySelector('#thJump'),hs=[...pane.querySelectorAll('h3.thh')];
  sel.hidden=!hs.length;sel.innerHTML='<option value="">Đi tới mục…</option>'+hs.map(h=>`<option value="${h.id}">${h.textContent}</option>`).join('');
  if(!quiet)V.scrollTo({top:0});
@@ -854,6 +868,7 @@ function openTH(id){
  const all=VB.querySelector('.vtall');all.onclick=()=>{const d=[...VB.querySelectorAll('.dlv')],o=d.some(x=>!x.open);d.forEach(x=>x.open=o);all.textContent=o?'Đóng tất cả':'Mở tất cả'};
  $('#thJump').onchange=e=>{const h=document.getElementById(e.target.value);if(h)V.scrollTo({top:thTop(h)});e.target.value='';};
  XM.mount(VB.querySelector('#thT'),{items:b.q.map((q,k)=>({id:'th'+b.id+'-'+(k+1),ctx:q.c||'',stem:q.s,opts:q.o,a:q.a,exp:'<p>'+q.e+'</p>'})),statsKey:'dl-th-xstats'});
+ thVideo();
  const st=store.get('dl-thtab');thTab(['vi','lg','kt'].indexOf(st)>=0?st:'soan',true);
  V.hidden=false;const sb=()=>V.style.setProperty('--vbh',document.querySelector('.vbar').offsetHeight+'px');sb();document.body.style.overflow='hidden';V.scrollTop=0;$('#vClose').focus({preventScroll:true});
 }
