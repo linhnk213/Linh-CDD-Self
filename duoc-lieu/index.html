@@ -479,9 +479,14 @@ const R1=`<div class="sohd"><b>BÁO CÁO KẾT QUẢ</b><strong>BÀI 1</strong><
 <h3 class="thh" id="r1-3">3. Nhận thức dược liệu</h3>
 <p class="muted">Bảng 8 vị, đúng các cột của mẫu báo cáo.</p>${vtReport(V1)}
 <p class="srcn">Nguồn: Giáo trình Thực hành Dược liệu, Bài 1 (trang 1–9).</p>`;
-const VD1=`<h3 class="thh">Video thực hành Bài 1</h3>${vid(1,'🎬 Video hướng dẫn từng bước (3 phút 10 giây, có giọng đọc và phụ đề). Số cân trong video chỉ là ví dụ.')}
-<p><b>Trong video:</b> đo độ ẩm bằng phương pháp sấy, đo bằng máy đo hàm ẩm, 3 lỗi hay gặp, làm tiêu bản giọt ép và tìm 11 đặc điểm của bột Ích mẫu.</p>
-<p class="muted">Thao tác làm tiêu bản giọt ép là phần bổ sung, giáo trình chỉ nêu tên phương pháp. Hãy làm theo thao tác mẫu của giảng viên.</p>`;
+const VD1=`<p class="muted">Bài 1 có 3 video, đúng 3 phần của giáo trình thực hành.</p>
+<h3 class="thh" id="vd1-1">Phần 1. Xác định độ ẩm của dược liệu</h3>${vid('1-1','🎬 2 phút 12 giây, có giọng đọc và phụ đề. Số cân và kết quả đo trong video chỉ là ví dụ.')}
+<p><b>Trong video:</b> cách 1 là phương pháp sấy, cách 2 là máy đo hàm ẩm, 3 lỗi hay gặp và bảng so sánh hai cách.</p>
+<h3 class="thh" id="vd1-2">Phần 2. Kiểm nghiệm bột Ích mẫu bằng phương pháp vi học</h3>${vid('1-2','🎬 1 phút 53 giây, có giọng đọc và phụ đề.')}
+<p><b>Trong video:</b> đặc điểm cảm quan, làm tiêu bản giọt ép, soi kính hiển vi, 11 đặc điểm của bột và cách nhớ theo bộ phận.</p>
+<p class="muted">Thao tác làm tiêu bản giọt ép và tìm bột ở vật kính 10 trước là phần bổ sung, giáo trình chỉ nêu tên phương pháp và vật kính 40. Hãy làm theo thao tác mẫu của giảng viên.</p>
+<h3 class="thh" id="vd1-3">Phần 3. Nhận thức 8 vị dược liệu</h3>${vid('1-3','🎬 3 phút 5 giây, có giọng đọc và phụ đề. Hình cây thuốc là hình vẽ minh hoạ, không thay cho mẫu thật.')}
+<p><b>Trong video:</b> nguồn gốc, thành phần hoá học, tác dụng, công dụng, liều dùng của Mã đề, Trạch tả, Phục linh, Bạch mao căn, Râu ngô, Tỳ giải, Thông thảo, Cối xay; cuối video là điểm riêng của từng vị.</p>`;
 
 /* ================= BÀI 2 ================= */
 const V2=[
@@ -931,6 +936,7 @@ function thVideo(){
  const cur=()=>{const r=+store.get('dl-vspd');return [1,1.25,1.5].indexOf(r)>=0?r:1};
  VB.querySelectorAll('[data-spd]').forEach(b=>b.onclick=()=>{store.set('dl-vspd',b.dataset.spd);set(+b.dataset.spd)});
  vs.forEach(v=>v.addEventListener('loadedmetadata',()=>{const p=VB.querySelector('[data-spd][aria-pressed="true"]');v.playbackRate=p?+p.dataset.spd:1}));
+ vs.forEach(v=>v.addEventListener('play',()=>vs.forEach(o=>{if(o!==v)o.pause()})));
  set(cur());
 }
 function thTop(el){return el.offsetTop-document.querySelector('.vbar').offsetHeight-VB.querySelector('.thstick').offsetHeight-8}
