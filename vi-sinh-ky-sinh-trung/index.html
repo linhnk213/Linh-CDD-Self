@@ -321,6 +321,12 @@ mark.hl{background:#ffe27a;color:inherit;border-radius:3px;padding:0 1px}
 .kfig svg text.k{fill:#14212a}.kfig svg text.w{fill:#fff;font-size:11.5px}.kfig svg text.w2{fill:#fff}.kfig svg text.big{font-size:20px;font-weight:700}
 .kfig figcaption{font-size:14.5px;color:var(--mute);text-align:center;margin-top:6px;line-height:1.45}
 @media (max-width:600px){.cb .kfig{margin-left:-14px;margin-right:-14px}.cb .kfig svg{border-width:1px 0;border-radius:0}.kfig figcaption{padding:0 12px}}
+/* audio + hình tổng hợp mỗi bài */
+.mdh{font-size:20px;margin:18px 0 10px;color:var(--pri)}.mdh:first-child{margin-top:4px}
+.mdf{margin:0 auto 18px;max-width:640px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.mdf figcaption{padding:10px 14px;font-weight:700;font-size:17px}.mdf img{display:block;width:100%;height:auto;background:#fff}
+.mdf audio{display:block;width:100%;padding:0 10px 12px}
+.mdj{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
 /* nút về đầu trang */
 .totop{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:25;width:48px;height:48px;border-radius:50%;border:0;background:var(--pri);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}
 .totop.on{opacity:1;visibility:visible;transform:none}
@@ -672,6 +678,17 @@ function qHtml(q){
  ${q.f?`<div class="flag"><b>Lưu ý:</b> ${q.f}</div>`:''}
  ${bgHtml(q.k)}</div></article>`}
 
+/* Audio bài giảng và hình tổng hợp theo bài. Có audio thì audio luôn hiện trước hình.
+   Thêm audio: audio:[['Tên bài giảng','audio/ten-file.mp3']] · thêm hình: img:[['Tên','hinh/ten.webp',rộng,cao]] */
+const MEDIA={
+ 6:{audio:[],img:[['Phẩy khuẩn tả','hinh/5-phay-khuan-ta.webp',2400,4203]]},
+ 10:{audio:[],img:[['Giun đũa','hinh/1-giun-dua.webp',2400,4208],['Giun móc / giun mỏ','hinh/2-giun-moc-mo.webp',2400,4208],['Giun kim','hinh/3-giun-kim.webp',2400,4325],['Giun tóc','hinh/4-giun-toc.webp',2400,4208]]}
+};
+function mediaHtml(id){const m=MEDIA[id]||{},a=m.audio||[],g=m.img||[];
+ if(!a.length&&!g.length)return '<p class="muted">Bài này chưa có audio bài giảng và hình tổng hợp.</p>';
+ return (a.length?'<h3 class="mdh">🎧 Audio bài giảng</h3>'+a.map(x=>`<figure class="mdf"><figcaption>${x[0]}</figcaption><audio controls preload="none" src="${x[1]}"></audio></figure>`).join(''):'')+
+ (g.length?'<h3 class="mdh">🖼️ Hình tổng hợp</h3>'+(g.length>1?'<div class="mdj">'+g.map((x,i)=>`<button type="button" class="chip" data-md="${i}">${x[0]}</button>`).join('')+'</div>':'')+
+ g.map((x,i)=>`<figure class="mdf" id="md${i}"><figcaption>${x[0]}</figcaption><img src="${x[1]}" width="${x[2]}" height="${x[3]}" loading="lazy" alt="Hình tổng hợp ${x[0]}"></figure>`).join(''):'');}
 const V=$('#viewer'),VB=$('#vBody');
 function openCh(id){
  const idx=CH.findIndex(c=>c.id===id);if(idx<0)return closeV();
@@ -679,16 +696,18 @@ function openCh(id){
  $('#vTitle').innerHTML=`Bài ${c.id}: ${c.t}<small>${c.q.length} câu</small>`;
  const grid=c.q.map(q=>`<a href="#q${q.n}" class="${q.f?'fl':''}" data-j="${q.n}">${q.n}<b>${L[q.a]}</b></a>`).join('');
  const prev=CH[idx-1],next=CH[idx+1];
- VB.innerHTML=`<div class="ctabs" role="tablist"><button type="button" role="tab" data-ctab="nhanh">Đáp án nhanh</button><button type="button" role="tab" data-ctab="chitiet">Đáp án chi tiết</button><button type="button" role="tab" data-ctab="kiemtra">Tự kiểm tra</button><button type="button" role="tab" data-ctab="the">Thẻ học</button></div>
+ VB.innerHTML=`<div class="ctabs" role="tablist"><button type="button" role="tab" data-ctab="nhanh">Đáp án nhanh</button><button type="button" role="tab" data-ctab="chitiet">Đáp án chi tiết</button><button type="button" role="tab" data-ctab="kiemtra">Tự kiểm tra</button><button type="button" role="tab" data-ctab="the">Thẻ học</button><button type="button" role="tab" data-ctab="hinh">Audio &amp; hình</button></div>
  <section class="cpane" data-pane="nhanh"><p class="muted">Bấm vào một câu để xem lời giải chi tiết của câu đó. Ô viền vàng là câu nên hỏi lại giảng viên.</p><div class="qgrid">${grid}</div></section>
  <section class="cpane" data-pane="chitiet">${c.q.map(qHtml).join('')}</section>
  <section class="cpane" data-pane="kiemtra" id="tBox"><div class="tin" id="tIn"></div></section>
   <section class="cpane" data-pane="the"><div id="fcbody"></div></section>
+ <section class="cpane" data-pane="hinh">${mediaHtml(c.id)}</section>
  <div class="nav"><button class="btn" type="button" ${prev?`data-go="${prev.id}"`:'disabled'}>← ${prev?'Bài '+prev.id:'Bài trước'}</button><button class="btn pri" type="button" ${next?`data-go="${next.id}"`:'disabled'}>${next?'Bài '+next.id:'Bài sau'} →</button></div>`;
  VB.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{location.hash='bai-'+b.dataset.go});
  VB.querySelectorAll('.qgrid a').forEach(a=>a.onclick=e=>{e.preventDefault();tab('chitiet',true);const t=document.getElementById('q'+a.dataset.j);if(t)V.scrollTo({top:t.offsetTop-120})});
+ VB.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>{const t=document.getElementById('md'+b.dataset.md);if(t)V.scrollTo({top:V.scrollTop+t.getBoundingClientRect().top-130})});
  VB.querySelectorAll('[data-ctab]').forEach(b=>b.onclick=()=>tab(b.dataset.ctab));
- const st=store.get('vs-tab');tab(st==='chitiet'||st==='kiemtra'||st==='the'?st:'nhanh',true);
+ const st=store.get('vs-tab');tab(st==='chitiet'||st==='kiemtra'||st==='the'||st==='hinh'?st:'nhanh',true);
  setupTest(c);fcBuild(c.id,'all');fcDraw();
  V.hidden=false;document.body.style.overflow='hidden';V.scrollTop=0;$('#vClose').focus({preventScroll:true});
 }
