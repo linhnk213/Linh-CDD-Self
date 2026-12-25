@@ -832,8 +832,9 @@ function fcBuild(c,mode){const k=fcLoad();let all=fcAll(c);if(mode==='miss')all=
 /* vào lại bài thì mở đúng thẻ đang học dở */
 function fcResume(){let o;try{o=JSON.parse(store.get('vs-fcs-'+FC.c)||'null')}catch(e){}
  if(!o||!Array.isArray(o.d)||!(o.i<o.d.length)||!(o.i||o.s))return;
+ if(!FC.c&&(o.w!==fcOrd()||(o.m!=='miss'&&o.d.length!==FC.deck.length)))return;
  const by={};FC.deck.forEach(x=>{by[x.id]=x});if(!o.d.every(v=>by[v[0]]&&Array.isArray(v[1])&&v[1].length===by[v[0]].q.o.length))return;
- FC.deck=o.d.map(v=>{const x=by[v[0]];x.ord=v[1];return x});FC.i=o.i;FC.side=o.s?1:0;FC.no=o.n||{};FC.mode=o.m==='miss'?'miss':'all';}
+ FC.deck=o.d.map(v=>{const x=by[v[0]];x.ord=v[1];return x});FC.i=o.i;FC.side=o.s?1:0;FC.no=o.n||{};FC.mode=o.m==='miss'?'miss':'all';return true;}
 function fcDraw(){
  const box=VB.querySelector('#fcbody');if(!box)return;
  const k=fcLoad(),all=fcAll(FC.c),tot=all.length,known=all.filter(x=>k[x.id]).length,d=FC.deck,az=!FC.c&&fcOrd()==='az';
@@ -857,7 +858,8 @@ function fcDraw(){
  box.innerHTML=h;
  if(FC.i<d.length&&FC.side){const x=d[FC.i],pos={};x.ord.forEach((o,p)=>{pos[o]=p});remapOL(box.querySelector('.fcard.b'),l=>L[pos[L.indexOf(l)]]);}
  if(FC.dir){const cd=box.querySelector('.fcard');if(cd)cd.classList.add(FC.dir>0?'sl':'sr');FC.dir=0;}
- if(!FC.c)fcqSave();else store.set('vs-fcs-'+FC.c,JSON.stringify({d:FC.deck.map(x=>[x.id,x.ord]),i:FC.i,s:FC.side,n:FC.no,m:FC.mode}));
+ if(!FC.c)fcqSave();
+ store.set('vs-fcs-'+FC.c,JSON.stringify({d:FC.deck.map(x=>[x.id,x.ord]),i:FC.i,s:FC.side,n:FC.no,m:FC.mode,w:FC.c?'':fcOrd()}));
 }
 VB.addEventListener('click',e=>{
  const b=e.target.closest('#fcbody [data-fc]');if(!b||b.disabled)return;
@@ -903,7 +905,7 @@ function openAllCards(){
  <div class="fcqm"><span class="lb">Thứ tự thẻ:</span><div class="fcqseg" role="group" aria-label="Thứ tự thẻ"><button type="button" data-fcord="az" aria-pressed="${ord==='az'}">Theo alphabet (A→Z)</button><button type="button" data-fcord="mix" aria-pressed="${ord==='mix'}">Trộn ngẫu nhiên</button></div><select class="fcqL" id="fcqL" aria-label="Đến chữ cái" hidden></select></div>
  <section class="cpane on" data-pane="the"><div id="fcbody"></div></section>`;
  fcBuild(0,'all');
- if(ord==='az'){const p=parseInt(store.get('vs-fcpos')||'0',10)||0;FC.i=Math.max(0,Math.min(p,FC.deck.length));const k=fcLoad();FC.deck.slice(0,FC.i).forEach(x=>{if(k[x.id]===0)FC.no[x.id]=1});}
+ if(!fcResume()&&ord==='az'){const p=parseInt(store.get('vs-fcpos')||'0',10)||0;FC.i=Math.max(0,Math.min(p,FC.deck.length));const k=fcLoad();FC.deck.slice(0,FC.i).forEach(x=>{if(k[x.id]===0)FC.no[x.id]=1});}
  fcDraw();
  VB.querySelectorAll('[data-fcord]').forEach(b=>b.onclick=()=>{const v=b.dataset.fcord;if(v===fcOrd())return;store.set('vs-fcord',v);
   VB.querySelectorAll('[data-fcord]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
