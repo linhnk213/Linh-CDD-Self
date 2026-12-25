@@ -328,7 +328,13 @@ mark.hl{background:#ffe27a;color:inherit;border-radius:3px;padding:0 1px}
 .mdf audio{display:block;width:100%;padding:0 10px 12px}
 .mdf figcaption small{font-weight:500;font-size:14.5px;color:var(--mute);margin-left:6px}
 .aspd{display:flex;align-items:center;gap:8px;padding:0 14px 14px}.aspd span{font-size:15px;font-weight:600;margin-right:auto}.aspd button{font:600 16px "Be Vietnam Pro",sans-serif;min-width:62px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer}.aspd button[aria-pressed="true"]{background:var(--pri2);border-color:var(--pri2);color:#fff}
-.mdj{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+/* Hình tổng hợp: chỉ hiện tên, bấm tên nào mới mở hình đó */
+.hbai{overflow:hidden}.hbai>summary .no{flex:none;width:42px;height:42px;border-radius:10px;background:var(--pribg);color:var(--pri);display:grid;place-items:center}
+.hbai>summary{gap:12px}.hbai>summary small{display:block;font-weight:500;font-size:15px;color:var(--mute)}
+.hit{margin:0 auto 10px}.hit>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 14px;font-weight:700;font-size:17px;line-height:1.35}
+.hit>summary::-webkit-details-marker{display:none}.hit>summary::after{content:"›";margin-left:auto;color:var(--mute);font-size:24px;line-height:1;transition:transform .2s}
+.hit[open]>summary{background:var(--pribg);color:var(--pri)}.hit[open]>summary::after{transform:rotate(90deg)}
+.hbai .hit{margin:0;max-width:none;border-width:1px 0 0;border-radius:0}.hbai .hit img{max-width:640px;margin:0 auto}
 /* bấm hình tổng hợp để xem toàn màn hình */
 .mdf img{cursor:zoom-in}
 .lb{position:fixed;inset:0;z-index:100;background:#fff;overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
@@ -707,11 +713,14 @@ function audInit(){
  as.forEach(a=>{a.addEventListener('loadedmetadata',()=>{a.playbackRate=r});a.addEventListener('play',()=>as.forEach(o=>{if(o!==a)o.pause()}))});
  set(r);
 }
+/* danh sách tên hình: bấm tên mới mở hình, mở hình này thì hình kia tự đóng */
+const imgList=g=>g.map(x=>`<details class="mdf hit"><summary>${x[0]}</summary><img src="${x[1]}" width="${x[2]}" height="${x[3]}" loading="lazy" alt="Hình tổng hợp ${x[0]}"></details>`).join('');
+function hitInit(){VB.querySelectorAll('.hit>summary').forEach(s=>s.onclick=e=>{e.preventDefault();const d=s.parentNode,y=s.getBoundingClientRect().top,o=!d.open;
+ VB.querySelectorAll('.hit[open]').forEach(k=>{k.open=false});d.open=o;V.scrollTop+=s.getBoundingClientRect().top-y})}
 function mediaHtml(id){const m=MEDIA[id]||{},a=m.audio||[],g=m.img||[];
  if(!a.length&&!g.length)return '<p class="muted">Bài này chưa có audio bài giảng và hình tổng hợp.</p>';
  return (a.length?'<h3 class="mdh">🎧 Audio bài giảng</h3>'+a.map(audHtml).join(''):'')+
- (g.length?'<h3 class="mdh">🖼️ Hình tổng hợp</h3>'+(g.length>1?'<div class="mdj">'+g.map((x,i)=>`<button type="button" class="chip" data-md="${i}">${x[0]}</button>`).join('')+'</div>':'')+
- g.map((x,i)=>`<figure class="mdf" id="md${i}"><figcaption>${x[0]}</figcaption><img src="${x[1]}" width="${x[2]}" height="${x[3]}" loading="lazy" alt="Hình tổng hợp ${x[0]}"></figure>`).join(''):'');}
+ (g.length?'<h3 class="mdh">🖼️ Hình tổng hợp</h3>'+imgList(g):'');}
 const V=$('#viewer'),VB=$('#vBody');
 function openCh(id){
  const idx=CH.findIndex(c=>c.id===id);if(idx<0)return closeV();
@@ -728,7 +737,7 @@ function openCh(id){
  <div class="nav"><button class="btn" type="button" ${prev?`data-go="${prev.id}"`:'disabled'}>← ${prev?'Bài '+prev.id:'Bài trước'}</button><button class="btn pri" type="button" ${next?`data-go="${next.id}"`:'disabled'}>${next?'Bài '+next.id:'Bài sau'} →</button></div>`;
  VB.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{location.hash='bai-'+b.dataset.go});
  VB.querySelectorAll('.qgrid a').forEach(a=>a.onclick=e=>{e.preventDefault();tab('chitiet',true);const t=document.getElementById('q'+a.dataset.j);if(t)V.scrollTo({top:t.offsetTop-120})});
- VB.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>{const t=document.getElementById('md'+b.dataset.md);if(t)V.scrollTo({top:V.scrollTop+t.getBoundingClientRect().top-130})});
+ hitInit();
  VB.querySelectorAll('[data-ctab]').forEach(b=>b.onclick=()=>tab(b.dataset.ctab));
  const st=store.get('vs-tab');tab(st==='chitiet'||st==='kiemtra'||st==='the'||st==='hinh'?st:'nhanh',true);
  setupTest(c);fcBuild(c.id,'all');fcDraw();audInit();
@@ -773,9 +782,8 @@ function openAudio(){
 function openHinh(){
  const g=CH.filter(c=>MEDIA[c.id]&&MEDIA[c.id].img.length),n=g.reduce((t,c)=>t+MEDIA[c.id].img.length,0);
  $('#vTitle').innerHTML=`Hình tổng hợp<small>${n} hình · ${g.length} bài</small>`;
- VB.innerHTML='<div class="mdj">'+g.map(c=>MEDIA[c.id].img.map((x,i)=>`<button type="button" class="chip" data-hh="hh${c.id}-${i}">${x[0]}</button>`).join('')).join('')+'</div>'+
- g.map(c=>`<h2 class="mdh">Bài ${c.id}: ${c.t}</h2>`+MEDIA[c.id].img.map((x,i)=>`<figure class="mdf" id="hh${c.id}-${i}"><figcaption>${x[0]}</figcaption><img src="${x[1]}" width="${x[2]}" height="${x[3]}" loading="lazy" alt="Hình tổng hợp ${x[0]}"></figure>`).join('')).join('');
- VB.querySelectorAll('[data-hh]').forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.hh);if(t)V.scrollTo({top:V.scrollTop+t.getBoundingClientRect().top-90})});
+ VB.innerHTML=g.map(c=>`<details class="box hbai"><summary><span class="no">${c.id}</span><span>Bài ${c.id}: ${c.t}<small>${MEDIA[c.id].img.length} hình</small></span></summary>${imgList(MEDIA[c.id].img)}</details>`).join('');
+ hitInit();
  V.hidden=false;document.body.style.overflow='hidden';V.scrollTop=0;$('#vClose').focus({preventScroll:true});
 }
 function openMix(){
