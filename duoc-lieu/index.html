@@ -820,11 +820,14 @@ function openCh(id){
  setupTest(c);
  V.hidden=false;const sb=()=>V.style.setProperty('--vbh',document.querySelector('.vbar').offsetHeight+'px');sb();window.addEventListener('resize',sb);document.body.style.overflow='hidden';V.scrollTop=0;$('#vClose').focus({preventScroll:true});
 }
+/* nhớ vị trí đang học của từng tab khi chuyển qua lại trong một chương */
+let tabPos={};
 function tab(name,quiet){
+ const cur=VB.querySelector('.cpane.on');if(cur){if(cur.dataset.pane===name)return;tabPos[cur.dataset.pane]=V.scrollTop;}else tabPos={};
  VB.querySelectorAll('[data-ctab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.ctab===name?'true':'false'));
  VB.querySelectorAll('.cpane').forEach(p=>p.classList.toggle('on',p.dataset.pane===name));
  store.set('dl-tab',name);
- if(!quiet){const t=VB.querySelector('.ctabs');if(t&&t.getBoundingClientRect().top<0)V.scrollTo({top:t.offsetTop-60})}
+ if(!quiet)V.scrollTop=tabPos[name]||0;
 }
 function closeV(){VB.querySelectorAll('video').forEach(v=>v.pause());V.hidden=true;document.body.style.overflow='';document.body.classList.remove('vopen');updTop();}
 const TT=$('#toTop');
