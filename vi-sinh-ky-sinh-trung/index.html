@@ -655,10 +655,18 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 const total=CH.reduce((s,c)=>s+c.q.length,0);
 $('#qSub').textContent=CH.length+' bài · '+total+' câu có đáp án và lời giải';
 // home list
+/* Audio bài giảng và hình tổng hợp theo bài. Có audio thì audio luôn hiện trước hình.
+   Thêm audio: audio:[['Tên bài giảng','audio/ten-file.mp3']] · thêm hình: img:[['Tên','hinh/ten.webp',rộng,cao]] */
+const MEDIA={
+ 6:{audio:[],img:[['Phẩy khuẩn tả','hinh/5-phay-khuan-ta.webp',2400,4203]]},
+ 10:{audio:[],img:[['Giun đũa','hinh/1-giun-dua.webp',2400,4208],['Giun móc / giun mỏ','hinh/2-giun-moc-mo.webp',2400,4208],['Giun kim','hinh/3-giun-kim.webp',2400,4325],['Giun tóc','hinh/4-giun-toc.webp',2400,4208]]},
+ 11:{audio:[],img:[['Sán lá gan nhỏ','hinh/6-san-la-gan-nho.webp',2400,4394],['Sán lá gan lớn','hinh/7-san-la-gan-lon.webp',2400,4361],['Sán dây lợn','hinh/8-san-day-lon.webp',2400,4590],['Sán dây bò','hinh/9-san-day-bo.webp',2400,4248]]}
+};
 const list=$('#chList');
 CH.forEach(c=>{const b=document.createElement('button');b.type='button';b.className='item';
  b.innerHTML=`<span class="no">${c.id}</span><span><b>Bài ${c.id}: ${c.t}</b><span class="d">${c.q.length} câu</span></span>`;
  b.onclick=()=>{location.hash='bai-'+c.id};list.appendChild(b);});
+{const n=Object.values(MEDIA).reduce((t,m)=>t+m.img.length,0),b=document.createElement('button');b.type='button';b.className='item mix';b.innerHTML=`<span class="no">🖼️</span><span><b>Hình tổng hợp</b><span class="d">${n} hình · xem theo từng bài</span></span>`;b.onclick=()=>{location.hash='hinh'};list.appendChild(b);}
 [['the','🃏','Thẻ học toàn bộ các chương',total+' thẻ · xếp theo alphabet (A→Z) hoặc trộn ngẫu nhiên'],
  ['az','🔤','Bộ câu hỏi kèm đáp án theo alphabet',total+' câu xếp A→Z · tìm nhanh, đáp án tô sẵn'],
  ['tron','∑','Tự kiểm tra trộn',total+' câu · chọn chương để trộn ôn, nộp bài mới chấm']].forEach(([h,ic,t,d])=>{
@@ -678,13 +686,6 @@ function qHtml(q){
  ${q.f?`<div class="flag"><b>Lưu ý:</b> ${q.f}</div>`:''}
  ${bgHtml(q.k)}</div></article>`}
 
-/* Audio bài giảng và hình tổng hợp theo bài. Có audio thì audio luôn hiện trước hình.
-   Thêm audio: audio:[['Tên bài giảng','audio/ten-file.mp3']] · thêm hình: img:[['Tên','hinh/ten.webp',rộng,cao]] */
-const MEDIA={
- 6:{audio:[],img:[['Phẩy khuẩn tả','hinh/5-phay-khuan-ta.webp',2400,4203]]},
- 10:{audio:[],img:[['Giun đũa','hinh/1-giun-dua.webp',2400,4208],['Giun móc / giun mỏ','hinh/2-giun-moc-mo.webp',2400,4208],['Giun kim','hinh/3-giun-kim.webp',2400,4325],['Giun tóc','hinh/4-giun-toc.webp',2400,4208]]},
- 11:{audio:[],img:[['Sán lá gan nhỏ','hinh/6-san-la-gan-nho.webp',2400,4394],['Sán lá gan lớn','hinh/7-san-la-gan-lon.webp',2400,4361],['Sán dây lợn','hinh/8-san-day-lon.webp',2400,4590],['Sán dây bò','hinh/9-san-day-bo.webp',2400,4248]]}
-};
 function mediaHtml(id){const m=MEDIA[id]||{},a=m.audio||[],g=m.img||[];
  if(!a.length&&!g.length)return '<p class="muted">Bài này chưa có audio bài giảng và hình tổng hợp.</p>';
  return (a.length?'<h3 class="mdh">🎧 Audio bài giảng</h3>'+a.map(x=>`<figure class="mdf"><figcaption>${x[0]}</figcaption><audio controls preload="none" src="${x[1]}"></audio></figure>`).join(''):'')+
@@ -720,7 +721,7 @@ function tab(name,quiet){
 }
 function closeV(){V.hidden=true;document.body.style.overflow='';}
 $('#vClose').onclick=()=>{history.pushState('',document.title,location.pathname+location.search);closeV()};
-function route(){const m=location.hash.match(/^#bai-(\d+)/),mt=location.hash.match(/^#th-(\d+)/);if(m)openCh(+m[1]);else if(mt)openTH(+mt[1]);else if(location.hash==='#tron')openMix();else if(location.hash==='#the')openAllCards();else if(location.hash==='#az')openAZ();else closeV()}
+function route(){const m=location.hash.match(/^#bai-(\d+)/),mt=location.hash.match(/^#th-(\d+)/);if(m)openCh(+m[1]);else if(mt)openTH(+mt[1]);else if(location.hash==='#tron')openMix();else if(location.hash==='#the')openAllCards();else if(location.hash==='#az')openAZ();else if(location.hash==='#hinh')openHinh();else closeV()}
 window.addEventListener('hashchange',route);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!V.hidden)$('#vClose').click()});
 
@@ -739,6 +740,15 @@ function remapOL(root,f){if(!root)return;var sp=[].slice.call(root.querySelector
   if(j)run.push(b);else{if(run.length>1){var ls=run.map(function(x){return x.textContent;}).sort();run.forEach(function(x,i){x.textContent=ls[i];});}run=[b];}}}
 function adapt(q){return {id:q.id,stem:q.s,opts:q.o,a:q.a,exp:'<p>'+q.e+'</p>',flag:q.f?'<div class="flag"><b>Lưu ý:</b> '+q.f+'</div>':'',bg:bgHtml(q.k),warn:!!q.f,note:q.note||''}}
 function setupTest(c){XM.mount(VB.querySelector('#tIn'),{items:c.q.map(adapt),statsKey:'vs-xstats'});}
+/* Hình tổng hợp tất cả các bài: lấy từ MEDIA, mỗi bài một heading */
+function openHinh(){
+ const g=CH.filter(c=>MEDIA[c.id]&&MEDIA[c.id].img.length),n=g.reduce((t,c)=>t+MEDIA[c.id].img.length,0);
+ $('#vTitle').innerHTML=`Hình tổng hợp<small>${n} hình · ${g.length} bài</small>`;
+ VB.innerHTML='<div class="mdj">'+g.map(c=>MEDIA[c.id].img.map((x,i)=>`<button type="button" class="chip" data-hh="hh${c.id}-${i}">${x[0]}</button>`).join('')).join('')+'</div>'+
+ g.map(c=>`<h2 class="mdh">Bài ${c.id}: ${c.t}</h2>`+MEDIA[c.id].img.map((x,i)=>`<figure class="mdf" id="hh${c.id}-${i}"><figcaption>${x[0]}</figcaption><img src="${x[1]}" width="${x[2]}" height="${x[3]}" loading="lazy" alt="Hình tổng hợp ${x[0]}"></figure>`).join('')).join('');
+ VB.querySelectorAll('[data-hh]').forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.hh);if(t)V.scrollTo({top:V.scrollTop+t.getBoundingClientRect().top-90})});
+ V.hidden=false;document.body.style.overflow='hidden';V.scrollTop=0;$('#vClose').focus({preventScroll:true});
+}
 function openMix(){
  $('#vTitle').innerHTML='Tự kiểm tra trộn<small>Chọn chương để trộn ôn · '+total+' câu</small>';
  VB.innerHTML='<div id="xMix"></div>';
