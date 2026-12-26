@@ -879,7 +879,7 @@ VB.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{
  if(V.hidden||e.ctrlKey||e.metaKey||e.altKey)return;const p=VB.querySelector('.cpane.on[data-pane="the"]');if(!p)return;
- const t=e.target;if(t&&/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(t.tagName))return;
+ const t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||(t.tagName==='BUTTON'&&!/^Arrow(Left|Right)$/.test(e.key))))return;
  const m=e.key==='ArrowRight'?'next':e.key==='ArrowLeft'?'prev':(e.key===' '||e.key==='Enter')?'flip':'';if(!m)return;
  const b=p.querySelector('[data-fc="'+m+'"]');if(b&&!b.disabled){e.preventDefault();b.click();}
 });
