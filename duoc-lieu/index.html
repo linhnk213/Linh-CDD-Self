@@ -31,6 +31,8 @@ main{max-width:860px;margin:0 auto;padding:18px max(4vw,14px) 80px}
 .sec>summary .sub{display:block;font-weight:500;font-size:15.5px;color:var(--mute)}
 .sec>summary .chev{margin-left:auto;transition:transform .2s;color:var(--mute)}
 .sec[open]>summary .chev{transform:rotate(90deg)}
+.seclink{display:flex;align-items:center;gap:12px;padding:16px 18px;font-weight:700;font-size:21px;color:inherit;text-decoration:none}
+.seclink .ic{font-size:26.5px}.seclink .sub{display:block;font-weight:500;font-size:15.5px;color:var(--mute)}.seclink .chev{margin-left:auto;color:var(--mute)}
 .list{padding:0 12px 14px;display:grid;gap:10px}
 .item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:inherit;cursor:pointer;font-size:17.5px}
 .item:hover{border-color:var(--pri)}
@@ -329,6 +331,7 @@ ol.chk{padding-left:22px}ol.chk li{margin:0 0 4px}
 <summary><span class="ic" aria-hidden="true">🔬</span><span>Phần thực hành<span class="sub" id="thSub"></span></span><span class="chev" aria-hidden="true">›</span></summary>
 <div class="list" id="thList"></div>
 </details>
+<a class="sec seclink" href="vi-thuoc/"><span class="ic" aria-hidden="true">🃏</span><span>Vị thuốc thực hành Bài 1<span class="sub">Thẻ học 8 vị, ghi rõ thuốc nam hay thuốc bắc</span></span><span class="chev" aria-hidden="true">›</span></a>
 <details class="sec" id="secQ">
 <summary><span class="ic" aria-hidden="true">📝</span><span>Bộ câu hỏi<span class="sub" id="qSub"></span></span><span class="chev" aria-hidden="true">›</span></summary>
 <div class="list" id="chList"></div>
@@ -427,7 +430,7 @@ ${cs('Sau khi soi bột Ích mẫu','<ul><li>Màu ……… mùi ……… vị 
 <h3 class="thh" id="t1-hoi">Chỗ nên hỏi lại giảng viên</h3>
 <ul class="ask"><li>Công thức trong giáo trình ghi X% = (a − b)/a, <b>thiếu “× 100”</b>. Bài soạn này đã thêm để ra %.</li><li>Phần chuẩn bị ghi <b>chén sứ có nắp</b>, bước 1 lại ghi sấy <b>chén thuỷ tinh</b>.</li><li>Câu hỏi lượng giá có <b>Mộc thông</b> nhưng trong bài không có mục Mộc thông.</li></ul>
 <p class="srcn">Nguồn: Giáo trình Thực hành Dược liệu, Bài 1 (trang 1–9).</p>`;
-const D1=`<p class="muted">Bấm vào từng vị để mở. Thử tự đọc lại nguồn gốc, thành phần, tác dụng, liều trước khi mở.</p><button type="button" class="btn vtall">Mở tất cả</button>
+const D1=`<p><a class="btn pri" style="text-decoration:none" href="vi-thuoc/">🃏 Thẻ học 8 vị, nam hay bắc</a></p><p class="muted">Bấm vào từng vị để mở. Thử tự đọc lại nguồn gốc, thành phần, tác dụng, liều trước khi mở.</p><button type="button" class="btn vtall">Mở tất cả</button>
 <h3 class="thh" id="d1-ds">8 vị lợi tiểu, nhuận gan, lợi mật</h3>${vt(V1)}
 <h3 class="thh" id="d1-b">Bảng ôn nhanh</h3><p class="muted">Các cột giống bảng “3. Nhận thức dược liệu” trong báo cáo kết quả Bài 1 (giáo trình thực hành, trang 8–9).</p>${vtReport(V1)}
 <h3 class="thh" id="d1-n">Điểm để phân biệt</h3>
