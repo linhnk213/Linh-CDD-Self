@@ -51,7 +51,7 @@ main{max-width:888px;margin:0 auto;padding:14px max(4vw,14px) calc(80px + env(sa
 dl{margin:0}dt{font-size:14.5px;font-weight:700;color:var(--pri);margin-top:8px}dd{margin:0;line-height:1.5}
 .kk{background:var(--badbg);color:var(--bad);font-weight:600;border-radius:10px;padding:8px 12px;margin:12px 0 0}
 .nd{background:var(--pribg);border-radius:10px;padding:9px 12px;margin:12px 0 0;font-size:16.5px;line-height:1.5}
-.nd em{font-size:14px;color:var(--mute)}
+.nd strong,.gt{font-size:17.5px;font-weight:700;color:var(--ink);margin:0}.nd p{margin:5px 0 0}
 .row{display:flex;gap:8px;margin-top:10px}
 .row button,.row select{flex:1 1 0;min-height:48px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:16.5px;cursor:pointer;padding:0 8px}
 .row button:disabled{opacity:.45;cursor:default}
@@ -119,13 +119,24 @@ const NB={
 'ty-giai':['X',256,'Có cả nguồn trong nước và nguồn từ nước ngoài.'],
 'thong-thao':['B',253,'Danh mục chỉ ghi B, không ghi B-N như Trạch tả và Tỳ giải.'],
 'coi-xay':['N',103,'Cây quen thuộc trong nước.']};
+/* Đặc điểm theo Dược điển Việt Nam V: md mô tả, da độ ẩm tối đa, lk liều khi khác giáo trình, kk kiêng kỵ, gc ghi chú, u trang nguồn */
+const DD={
+'ma-de':{md:'Lá nhàu nát, hình <b>cái thìa</b>, đỉnh tù, dài 7–10 cm, rộng 5–7 cm. Mặt trên lục sẫm, mặt dưới lục nhạt; phiến dày, nhẵn, mép nguyên. Có <b>3–5 gân hình cung</b>, nổi rõ ở mặt dưới. Cuống 5–10 cm, loe rộng ở gốc.',da:'13,0',lk:'16–20 g',kk:'Có thai phải thận trọng. Người già thận yếu, đi tiểu nhiều về đêm không nên dùng.',gc:'Dược điển viết chuyên luận riêng cho <b>lá</b>, còn giáo trình dùng toàn cây trừ gốc rễ.',u:'ma-de-la'},
+'trach-ta':{md:'Hình cầu, hình trứng hoặc con quay, dài 2–7 cm. Mặt ngoài trắng vàng hoặc nâu vàng, có rãnh nông và <b>vết sẹo rễ nhỏ nhô lên</b>. Mặt bẻ trắng vàng, có bột, <b>nhiều lỗ nhỏ</b>. Mùi thơm nhẹ, vị hơi đắng.',da:'14,0',kk:'Thận hoả hư, tiểu tiện không cầm, tỳ hư không nên dùng.',u:'trach-ta-than-re'},
+'phuc-linh':{md:'Khối hình cầu, thoi hoặc không đều, nặng và rắn. Vỏ <b>nâu đến nâu đen, nhăn nheo</b>; bên trong trắng, ít khi hồng nhạt. Không mùi, vị nhạt, <b>cắn dính răng</b>. Phần trắng ở trong là Bạch phục linh; phần ôm quanh rễ thông là Phục thần.',da:'12,0',kk:'Âm hư thấp nhiệt không dùng.',u:'phuc-linh'},
+'bach-mao-can':{md:'Hình trụ, dài 30–40 cm, đường kính 0,2–0,4 cm. Mặt ngoài trắng ngà hoặc vàng nhạt, có nếp nhăn dọc và <b>nhiều đốt</b>, mỗi đốt 1–3,5 cm. Dai, dễ <b>gãy ở đốt</b>, mặt bẻ có sợi. Không mùi, lúc đầu không vị, sau hơi ngọt.',da:'12,0',kk:'Người hư hoả, không có thực nhiệt kiêng dùng. Có thai dùng thận trọng.',u:'co-tranh-than-re'},
+'rau-ngo':{md:'Sợi mảnh, khá dai, dài tới 20 cm, màu vàng nhạt hoặc nâu đậm. Vòi nhuỵ cong queo, dẹt; đầu trên mang <b>đầu nhuỵ chia 2 thuỳ</b>, có lông mịn.',da:'13',lk:'30–50 g',kk:'Người hư hàn, đái dầm không dùng.',u:'rau-ngo'},
+'ty-giai':{md:'Phiến <b>cắt vát</b>, không đều, dày 2–5 mm. Mặt ngoài nâu vàng đến nâu, còn rễ nhỏ. Mặt cắt trắng xám đến nâu xám, có <b>đốm bó mạch</b>. Chất xốp, mùi nhẹ, vị hơi đắng.',da:'12,0',lk:'9–15 g',kk:'Âm hư hoả vượng, đau lưng do thận hư không dùng.',u:'ty-giai-than-re'},
+'thong-thao':{md:'Hình trụ, dài 20–40 cm, đường kính 1–2,5 cm. Trắng hoặc vàng nhạt, có rãnh dọc nông. <b>Nhẹ, mềm, xốp, dễ bẻ</b>. Mặt bẻ phẳng, trắng bạc, sáng bóng, <b>ở giữa rỗng</b>. Không mùi, vị nhạt.',da:'13,0',kk:'Có thai không được dùng. Khí hư không có nhiệt không dùng.',u:'thong-thao-loi-than'},
+'coi-xay':{md:'Gồm đoạn thân, cành, lá, hoa, quả, <b>tất cả đều có lông</b>. Vỏ thân nhăn dạng lưới. Lá khô nhàu nát, hình tim, đầu nhọn, 5–10 cm. Hoa vàng, mọc đơn độc ở nách lá. Quả hình cầu, <b>khoảng 20 phân quả</b>.',da:'13,0',lk:'8–12 g',u:'coi-xay'}};
 const TEN={N:'Thuốc nam',B:'Thuốc bắc',X:'Cả nam và bắc'},KY={N:'N',B:'B',X:'B-N'};
 V1.forEach(v=>{const x=NB[v.img];v.k=x[0];v.stt=x[1];v.why=x[2]});
 const $=s=>document.querySelector(s),st={get(k){try{return JSON.parse(localStorage.getItem('dl-vt1-'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('dl-vt1-'+k,JSON.stringify(v))}catch(e){}}};
 const badge=k=>`<span class="nb ${k}">${TEN[k]}</span>`;
 const img=(v,lazy)=>`<div class="pic"><img src="../hinh/vi-${v.img}.webp" width="1360" height="1200"${lazy?' loading="lazy"':''} alt="Hình vẽ minh hoạ vị ${v.n}, khung cam là bộ phận dùng"></div>`;
 const why=v=>`<div class="why ${v.k}"><strong>${TEN[v.k]}</strong>${v.why}<br><span class="src">Danh mục Bộ Y tế ghi “${KY[v.k]}” (số ${v.stt}).</span></div>`;
-const info=v=>`<dl><dt>Nguồn gốc</dt><dd>${v.ng}</dd>${v.th?`<dt>Thu hái, chế biến</dt><dd>${v.th}</dd>`:''}<dt>Thành phần hoá học</dt><dd>${v.hh}</dd><dt>${v.cd?'Tác dụng':'Tác dụng, công dụng'}</dt><dd>${v.td}</dd>${v.cd?`<dt>Công dụng</dt><dd>${v.cd}</dd>`:''}<dt>Liều dùng mỗi ngày</dt><dd><b>${v.lieu}</b></dd><dt>Dạng dùng</dt><dd>${v.dd}</dd></dl>${v.kk?`<p class="kk">⛔ ${v.kk}</p>`:''}<p class="nd"><b>Nhận dạng:</b> ${v.nd} <em>(${v.lt?'giáo trình lý thuyết':'bổ sung ngoài giáo trình'})</em></p>`;
+const dd=d=>`<div class="nd"><strong>Đặc điểm theo Dược điển Việt Nam V</strong><p>${d.md}</p><p><b>Độ ẩm:</b> không quá ${d.da}%</p>${d.lk?`<p><b>Liều mỗi ngày:</b> ${d.lk} (khác giáo trình)</p>`:''}${d.kk?`<p><b>Kiêng kỵ:</b> ${d.kk}</p>`:''}${d.gc?`<p>${d.gc}</p>`:''}</div>`;
+const info=v=>`<p class="gt">Theo Giáo trình thực hành</p><dl><dt>Nguồn gốc</dt><dd>${v.ng}</dd>${v.th?`<dt>Thu hái, chế biến</dt><dd>${v.th}</dd>`:''}<dt>Thành phần hoá học</dt><dd>${v.hh}</dd><dt>${v.cd?'Tác dụng':'Tác dụng, công dụng'}</dt><dd>${v.td}</dd>${v.cd?`<dt>Công dụng</dt><dd>${v.cd}</dd>`:''}<dt>Liều dùng mỗi ngày</dt><dd><b>${v.lieu}</b></dd><dt>Dạng dùng</dt><dd>${v.dd}</dd></dl>${v.kk?`<p class="kk">⛔ ${v.kk}</p>`:''}${dd(DD[v.img])}`;
 
 let fil='all',tabNow='the',D={d:[],i:0,s:0,no:{}},dir=0;
 const pool=()=>V1.filter(v=>fil==='all'||v.k===fil),known=()=>st.get('known')||{},by=k=>V1.find(v=>v.img===k);
@@ -175,7 +186,7 @@ $('#p-nb').innerHTML=grp('N','Danh mục ghi N: nuôi, trồng hoặc khai thác
 `<div class="tip"><b>Mẹo nhớ:</b> Nam có <b>Mã – Mao – Ngô – Cối</b>. Bắc có <b>Linh – Thông</b>. Cả hai là hai vị chữ T: <b>Trạch – Tỳ</b>.</div>
 <h3>Hiểu cho đúng</h3><ul><li><b>Thuốc nam</b> thường chỉ vị dùng cây cỏ trong nước. <b>Thuốc bắc</b> chỉ vị theo y học cổ truyền Trung Quốc, trước nay chủ yếu nhập từ đó.</li><li>Giáo trình thực hành <b>không ghi</b> từng vị là nam hay bắc. Cách chia ở đây dựa vào cột nguồn gốc trong danh mục của Bộ Y tế.</li><li>Ghi B không có nghĩa là nước ta hoàn toàn không có vị đó.</li><li>Trạch tả và Tỳ giải có cả hai nguồn. Nếu bài kiểm tra chỉ cho chọn một, hãy hỏi giảng viên.</li></ul>
 <h3>Điểm riêng của từng vị</h3><ul><li><b>An thần, kiện tỳ</b>: Phục linh (là nấm).</li><li><b>Thông mật</b>, viêm túi mật: Râu ngô.</li><li><b>Lợi sữa</b>: Thông thảo (có thai không dùng). Trạch tả cũng dùng cho phụ nữ ít sữa.</li><li><b>Nước tiểu đục</b>, phong thấp: Tỳ giải.</li><li><b>Mát huyết, cầm máu</b>: Bạch mao căn.</li><li><b>Giãn phế quản</b>, chữa ho: Mã đề.</li><li><b>Lá, hạt, rễ dùng khác nhau</b>: Cối xay.</li></ul>
-<p class="src">Nguồn: Giáo trình Thực hành Dược liệu, Bài 1 (trang 4–6). Nam/bắc: <a href="https://vnras.com/danh-muc-thuoc-dong-y/">Danh mục vị thuốc y học cổ truyền, Thông tư 05/2015/TT-BYT</a>. Phục linh: <a href="https://vnras.com/duoc-lieu-phuc-linh-bach-phuc-linh-nhung-cay-thuoc-va-vi-thuoc-viet-nam-do-tat-loi">Những cây thuốc và vị thuốc Việt Nam, Đỗ Tất Lợi</a>.</p>`;
+<p class="src">Nguồn: Giáo trình Thực hành Dược liệu, Bài 1 (trang 4–6). Đặc điểm, độ ẩm, kiêng kỵ: Dược điển Việt Nam V, đọc qua bản đăng ở duocdienvietnam.com: ${V1.map(v=>`<a href="https://duocdienvietnam.com/${DD[v.img].u}/">${v.n}</a>`).join(', ')}. Nam/bắc: <a href="https://vnras.com/danh-muc-thuoc-dong-y/">Danh mục vị thuốc y học cổ truyền, Thông tư 05/2015/TT-BYT</a>. Phục linh: <a href="https://vnras.com/duoc-lieu-phuc-linh-bach-phuc-linh-nhung-cay-thuoc-va-vi-thuoc-viet-nam-do-tat-loi">Những cây thuốc và vị thuốc Việt Nam, Đỗ Tất Lợi</a>.</p>`;
 function tab(t){tabNow=t;document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));['the','ds','nb'].forEach(x=>{$('#p-'+x).hidden=x!==t});$('#chips').hidden=t==='nb';$('#chips').style.display=t==='nb'?'none':''}
 const route=()=>{const t=location.hash.slice(1);tab(/^(ds|nb)$/.test(t)?t:'the');const y=$('.bar').offsetTop;if(scrollY>y)scrollTo(0,$('header').offsetHeight)};
 document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{history.replaceState(null,'','#'+b.dataset.t);route()});
