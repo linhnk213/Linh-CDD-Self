@@ -69,7 +69,7 @@ for(const s of SUBJECTS){
   const a=document.createElement('div');a.className='card';
   const st=PARTS.filter(p=>s[p[0]]).map(([k,ic,name])=>`<a href="${s.path+s[k]}" title="${name}" aria-label="${name} ${s.title}"><span aria-hidden="true">${ic}</span></a>`);
   const parts=st.length?`<span class="parts">${st.join('')}</span>`:'';
-  a.innerHTML=`<span class="ico" aria-hidden="true">${s.icon}</span><a class="t" href="${s.path}">${s.title.replace(" –","&nbsp;–").replace("Di truyền","Di&nbsp;truyền")}</a>${parts}`;
+  a.innerHTML=`<span class="ico" aria-hidden="true">${s.icon}</span><a class="t" href="${s.path}">${s.title.replace(" –","&nbsp;–").replace("học và Di truyền","học&nbsp;và Di&nbsp;truyền")}</a>${parts}`;
   g.appendChild(a);
 }
 const soon=document.createElement('div');soon.className='card soon';
