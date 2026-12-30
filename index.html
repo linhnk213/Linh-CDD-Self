@@ -68,7 +68,7 @@ const g=document.getElementById('grid');
 for(const s of SUBJECTS){
   const a=document.createElement('div');a.className='card';a.style.setProperty('--c',s.color);
   const st=PARTS.filter(p=>s[p[0]]).map(([k,c,ic,name])=>`<a class="${c}" href="${s.path+s[k]}" title="${name}" aria-label="${name} ${s.title}"><span aria-hidden="true">${ic}</span></a>`);
-  const parts=st.length>1?`<span class="parts">${st.join('')}</span>`:'';
+  const parts=st.length?`<span class="parts">${st.join('')}</span>`:'';
   a.innerHTML=`<span class="ico" aria-hidden="true">${s.icon}</span><a class="t" href="${s.path}">${s.title.replace(" –","&nbsp;–")}</a>${parts}`;
   g.appendChild(a);
 }

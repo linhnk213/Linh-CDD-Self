@@ -2,11 +2,11 @@
 // Thêm môn mới: thêm một dòng vào SUBJECTS, tạo thư mục cùng tên với "path",
 // rồi đặt <script src="../mon-hoc.js"></script> ngay sau <body> của trang môn đó.
 // title: tên môn đầy đủ, hiện trên thẻ và trong danh sách; color: màu chính của môn, dùng cho nền hình.
-// lyThuyet (📘), cauHoi (📝), thucHanh (🔬): chỉ ghi khi môn có TỪ HAI phần trở lên và phần đó đã có bài;
+// lyThuyet (📘), cauHoi (📝), thucHanh (🔬): chỉ ghi những phần đã có bài;
 //   là đường dẫn tính từ "path", mỗi phần tạo một sticker nhỏ dưới tên môn.
-//   "#ly-thuyet" / "#cau-hoi" / "#thuc-hanh" mở thẳng mục có id secLT / secQ / secTH trong trang môn.
+//   "#ly-thuyet" / "#cau-hoi" / "#thuc-hanh" mở thẳng mục có id secLT / secQ / secTH trong trang môn (Sinh học: danh sách chương).
 const SUBJECTS = [
-  {path:"sinh-hoc-di-truyen/", icon:"🧬", title:"Sinh học và Di truyền", color:"#0e5a3f"},
+  {path:"sinh-hoc-di-truyen/", icon:"🧬", title:"Sinh học và Di truyền", color:"#0e5a3f", cauHoi:"#cau-hoi"},
   {path:"vi-sinh-ky-sinh-trung/", icon:"🦠", title:"Vi Sinh – Ký Sinh Trùng", color:"#0b5470", cauHoi:"#cau-hoi", thucHanh:"#thuc-hanh"},
   {path:"hoa-phan-tich/", icon:"⚗️", title:"Hoá phân tích", color:"#17375e", cauHoi:"#cau-hoi", thucHanh:"thuc-hanh/"},
   {path:"duoc-lieu/", icon:"🌿", title:"Dược liệu", color:"#6e3f12", cauHoi:"#cau-hoi", thucHanh:"#thuc-hanh"},
@@ -53,9 +53,10 @@ body:has(a.close) .mhbar{display:none}
   };
   // Vào từ sticker ở trang chủ: mở sẵn mục đó và cuộn tới
   const openPart=()=>{
-    const q={'#ly-thuyet':'#secLT','#cau-hoi':'#secQ,[data-sec=bch]','#thuc-hanh':'#secTH,[data-sec=th]'}[location.hash];
+    const q={'#ly-thuyet':'#secLT','#cau-hoi':'#secQ,[data-sec=bch],main>#grid','#thuc-hanh':'#secTH,[data-sec=th]'}[location.hash];
     const d=q&&document.querySelector(q);if(!d)return;
-    d.open=true;scrollTo(0,d.getBoundingClientRect().top+scrollY-nav.offsetHeight-12);
+    if(d.tagName==='DETAILS')d.open=true;
+    scrollTo(0,d.getBoundingClientRect().top+scrollY-nav.offsetHeight-12);
   };
   document.addEventListener('DOMContentLoaded',()=>setTimeout(openPart));
   addEventListener('hashchange',()=>setTimeout(openPart,120)); // chờ trang dựng xong danh sách
