@@ -51,11 +51,16 @@ body:has(a.close) .mhbar{display:none}
     const b=getComputedStyle(document.body);
     nav.style.marginLeft='-'+b.paddingLeft;nav.style.marginRight='-'+b.paddingRight;
   };
-  // Vào từ sticker ở trang chủ: mở sẵn mục đó và cuộn tới
+  // Vào từ sticker ở trang chủ: chỉ mở mục đó, gập các mục khác và cuộn tới.
+  // Trang môn có nhớ mục nào đang mở; lần mở tự động này không được ghi nhớ,
+  // để khi bấm vào thẻ môn vẫn thấy đủ các phần như bình thường.
+  const auto=new WeakSet();
+  const setOpen=(d,v)=>{if(d.open!==v){auto.add(d);d.open=v}};
+  addEventListener('toggle',e=>{if(auto.delete(e.target))e.stopImmediatePropagation()},true);
   const openPart=()=>{
     const q={'#ly-thuyet':'#secLT','#cau-hoi':'#secQ,[data-sec=bch],main>#grid','#thuc-hanh':'#secTH,[data-sec=th]'}[location.hash];
     const d=q&&document.querySelector(q);if(!d)return;
-    if(d.tagName==='DETAILS')d.open=true;
+    if(d.tagName==='DETAILS')document.querySelectorAll('details.sec,details.sec2').forEach(x=>setOpen(x,x===d));
     scrollTo(0,d.getBoundingClientRect().top+scrollY-nav.offsetHeight-12);
   };
   document.addEventListener('DOMContentLoaded',()=>setTimeout(openPart));
