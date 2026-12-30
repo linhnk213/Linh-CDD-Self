@@ -27,6 +27,7 @@ a.t::after{content:"";position:absolute;inset:0;border-radius:16px}
 .card a:focus-visible{outline:3px solid #ffd54a;outline-offset:2px}
 .parts{position:relative;z-index:1;display:flex;justify-content:center;gap:6px;width:100%}
 .parts a{flex:0 1 46px;display:grid;place-items:center;height:40px;border-radius:10px;font-size:22px;line-height:1;text-decoration:none}
+.parts svg{display:block;width:1.3em;height:1.3em}
 .parts .q{background:#fff0c9}
 .parts .p{background:#dcecfb}.parts .l{background:#e6e0f7}
 .parts a:hover{filter:brightness(.95)}
@@ -63,7 +64,9 @@ footer{text-align:center;color:var(--mute);font-size:14.5px;padding:0 16px 30px}
 <footer>Các môn khác sẽ được thêm dần.</footer>
 <script>
 // Danh sách môn (SUBJECTS) nằm trong mon-hoc.js
-const PARTS=[['lyThuyet','l','📖','Lý thuyết'],['cauHoi','q','📝','Bộ câu hỏi'],['thucHanh','p','🔬','Thực hành']];
+// sticker Bộ câu hỏi: tờ trắc nghiệm có dấu hỏi và ô đáp án đúng
+const QUIZ='<svg viewBox="0 0 32 32"><rect x="2" y="5" width="23" height="25" rx="4" fill="#fff" stroke="#c98a12" stroke-width="1.6"/><circle cx="8" cy="15" r="3.2" fill="#fff" stroke="#9aa5ad" stroke-width="1.5"/><path d="M14 15h5" stroke="#9aa5ad" stroke-width="2.4" stroke-linecap="round"/><circle cx="8" cy="23.5" r="3.7" fill="#1f9d57"/><path d="M6.2 23.6l1.3 1.3 2.4-2.7" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 23.5h7" stroke="#1f9d57" stroke-width="2.4" stroke-linecap="round"/><circle cx="23.5" cy="8.5" r="7.7" fill="#e5532d" stroke="#fff" stroke-width="1.4"/><path d="M21.2 6.9a2.4 2.4 0 1 1 3.5 2.1c-.8.45-1.2.8-1.2 1.6" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/><circle cx="23.5" cy="13" r="1.15" fill="#fff"/></svg>';
+const PARTS=[['lyThuyet','l','📖','Lý thuyết'],['cauHoi','q',QUIZ,'Bộ câu hỏi'],['thucHanh','p','🔬','Thực hành']];
 const g=document.getElementById('grid');
 for(const s of SUBJECTS){
   const a=document.createElement('div');a.className='card';a.style.setProperty('--c',s.color);

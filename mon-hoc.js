@@ -2,7 +2,7 @@
 // Thêm môn mới: thêm một dòng vào SUBJECTS, tạo thư mục cùng tên với "path",
 // rồi đặt <script src="../mon-hoc.js"></script> ngay sau <body> của trang môn đó.
 // title: tên môn đầy đủ, hiện trên thẻ và trong danh sách; color: màu chính của môn, dùng cho nền hình.
-// lyThuyet (📖), cauHoi (📝), thucHanh (🔬): chỉ ghi những phần đã có bài;
+// lyThuyet (📖), cauHoi (hình quiz), thucHanh (🔬): chỉ ghi những phần đã có bài;
 //   là đường dẫn tính từ "path", mỗi phần tạo một sticker nhỏ dưới tên môn.
 //   "#ly-thuyet" / "#cau-hoi" / "#thuc-hanh" mở thẳng mục có id secLT / secQ / secTH trong trang môn (Sinh học: danh sách chương).
 const SUBJECTS = [
