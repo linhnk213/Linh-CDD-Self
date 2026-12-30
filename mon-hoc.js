@@ -1,19 +1,13 @@
 // Danh sách môn học dùng chung: trang chủ (thẻ dọc) và danh sách xổ xuống "Chọn môn" ở đầu mọi trang.
 // Thêm môn mới: thêm một dòng vào SUBJECTS, tạo thư mục cùng tên với "path",
 // rồi đặt <script src="../mon-hoc.js"></script> ngay sau <body> của trang môn đó.
-// short: tên ngắn trên thẻ, tối đa khoảng 13 ký tự để nằm gọn một hàng;
-// count: số câu hỏi; more: ghi chú ngắn, chỉ hiện trên máy tính; color: màu chính của môn, dùng cho nền hình.
+// title: tên môn đầy đủ, hiện trên thẻ và trong danh sách; color: màu chính của môn, dùng cho nền hình.
 const SUBJECTS = [
-  {path:"sinh-hoc-di-truyen/", icon:"🧬", title:"Sinh học và Di truyền", short:"Sinh học", color:"#0e5a3f",
-   count:200, more:"5 chương"},
-  {path:"vi-sinh-ky-sinh-trung/", icon:"🦠", title:"Vi Sinh – Ký Sinh Trùng", short:"Vi sinh", color:"#0b5470",
-   count:259, more:"thực hành 2 bài"},
-  {path:"hoa-phan-tich/", icon:"⚗️", title:"Hoá phân tích", short:"Hoá phân tích", color:"#17375e",
-   count:250, more:"thực hành 4 bài"},
-  {path:"duoc-lieu/", icon:"🌿", title:"Dược liệu", short:"Dược liệu", color:"#6e3f12",
-   count:105, more:"thực hành 3 bài"},
-  {path:"hoa-duoc-duoc-li-1/", icon:"💊", title:"Hoá dược – Dược lí 1", short:"Hoá dược", color:"#432c80",
-   count:166, more:"lý thuyết 3 bài"}
+  {path:"sinh-hoc-di-truyen/", icon:"🧬", title:"Sinh học và Di truyền", color:"#0e5a3f"},
+  {path:"vi-sinh-ky-sinh-trung/", icon:"🦠", title:"Vi Sinh – Ký Sinh Trùng", color:"#0b5470"},
+  {path:"hoa-phan-tich/", icon:"⚗️", title:"Hoá phân tích", color:"#17375e"},
+  {path:"duoc-lieu/", icon:"🌿", title:"Dược liệu", color:"#6e3f12"},
+  {path:"hoa-duoc-duoc-li-1/", icon:"💊", title:"Hoá dược – Dược lí 1", color:"#432c80"}
 ];
 (function(){
   const me=document.currentScript, base=new URL('.',me.src).href;
