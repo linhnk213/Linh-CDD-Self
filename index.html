@@ -52,7 +52,7 @@ footer{text-align:center;color:var(--mute);font-size:14.5px;padding:0 16px 30px}
 </style>
 </head>
 <body>
-<script src="mon-hoc.js"></script>
+<script src="mon-hoc.js?v=7d4f67f9"></script>
 <header><div class="w"><h1>Linh-CDD-Self</h1><p>Góc tự học các môn Cao đẳng Dược của Linh</p></div></header>
 <main>
 <h2>Các môn học</h2>
@@ -69,7 +69,7 @@ for(const s of SUBJECTS){
   const a=document.createElement('div');a.className='card';
   const st=PARTS.filter(p=>s[p[0]]).map(([k,ic,name])=>`<a href="${s.path+s[k]}" title="${name}" aria-label="${name} ${s.title}"><span aria-hidden="true">${ic}</span></a>`);
   const parts=st.length?`<span class="parts">${st.join('')}</span>`:'';
-  a.innerHTML=`<span class="ico" aria-hidden="true">${s.icon}</span><a class="t" href="${s.path}">${s.title.replace(" –","&nbsp;–")}</a>${parts}`;
+  a.innerHTML=`<span class="ico" aria-hidden="true">${s.icon}</span><a class="t" href="${s.path}">${s.title.replace(" –","&nbsp;–").replace("Di truyền","Di&nbsp;truyền")}</a>${parts}`;
   g.appendChild(a);
 }
 const soon=document.createElement('div');soon.className='card soon';

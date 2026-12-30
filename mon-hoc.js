@@ -1,6 +1,7 @@
 // Danh sách môn học dùng chung: trang chủ (thẻ dọc) và danh sách xổ xuống "Chọn môn" ở đầu mọi trang.
 // Thêm môn mới: thêm một dòng vào SUBJECTS, tạo thư mục cùng tên với "path",
 // rồi đặt <script src="../mon-hoc.js"></script> ngay sau <body> của trang môn đó.
+// Sửa file này xong phải chạy: python3 dong-dau-phien-ban.py (nếu không, điện thoại có thể vẫn dùng bản cũ).
 // title: tên môn đầy đủ, hiện trên thẻ và trong danh sách.
 // lyThuyet (📖), cauHoi (hình quiz), thucHanh (🔬): chỉ ghi những phần đã có bài;
 //   là đường dẫn tính từ "path", mỗi phần tạo một sticker nhỏ dưới tên môn.

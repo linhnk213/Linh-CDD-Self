@@ -12,3 +12,5 @@ Web tự học các môn Cao đẳng Dược của Linh, chạy trên GitHub Pag
 - `hoa-duoc-duoc-li-1/` – hub Hoá dược – Dược lí 1: lý thuyết bài 1–3 (61 mục, 45 hình SVG) và bộ câu hỏi bài 1–3 (166 câu).
 
 Thêm môn mới: tạo thư mục `ten-mon/index.html`, đặt `<script src="../mon-hoc.js"></script>` ngay sau `<body>` của trang đó, rồi thêm một dòng vào `SUBJECTS` trong `mon-hoc.js`.
+
+Mỗi lần sửa `mon-hoc.js` hoặc thêm trang mới, chạy `python3 dong-dau-phien-ban.py` rồi mới commit. Lệnh này ghi mã phiên bản vào các trang để trình duyệt không dùng lại `mon-hoc.js` cũ.
