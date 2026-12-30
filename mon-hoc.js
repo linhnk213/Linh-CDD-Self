@@ -2,7 +2,7 @@
 // Thêm môn mới: thêm một dòng vào SUBJECTS, tạo thư mục cùng tên với "path",
 // rồi đặt <script src="../mon-hoc.js"></script> ngay sau <body> của trang môn đó.
 // title: tên môn đầy đủ, hiện trên thẻ và trong danh sách; color: màu chính của môn, dùng cho nền hình.
-// cauHoi, thucHanh: chỉ ghi khi môn có CẢ HAI phần; là đường dẫn tính từ "path", tạo 2 nút nhỏ dưới thẻ.
+// cauHoi, thucHanh: chỉ ghi khi môn có CẢ HAI phần; là đường dẫn tính từ "path", tạo 2 sticker nhỏ trên thẻ, phía trên nút Vào học.
 //   "#cau-hoi" / "#thuc-hanh" mở thẳng mục có id secQ / secTH (hoặc data-sec bch / th) trong trang môn.
 const SUBJECTS = [
   {path:"sinh-hoc-di-truyen/", icon:"🧬", title:"Sinh học và Di truyền", color:"#0e5a3f"},
