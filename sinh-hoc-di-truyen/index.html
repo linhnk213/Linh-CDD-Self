@@ -649,7 +649,7 @@ $('#grid').onclick=e=>{const b=e.target.closest('[data-open],[data-open2]');if(b
 function homeStat(){const st=stats(),k=knownSet(),done=QS.filter(q=>st[q.n]).length,ok=QS.filter(q=>st[q.n]&&st[q.n].last===1).length;
  $('#homeStat').innerHTML=`<div><b>${done}</b>/200 câu đã luyện</div><div><b>${ok}</b>câu đang đúng</div><div><b>${k.size}</b>thẻ đã thuộc</div>`}
 homeStat();
-function route(){const k=location.hash.slice(1);if(!k){if(!viewer.hidden)closeV();return}if(k===rendered)return;if(/^q\d+$/.test(k))return;show(k)}
+function route(){const k=location.hash.slice(1);if(!k||k==='cau-hoi'){if(!viewer.hidden)closeV();return}if(k===rendered)return;if(/^q\d+$/.test(k))return;show(k)}
 window.addEventListener('hashchange',route);route();
 HubSearch.init({
  pages:()=>{const out=[];CH.forEach(C=>{[['nen',nenHTML(C)],['cau',cauHTML(C)]].forEach(([s,h])=>{const d=document.createElement('div');d.innerHTML=h;out.push({id:'c'+C.id+'-'+s,title:'Chương '+C.id+' · '+SECT[s],root:d})})});out.push({id:'hoidap',title:'Câu hỏi & đáp án (200 câu)',root:(()=>{const d=document.createElement('div');d.innerHTML=hoidapHTML();return d})()});return out},

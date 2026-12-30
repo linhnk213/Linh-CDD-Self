@@ -1,19 +1,16 @@
 // Danh sách môn học dùng chung: trang chủ (thẻ dọc) và danh sách xổ xuống "Chọn môn" ở đầu mọi trang.
 // Thêm môn mới: thêm một dòng vào SUBJECTS, tạo thư mục cùng tên với "path",
 // rồi đặt <script src="../mon-hoc.js"></script> ngay sau <body> của trang môn đó.
-// short: tên ngắn trên thẻ, tối đa khoảng 13 ký tự để nằm gọn một hàng;
-// count: số câu hỏi; more: ghi chú ngắn, chỉ hiện trên máy tính; color: màu chính của môn, dùng cho nền hình.
+// title: tên môn đầy đủ, hiện trên thẻ và trong danh sách.
+// lyThuyet (📖), cauHoi (hình quiz), thucHanh (🔬): chỉ ghi những phần đã có bài;
+//   là đường dẫn tính từ "path", mỗi phần tạo một sticker nhỏ dưới tên môn.
+//   "#ly-thuyet" / "#cau-hoi" / "#thuc-hanh" mở thẳng mục có id secLT / secQ / secTH trong trang môn (Sinh học: danh sách chương).
 const SUBJECTS = [
-  {path:"sinh-hoc-di-truyen/", icon:"🧬", title:"Sinh học và Di truyền", short:"Sinh học", color:"#0e5a3f",
-   count:200, more:"5 chương"},
-  {path:"vi-sinh-ky-sinh-trung/", icon:"🦠", title:"Vi Sinh – Ký Sinh Trùng", short:"Vi sinh", color:"#0b5470",
-   count:259, more:"thực hành 2 bài"},
-  {path:"hoa-phan-tich/", icon:"⚗️", title:"Hoá phân tích", short:"Hoá phân tích", color:"#17375e",
-   count:250, more:"thực hành 4 bài"},
-  {path:"duoc-lieu/", icon:"🌿", title:"Dược liệu", short:"Dược liệu", color:"#6e3f12",
-   count:105, more:"thực hành 3 bài"},
-  {path:"hoa-duoc-duoc-li-1/", icon:"💊", title:"Hoá dược – Dược lí 1", short:"Hoá dược", color:"#432c80",
-   count:166, more:"lý thuyết 3 bài"}
+  {path:"sinh-hoc-di-truyen/", icon:"🧬", title:"Sinh học và Di truyền", cauHoi:"#cau-hoi"},
+  {path:"vi-sinh-ky-sinh-trung/", icon:"🦠", title:"Vi Sinh – Ký Sinh Trùng", cauHoi:"#cau-hoi", thucHanh:"#thuc-hanh"},
+  {path:"hoa-phan-tich/", icon:"⚗️", title:"Hoá phân tích", cauHoi:"#cau-hoi", thucHanh:"thuc-hanh/"},
+  {path:"duoc-lieu/", icon:"🌿", title:"Dược liệu", cauHoi:"#cau-hoi", thucHanh:"#thuc-hanh"},
+  {path:"hoa-duoc-duoc-li-1/", icon:"💊", title:"Hoá dược – Dược lí 1", lyThuyet:"#ly-thuyet", cauHoi:"#cau-hoi"}
 ];
 (function(){
   const me=document.currentScript, base=new URL('.',me.src).href;
@@ -54,5 +51,19 @@ body:has(a.close) .mhbar{display:none}
     const b=getComputedStyle(document.body);
     nav.style.marginLeft='-'+b.paddingLeft;nav.style.marginRight='-'+b.paddingRight;
   };
+  // Vào từ sticker ở trang chủ: chỉ mở mục đó, gập các mục khác và cuộn tới.
+  // Trang môn có nhớ mục nào đang mở; lần mở tự động này không được ghi nhớ,
+  // để khi bấm vào thẻ môn vẫn thấy đủ các phần như bình thường.
+  const auto=new WeakSet();
+  const setOpen=(d,v)=>{if(d.open!==v){auto.add(d);d.open=v}};
+  addEventListener('toggle',e=>{if(auto.delete(e.target))e.stopImmediatePropagation()},true);
+  const openPart=()=>{
+    const q={'#ly-thuyet':'#secLT','#cau-hoi':'#secQ,[data-sec=bch],main>#grid','#thuc-hanh':'#secTH,[data-sec=th]'}[location.hash];
+    const d=q&&document.querySelector(q);if(!d)return;
+    if(d.tagName==='DETAILS')document.querySelectorAll('details.sec,details.sec2').forEach(x=>setOpen(x,x===d));
+    scrollTo(0,d.getBoundingClientRect().top+scrollY-nav.offsetHeight-12);
+  };
+  document.addEventListener('DOMContentLoaded',()=>setTimeout(openPart));
+  addEventListener('hashchange',()=>setTimeout(openPart,120)); // chờ trang dựng xong danh sách
   setup();document.addEventListener('DOMContentLoaded',setup);addEventListener('resize',setup);
 })();
