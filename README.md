@@ -2,7 +2,8 @@
 
 Web tự học các môn Cao đẳng Dược của Linh, chạy trên GitHub Pages.
 
-- `index.html` – trang chủ, danh sách môn (mảng `SUBJECTS`).
+- `index.html` – trang chủ, các môn xếp thành thẻ dọc.
+- `mon-hoc.js` – danh sách môn (mảng `SUBJECTS`) dùng chung cho trang chủ và thanh chọn nhanh môn học ở đầu mọi trang.
 - `sinh-hoc-di-truyen/` – hub Sinh học và Di truyền (200 câu).
 - `vi-sinh-ky-sinh-trung/` – hub Vi Sinh – Ký Sinh Trùng (bộ câu hỏi bài 4, 6, 7, 8, 10, 11 + phần thực hành TH1–TH2; audio bài giảng ở `audio/`).
 - `hoa-phan-tich/` – hub Hoá phân tích, chia 2 phần: lý thuyết (bộ câu hỏi chương 2–6, 250 câu) và thực hành (`hoa-phan-tich/thuc-hanh/`: Bài 1–4, báo cáo, hình minh hoạ, video, giải thích từng bước).
@@ -10,4 +11,4 @@ Web tự học các môn Cao đẳng Dược của Linh, chạy trên GitHub Pag
 - `duoc-lieu/vi-thuoc/` – hub Vị thuốc thực hành Bài 1: thẻ học 8 vị, danh sách, phân loại thuốc nam/thuốc bắc theo Thông tư 05/2015/TT-BYT (hình dùng chung ở `duoc-lieu/hinh/`).
 - `hoa-duoc-duoc-li-1/` – hub Hoá dược – Dược lí 1: lý thuyết bài 1–3 (61 mục, 45 hình SVG) và bộ câu hỏi bài 1–3 (166 câu).
 
-Thêm môn mới: tạo thư mục `ten-mon/index.html` và thêm một dòng vào `SUBJECTS` trong `index.html`.
+Thêm môn mới: tạo thư mục `ten-mon/index.html`, đặt `<script src="../mon-hoc.js"></script>` ngay sau `<body>` của trang đó, rồi thêm một dòng vào `SUBJECTS` trong `mon-hoc.js`.

@@ -18,26 +18,28 @@ h1{margin:0;font-size:clamp(28.5px,6vw,39.5px);line-height:1.2}
 header p{margin:6px 0 0;opacity:.9}
 main{max-width:860px;margin:0 auto;padding:22px max(4vw,16px) 80px}
 h2{font-size:16.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-.card{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 12px;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
 a.card:hover{border-color:var(--pri);transform:translateY(-2px)}
 a.card:focus-visible{outline:3px solid #ffd54a;outline-offset:2px}
-.ico{font-size:33px;line-height:1}
-.t{font-size:21px;font-weight:700;line-height:1.3}
-.d{font-size:15.5px;color:var(--mute);flex:1}
-.go{font-weight:600;color:var(--pri);font-size:16.5px}
+.ico{display:grid;place-items:center;width:min(104px,72%);aspect-ratio:1;border-radius:22px;background:var(--pribg);background:color-mix(in srgb,var(--c,#5d6b63) 16%,var(--card));font-size:50px;line-height:1}
+.t{font-size:19px;font-weight:700;line-height:1.3;text-wrap:balance}
+.d{font-size:15px;line-height:1.45;color:var(--mute);flex:1;text-wrap:balance}
+.go{display:inline-flex;align-items:center;min-height:42px;padding:0 20px;border-radius:12px;background:var(--c,var(--pri2));color:#fff;font-weight:700;font-size:16.5px}
 .soon{opacity:.6;border-style:dashed}
+@media (min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 footer{text-align:center;color:var(--mute);font-size:14.5px;padding:0 16px 30px}
 
 @media (min-width:1024px){
   header{padding-left:32px;padding-right:32px}
   .w{max-width:1180px}
   main{max-width:1244px;padding-left:32px;padding-right:32px}
-  .grid{grid-template-columns:repeat(3,1fr);gap:18px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
 }
 </style>
 </head>
 <body>
+<script src="mon-hoc.js"></script>
 <header><div class="w"><h1>Linh-CDD-Self</h1><p>Góc tự học các môn Cao đẳng Dược của Linh</p></div></header>
 <main>
 <h2>Các môn học</h2>
@@ -45,23 +47,11 @@ footer{text-align:center;color:var(--mute);font-size:14.5px;padding:0 16px 30px}
 </main>
 <footer>Các môn khác sẽ được thêm dần.</footer>
 <script>
-// Thêm môn mới: thêm một dòng vào danh sách này và một thư mục cùng tên với "path".
-const SUBJECTS = [
-  {path:"sinh-hoc-di-truyen/", icon:"🧬", title:"Sinh học và Di truyền",
-   desc:"200 câu trắc nghiệm theo 5 chương, kiến thức nền, thẻ học và luyện tập chấm điểm."},
-  {path:"vi-sinh-ky-sinh-trung/", icon:"🦠", title:"Vi Sinh – Ký Sinh Trùng",
-   desc:"Bộ câu hỏi bài 4, 6, 7, 8, 10, 11 (259 câu) có lời giải, kiến thức nền, tự kiểm tra; phần thực hành: soi trứng giun sán, nhuộm Gram."},
-  {path:"hoa-phan-tich/", icon:"⚗️", title:"Hoá phân tích",
-   desc:"Lý thuyết: bộ câu hỏi chương 2–6 (250 câu) có đáp án tô màu, giải thích chi tiết, tự kiểm tra. Thực hành: báo cáo, hình, video 4 bài."},
-  {path:"duoc-lieu/", icon:"🌿", title:"Dược liệu",
-   desc:"Bộ câu hỏi Bài 1 (đại cương) và Bài 4 (dược liệu chứa saponin), 105 câu: đáp án tô màu, giải thích chi tiết, kiến thức nền và bài tự kiểm tra. Thực hành: bài soạn, vị thuốc Bài 1, Bài 2, Bài 3."},
-  {path:"hoa-duoc-duoc-li-1/", icon:"💊", title:"Hoá dược – Dược lí 1",
-   desc:"Lý thuyết bài 1–3 có hình minh hoạ; bộ câu hỏi bài 1–3 (166 câu) có giải thích chi tiết, tự kiểm tra và thẻ học."}
-];
+// Danh sách môn (SUBJECTS) nằm trong mon-hoc.js
 const g=document.getElementById('grid');
 for(const s of SUBJECTS){
-  const a=document.createElement('a');a.className='card';a.href=s.path;
-  a.innerHTML=`<span class="ico" aria-hidden="true">${s.icon}</span><span class="t">${s.title}</span><span class="d">${s.desc}</span><span class="go">Vào học →</span>`;
+  const a=document.createElement('a');a.className='card';a.href=s.path;a.style.setProperty('--c',s.color);
+  a.innerHTML=`<span class="ico" aria-hidden="true">${s.icon}</span><span class="t">${s.title}</span><span class="d">${s.desc}</span><span class="go">Vào học</span>`;
   g.appendChild(a);
 }
 const soon=document.createElement('div');soon.className='card soon';
