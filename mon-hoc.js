@@ -2,11 +2,13 @@
 // Thêm môn mới: thêm một dòng vào SUBJECTS, tạo thư mục cùng tên với "path",
 // rồi đặt <script src="../mon-hoc.js"></script> ngay sau <body> của trang môn đó.
 // title: tên môn đầy đủ, hiện trên thẻ và trong danh sách; color: màu chính của môn, dùng cho nền hình.
+// cauHoi, thucHanh: chỉ ghi khi môn có CẢ HAI phần; là đường dẫn tính từ "path", tạo 2 nút nhỏ dưới thẻ.
+//   "#cau-hoi" / "#thuc-hanh" mở thẳng mục có id secQ / secTH (hoặc data-sec bch / th) trong trang môn.
 const SUBJECTS = [
   {path:"sinh-hoc-di-truyen/", icon:"🧬", title:"Sinh học và Di truyền", color:"#0e5a3f"},
-  {path:"vi-sinh-ky-sinh-trung/", icon:"🦠", title:"Vi Sinh – Ký Sinh Trùng", color:"#0b5470"},
-  {path:"hoa-phan-tich/", icon:"⚗️", title:"Hoá phân tích", color:"#17375e"},
-  {path:"duoc-lieu/", icon:"🌿", title:"Dược liệu", color:"#6e3f12"},
+  {path:"vi-sinh-ky-sinh-trung/", icon:"🦠", title:"Vi Sinh – Ký Sinh Trùng", color:"#0b5470", cauHoi:"#cau-hoi", thucHanh:"#thuc-hanh"},
+  {path:"hoa-phan-tich/", icon:"⚗️", title:"Hoá phân tích", color:"#17375e", cauHoi:"#cau-hoi", thucHanh:"thuc-hanh/"},
+  {path:"duoc-lieu/", icon:"🌿", title:"Dược liệu", color:"#6e3f12", cauHoi:"#cau-hoi", thucHanh:"#thuc-hanh"},
   {path:"hoa-duoc-duoc-li-1/", icon:"💊", title:"Hoá dược – Dược lí 1", color:"#432c80"}
 ];
 (function(){
@@ -48,5 +50,13 @@ body:has(a.close) .mhbar{display:none}
     const b=getComputedStyle(document.body);
     nav.style.marginLeft='-'+b.paddingLeft;nav.style.marginRight='-'+b.paddingRight;
   };
+  // Vào từ nút nhỏ ở trang chủ: mở sẵn mục đó và cuộn tới
+  const openPart=()=>{
+    const q={'#cau-hoi':'#secQ,[data-sec=bch]','#thuc-hanh':'#secTH,[data-sec=th]'}[location.hash];
+    const d=q&&document.querySelector(q);if(!d)return;
+    d.open=true;scrollTo(0,d.getBoundingClientRect().top+scrollY-nav.offsetHeight-12);
+  };
+  document.addEventListener('DOMContentLoaded',()=>setTimeout(openPart));
+  addEventListener('hashchange',()=>setTimeout(openPart,120)); // chờ trang dựng xong danh sách
   setup();document.addEventListener('DOMContentLoaded',setup);addEventListener('resize',setup);
 })();
