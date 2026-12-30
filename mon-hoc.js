@@ -1,18 +1,19 @@
 // Danh sách môn học dùng chung: trang chủ (thẻ dọc) và thanh chọn nhanh ở đầu mọi trang.
 // Thêm môn mới: thêm một dòng vào SUBJECTS, tạo thư mục cùng tên với "path",
 // rồi đặt <script src="../mon-hoc.js"></script> ngay sau <body> của trang môn đó.
-// short: tên ngắn trên thanh chọn nhanh; color: màu nền chính của môn (chữ trắng phải đọc rõ).
+// short: tên ngắn trên thẻ và thanh chọn nhanh, tối đa khoảng 13 ký tự để nằm gọn một hàng;
+// count: số câu hỏi; more: ghi chú ngắn, chỉ hiện trên máy tính; color: màu nền chính của môn (chữ trắng phải đọc rõ).
 const SUBJECTS = [
   {path:"sinh-hoc-di-truyen/", icon:"🧬", title:"Sinh học và Di truyền", short:"Sinh học", color:"#0e5a3f",
-   desc:"200 câu trắc nghiệm · 5 chương"},
+   count:200, more:"5 chương"},
   {path:"vi-sinh-ky-sinh-trung/", icon:"🦠", title:"Vi Sinh – Ký Sinh Trùng", short:"Vi sinh", color:"#0b5470",
-   desc:"259 câu · thực hành 2 bài"},
+   count:259, more:"thực hành 2 bài"},
   {path:"hoa-phan-tich/", icon:"⚗️", title:"Hoá phân tích", short:"Hoá phân tích", color:"#17375e",
-   desc:"250 câu · thực hành 4 bài"},
+   count:250, more:"thực hành 4 bài"},
   {path:"duoc-lieu/", icon:"🌿", title:"Dược liệu", short:"Dược liệu", color:"#6e3f12",
-   desc:"105 câu · thực hành 3 bài"},
+   count:105, more:"thực hành 3 bài"},
   {path:"hoa-duoc-duoc-li-1/", icon:"💊", title:"Hoá dược – Dược lí 1", short:"Hoá dược", color:"#432c80",
-   desc:"Lý thuyết 3 bài · 166 câu"}
+   count:166, more:"lý thuyết 3 bài"}
 ];
 (function(){
   const me=document.currentScript, base=new URL('.',me.src).href;
