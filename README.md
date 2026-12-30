@@ -3,7 +3,7 @@
 Web tự học các môn Cao đẳng Dược của Linh, chạy trên GitHub Pages.
 
 - `index.html` – trang chủ, các môn xếp thành thẻ dọc.
-- `mon-hoc.js` – danh sách môn (mảng `SUBJECTS`) dùng chung cho trang chủ và thanh chọn nhanh môn học ở đầu mọi trang.
+- `mon-hoc.js` – danh sách môn (mảng `SUBJECTS`) dùng chung cho trang chủ và danh sách xổ xuống "Chọn môn" ở đầu mọi trang.
 - `sinh-hoc-di-truyen/` – hub Sinh học và Di truyền (200 câu).
 - `vi-sinh-ky-sinh-trung/` – hub Vi Sinh – Ký Sinh Trùng (bộ câu hỏi bài 4, 6, 7, 8, 10, 11 + phần thực hành TH1–TH2; audio bài giảng ở `audio/`).
 - `hoa-phan-tich/` – hub Hoá phân tích, chia 2 phần: lý thuyết (bộ câu hỏi chương 2–6, 250 câu) và thực hành (`hoa-phan-tich/thuc-hanh/`: Bài 1–4, báo cáo, hình minh hoạ, video, giải thích từng bước).
