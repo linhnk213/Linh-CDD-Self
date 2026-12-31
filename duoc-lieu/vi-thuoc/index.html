@@ -201,9 +201,9 @@ Object.values(BAI).forEach(b=>b.v.forEach(v=>{v.id=v.id||v.img;if(b===BAI[2])v.i
 const $=s=>document.querySelector(s),st={get(k){try{return JSON.parse(localStorage.getItem('dl-vt'+B+'-'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('dl-vt'+B+'-'+k,JSON.stringify(v))}catch(e){}}};
 const badge=k=>`<span class="nb ${k}">${TEN[k]}</span>`;
 /* ảnh chụp mẫu thật: ../hinh/anh-<id>.webp, [rộng, cao]; GC: ghi chú dưới ảnh */
-const ANH={'thong-thao':[1100,921],'bach-mao-can':[1100,1062],'ty-giai':[1100,938],'coi-xay':[1100,904],'ma-de':[1100,938],'phuc-linh':[1100,979],'rau-ngo':[1100,915],
-'hoang-ba':[1100,1008],'tho-hoang-lien':[1100,1034],'hoang-dang':[1100,1000],'to-moc':[1100,1001],'son-tra':[1100,939],'dai-hoang':[1100,1036],'thao-quyet-minh':[1100,1003],'than-khuc':[995,1100],'dai-hoi':[1070,1100],'thao-qua':[1100,1022],'ngo-thu-du':[1003,1100]};
-const GC={'tho-hoang-lien':'Nhãn trên đĩa ghi “Hoàng liên”, giáo trình Bài 2 ghi Thổ hoàng liên. Nên hỏi lại giảng viên.'};
+const ANH={'thong-thao':[1095,866],'bach-mao-can':[1100,998],'ty-giai':[951,710],'coi-xay':[1099,836],'ma-de':[1099,859],'phuc-linh':[956,842],'rau-ngo':[1092,820],
+'hoang-ba':[1100,925],'tho-hoang-lien':[1057,966],'hoang-dang':[1093,947],'to-moc':[1098,805],'son-tra':[1033,818],'dai-hoang':[1100,983],'thao-quyet-minh':[1090,892],'than-khuc':[548,661],'dai-hoi':[1070,1038],'thao-qua':[1095,743],'ngo-thu-du':[1003,1020]};
+const GC={'tho-hoang-lien':'Nhãn trên đĩa mẫu lúc chụp ghi “Hoàng liên”, giáo trình Bài 2 ghi Thổ hoàng liên. Nên hỏi lại giảng viên.'};
 const anh=(v,lazy)=>`<img src="../hinh/anh-${v.id}.webp" width="${ANH[v.id][0]}" height="${ANH[v.id][1]}"${lazy?' loading="lazy"':''} alt="Ảnh chụp mẫu ${v.n}">`,gc=v=>GC[v.id]?`<p class="hint">${GC[v.id]}</p>`:'';
 /* ảnh thật luôn để trống, không đè gì lên; hình vẽ bộ phận dùng (nut) là ô nhỏ nằm ngoài ảnh, chạm để phóng to; chưa có ảnh thật thì hiện hình vẽ to */
 const ve=(v,lazy)=>`<img src="../hinh/vi-${v.img}.webp" width="1360" height="1200"${lazy?' loading="lazy"':''} alt="Hình vẽ minh hoạ vị ${v.n}, khung cam là bộ phận dùng: ${v.bp}">`;
