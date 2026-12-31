@@ -77,6 +77,10 @@ dl{margin:0}dt{font-size:14.5px;font-weight:700;color:var(--pri);margin-top:8px}
 .v summary .t{flex:1;line-height:1.35}.v summary .t b{display:block}
 .v summary::after{content:"›";color:var(--mute);font-size:24px;line-height:1;transition:transform .2s}.v[open] summary::after{transform:rotate(90deg)}
 .v .in{padding-bottom:14px}
+.ban{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 12px;margin:0 auto 14px;max-width:620px}.ban h2{margin:0;font-size:22px;line-height:1.25}.ban.sau{border-color:var(--pri)}
+.khung{position:relative;margin:12px 0 0;border-radius:10px;overflow:hidden;cursor:pointer}.khung img{display:block;width:100%;height:auto}.khung .ms,.ban.sau .mt{display:none}.ban.sau .ms{display:block}
+.ban.to .khung{overflow:auto;max-height:76vh;-webkit-overflow-scrolling:touch}.ban.to .khung img{width:240%;max-width:none}
+.khung:focus-visible{outline:3px solid #ffd54a;outline-offset:2px}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.gal figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}.gal img{display:block;width:100%;height:auto}.gal figcaption{padding:8px 12px 10px;font-weight:700;font-size:18px}.gal .hint{text-align:left;font-weight:400;margin:2px 0 0}
 h3{font-size:20px;line-height:1.35;margin:24px 0 8px;color:var(--pri)}
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -278,8 +282,16 @@ function mo(n){
 }
 $('#bais').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;mo(+b.dataset.b===B?0:b.dataset.b);history.replaceState(null,'',location.pathname+(B?'?bai='+B:'')+location.hash);
  const y=b.getBoundingClientRect().top-$('.bar').offsetHeight-8;if(y<0||B&&y>innerHeight*.5)scrollTo(0,scrollY+y)});
-/* Nhận biết thực tế: gom ảnh theo bài */
-$('#p-tt').innerHTML=Object.keys(BAI).map(n=>{const a=BAI[n].v.filter(v=>ANH[v.id]);return `<h3>Bài ${n}</h3>`+(a.length?`<div class="gal">${a.map(v=>`<figure>${anh(v,1)}<figcaption>${v.n}${gc(v)}</figcaption></figure>`).join('')}</div>`:'<p class="src">Chưa có ảnh thực tế.</p>')}).join('');
+/* Nhận biết thực tế: thẻ lật cả bàn (t: ảnh chưa ghi tên, s: ảnh đáp án, hai ảnh cùng khung), dưới là ảnh từng vị theo bài */
+const BAN=[{ten:'17 vị thuốc trên bàn',sub:'Bài 1 và Bài 2',t:['ban-1-truoc',1140,1955],s:['ban-1-sau',1600,2744]}];
+const ban=(b,i)=>`<div class="ban" data-i="${i}"><div class="top"><div><h2>${b.ten}</h2><div class="src">${b.sub}</div></div><span class="nb X" data-mat>Câu hỏi</span></div><div class="khung" tabindex="0" role="button" aria-label="Lật thẻ ${b.ten}"><img class="mt" src="../hinh/${b.t[0]}.webp" width="${b.t[1]}" height="${b.t[2]}" alt="Ảnh bàn dược liệu chưa ghi tên"><img class="ms" src="../hinh/${b.s[0]}.webp" width="${b.s[1]}" height="${b.s[2]}" alt="Đáp án: tên và bộ phận dùng của từng vị"></div><p class="hint">Gọi tên từng vị và bộ phận dùng, rồi chạm vào ảnh để lật xem đáp án.</p><div class="row"><button type="button" class="pri" data-ban="lat">Xem đáp án</button><button type="button" data-ban="to" aria-pressed="false">Phóng to</button></div></div>`;
+$('#p-tt').innerHTML=BAN.map(ban).join('')+Object.keys(BAI).map(n=>{const a=BAI[n].v.filter(v=>ANH[v.id]);return `<h3>Bài ${n}</h3>`+(a.length?`<div class="gal">${a.map(v=>`<figure>${anh(v,1)}<figcaption>${v.n}${gc(v)}</figcaption></figure>`).join('')}</div>`:'<p class="src">Chưa có ảnh thực tế.</p>')}).join('');
+/* lật thẻ cả bàn; phóng to thì kéo để xem, lật vẫn giữ đúng chỗ đang xem */
+function latBan(c){const s=c.classList.toggle('sau'),m=c.querySelector('[data-mat]');m.textContent=s?'Đáp án':'Câu hỏi';m.className='nb '+(s?'N':'X');c.querySelector('[data-ban=lat]').textContent=s?'Xem lại câu hỏi':'Xem đáp án'}
+$('#p-tt').addEventListener('click',e=>{const c=e.target.closest('.ban');if(!c)return;const b=e.target.closest('[data-ban]');
+ if(b&&b.dataset.ban==='to'){const k=c.querySelector('.khung'),z=c.classList.toggle('to');b.textContent=z?'Thu nhỏ':'Phóng to';b.setAttribute('aria-pressed',z);if(z)k.scrollTo(0,0)}
+ else if(b||e.target.closest('.khung'))latBan(c)});
+$('#p-tt').addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&e.target.classList.contains('khung')){e.preventDefault();latBan(e.target.closest('.ban'))}});
 mo(new URLSearchParams(location.search).get('bai'));route();
 }
 </script>
