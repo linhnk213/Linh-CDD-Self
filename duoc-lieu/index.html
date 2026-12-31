@@ -987,7 +987,7 @@ const D=window.HUB, CH=D.ch, CON=D.con, L='ABCDE';
 const $=s=>document.querySelector(s);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const total=CH.reduce((s,c)=>s+c.q.length,0);
-/* các bài được lấy vào hai phần trộn chung (#the và #tron); bài khác vẫn học riêng */
+/* các bài được lấy vào hai phần trộn chung (#the, #tron) và phần tra cứu A–Z (#az); bài khác vẫn học riêng */
 const MIX=[2,4,5,6,8], MCH=CH.filter(c=>MIX.includes(c.id)), mixTotal=MCH.reduce((s,c)=>s+c.q.length,0), mixName='Bài '+MIX.join(', ');
 $('#qSub').textContent=CH.length+' bài · '+total+' câu có đáp án và lời giải';
 // home list
@@ -997,7 +997,7 @@ CH.forEach(c=>{const b=document.createElement('button');b.type='button';b.classN
  b.onclick=()=>{location.hash='bai-'+c.id};list.appendChild(b);});
 {const b=document.createElement('button');b.type='button';b.className='item mix';b.innerHTML=`<span class="no">🃏</span><span><b>Thẻ học trộn chung</b><span class="d">${mixTotal} thẻ · ${mixName} · xếp A→Z hoặc trộn ngẫu nhiên</span></span>`;b.onclick=()=>{location.hash='the'};list.appendChild(b);}
 {const b=document.createElement('button');b.type='button';b.className='item mix';b.innerHTML=`<span class="no">∑</span><span><b>Tự kiểm tra trộn chung</b><span class="d">${mixTotal} câu · ${mixName} · chọn phạm vi, số câu, nộp bài mới chấm</span></span>`;b.onclick=()=>{location.hash='tron'};list.appendChild(b);}
-{const b=document.createElement('button');b.type='button';b.className='item';b.innerHTML=`<span class="no">A–Z</span><span><b>Tra cứu câu hỏi theo alphabet</b><span class="d">${total} câu · đáp án hiện sẵn, giải thích và kiến thức nền bấm mới mở</span></span>`;b.onclick=()=>{location.hash='az'};list.appendChild(b);}
+{const b=document.createElement('button');b.type='button';b.className='item';b.innerHTML=`<span class="no">A–Z</span><span><b>Tra cứu câu hỏi theo alphabet</b><span class="d">${mixTotal} câu · ${mixName} · đáp án hiện sẵn, giải thích và kiến thức nền bấm mới mở</span></span>`;b.onclick=()=>{location.hash='az'};list.appendChild(b);}
 // remember open sections (không ghi nhớ khi vào từ sticker thực hành)
 if(!document.documentElement.classList.contains('chi-th'))['secLT','secTH','secQ'].forEach(id=>{const el=document.getElementById(id);if(store.get('dl-open-'+id)==='1')el.open=true;
  el.addEventListener('toggle',()=>store.set('dl-open-'+id,el.open?'1':'0'));});
@@ -1105,7 +1105,7 @@ function azCard(q,bai){
  <details class="hid"><summary>Giải thích chi tiết</summary><div class="exp"><p>${q.e}</p></div>${tipHtml(q)}${q.f?`<div class="flag" style="margin:0 10px 10px"><b>Lưu ý:</b> ${q.f}</div>`:''}</details>
  ${q.k&&q.k.length?`<details class="hid"><summary>Kiến thức nền</summary>${bgHtml(q.k)}</details>`:''}</article>`}
 function openAZ(){
- const all=[];CH.forEach(c=>c.q.forEach(q=>all.push({q,bai:c.id,key:plain(q.s)})));
+ const all=[];MCH.forEach(c=>c.q.forEach(q=>all.push({q,bai:c.id,key:plain(q.s)})));
  all.sort((a,b)=>a.key.localeCompare(b.key,'vi',{sensitivity:'base'}));
  const letter=k=>{const ch=(k.match(/[A-Za-zÀ-ỹĐđ]/)||['#'])[0];return ch.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/,'D').toUpperCase()};
  const letters=[...new Set(all.map(x=>letter(x.key)))].sort((a,b)=>a.localeCompare(b,'vi'));
@@ -1157,7 +1157,7 @@ function openAZ(){
  xb.addEventListener('click',clearQ);
  setTimeout(()=>{const i=document.getElementById('azq');if(i&&!V.hidden)i.focus({preventScroll:true})},50);
  VB.querySelectorAll('.azl button').forEach(b=>b.onclick=()=>{const t=document.getElementById('az-'+b.dataset.l);if(t)t.scrollIntoView({block:'start'})});
- $('#vTitle').replaceChildren(VB.querySelector('.azin'));VB.insertAdjacentHTML('afterbegin',vHead('Tra cứu câu hỏi A–Z',total+' câu'));
+ $('#vTitle').replaceChildren(VB.querySelector('.azin'));VB.insertAdjacentHTML('afterbegin',vHead('Tra cứu câu hỏi A–Z',mixTotal+' câu · '+mixName));
  V.hidden=false;const sb=()=>V.style.setProperty('--vbh',document.querySelector('.vbar').offsetHeight+'px');sb();document.body.style.overflow='hidden';V.scrollTop=0;
 }
 function vbH(){V.style.setProperty('--vbh',$('.vbar').offsetHeight+'px')}
