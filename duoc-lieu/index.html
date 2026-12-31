@@ -987,14 +987,16 @@ const D=window.HUB, CH=D.ch, CON=D.con, L='ABCDE';
 const $=s=>document.querySelector(s);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const total=CH.reduce((s,c)=>s+c.q.length,0);
+/* các bài được lấy vào hai phần trộn chung (#the và #tron); bài khác vẫn học riêng */
+const MIX=[2,4,5,6,8], MCH=CH.filter(c=>MIX.includes(c.id)), mixTotal=MCH.reduce((s,c)=>s+c.q.length,0), mixName='Bài '+MIX.join(', ');
 $('#qSub').textContent=CH.length+' bài · '+total+' câu có đáp án và lời giải';
 // home list
 const list=$('#chList');
 CH.forEach(c=>{const b=document.createElement('button');b.type='button';b.className='item';
  b.innerHTML=`<span class="no">${c.id}</span><span><b>Bài ${c.id}: ${c.t}</b><span class="d">${c.q.length} câu</span></span>`;
  b.onclick=()=>{location.hash='bai-'+c.id};list.appendChild(b);});
-{const b=document.createElement('button');b.type='button';b.className='item mix';b.innerHTML=`<span class="no">🃏</span><span><b>Thẻ học toàn bộ các bài</b><span class="d">${total} thẻ · xếp A→Z hoặc trộn ngẫu nhiên</span></span>`;b.onclick=()=>{location.hash='the'};list.appendChild(b);}
-{const b=document.createElement('button');b.type='button';b.className='item mix';b.innerHTML=`<span class="no">∑</span><span><b>Tự kiểm tra trộn tất cả câu</b><span class="d">${total} câu · chọn phạm vi, số câu, nộp bài mới chấm</span></span>`;b.onclick=()=>{location.hash='tron'};list.appendChild(b);}
+{const b=document.createElement('button');b.type='button';b.className='item mix';b.innerHTML=`<span class="no">🃏</span><span><b>Thẻ học trộn chung</b><span class="d">${mixTotal} thẻ · ${mixName} · xếp A→Z hoặc trộn ngẫu nhiên</span></span>`;b.onclick=()=>{location.hash='the'};list.appendChild(b);}
+{const b=document.createElement('button');b.type='button';b.className='item mix';b.innerHTML=`<span class="no">∑</span><span><b>Tự kiểm tra trộn chung</b><span class="d">${mixTotal} câu · ${mixName} · chọn phạm vi, số câu, nộp bài mới chấm</span></span>`;b.onclick=()=>{location.hash='tron'};list.appendChild(b);}
 {const b=document.createElement('button');b.type='button';b.className='item';b.innerHTML=`<span class="no">A–Z</span><span><b>Tra cứu câu hỏi theo alphabet</b><span class="d">${total} câu · đáp án hiện sẵn, giải thích và kiến thức nền bấm mới mở</span></span>`;b.onclick=()=>{location.hash='az'};list.appendChild(b);}
 // remember open sections (không ghi nhớ khi vào từ sticker thực hành)
 if(!document.documentElement.classList.contains('chi-th'))['secLT','secTH','secQ'].forEach(id=>{const el=document.getElementById(id);if(store.get('dl-open-'+id)==='1')el.open=true;
@@ -1091,9 +1093,9 @@ function remapOL(root,f){if(!root)return;var sp=[].slice.call(root.querySelector
 function adapt(q){return {id:q.id,stem:q.s,opts:q.o,a:q.a,exp:'<p>'+q.e+'</p>'+tipHtml(q),flag:q.f?'<div class="flag"><b>Lưu ý:</b> '+q.f+'</div>':'',bg:bgHtml(q.k),warn:!!q.f,note:q.note||''}}
 function setupTest(c){XM.mount(VB.querySelector('#tIn'),{items:c.q.map(adapt),statsKey:'dl-xstats',saveKey:'dl-bai-'+c.id,keepBlank:!!(((posAll()[c.id]||{}).kiemtra||{}).id)});}
 function openMix(){
- $('#vTitle').innerHTML='Tự kiểm tra trộn tất cả câu';
+ $('#vTitle').innerHTML='Tự kiểm tra trộn chung';
  VB.innerHTML='<div id="xMix"></div>';
- XM.mixer(VB.querySelector('#xMix'),{items:[].concat.apply([],CH.map(c=>c.q.map(adapt))),groups:CH.map(c=>({label:'Bài '+c.id+': '+c.t,items:c.q.map(adapt)})),statsKey:'dl-xstats'});
+ XM.mixer(VB.querySelector('#xMix'),{items:[].concat.apply([],MCH.map(c=>c.q.map(adapt))),groups:MCH.map(c=>({label:'Bài '+c.id+': '+c.t,items:c.q.map(adapt)})),statsKey:'dl-xstats'});
  V.hidden=false;document.body.style.overflow='hidden';V.scrollTop=0;
 }
 function plain(t){return String(t).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()}
@@ -1167,7 +1169,7 @@ const azLetter=k=>{const ch=(String(k).match(/[A-Za-zÀ-ỹĐđ]/)||['#'])[0];re
 function fcLoad(){try{return JSON.parse(localStorage.getItem('dl-fc')||'{}')||{}}catch(e){return {}}}
 function fcSave(v){try{localStorage.setItem('dl-fc',JSON.stringify(v))}catch(e){}}
 function fcOrd(){return store.get('dl-fcord')==='mix'?'mix':'az'}
-function fcAll(c){const out=[];CH.forEach(ch=>{if(c&&ch.id!==c)return;ch.q.forEach(q=>out.push({id:q.id,q,ch:ch.id,key:plainT(q.s),ord:null}))});return out}
+function fcAll(c){const out=[];(c?CH.filter(x=>x.id===c):MCH).forEach(ch=>{ch.q.forEach(q=>out.push({id:q.id,q,ch:ch.id,key:plainT(q.s),ord:null}))});return out}
 function fcBuild(c,mode){const k=fcLoad();let all=fcAll(c);if(mode==='miss')all=all.filter(x=>!k[x.id]);
  if(!c&&fcOrd()==='az'){all.sort(azCmp);all.forEach(x=>{x.ord=x.q.o.map((_,i)=>i)})}else{all=shuffle(all);all.forEach(x=>{x.ord=optOrder(x.q)})}
  FC.c=c;FC.mode=mode;FC.deck=all;FC.i=0;FC.side=0;FC.no={};}
@@ -1180,7 +1182,7 @@ function fcResume(){let o;try{o=JSON.parse(store.get('dl-fcs-'+FC.c)||'null')}ca
 function fcDraw(){
  const box=VB.querySelector('#fcbody');if(!box)return;
  const k=fcLoad(),all=fcAll(FC.c),tot=all.length,known=all.filter(x=>k[x.id]).length,d=FC.deck,az=!FC.c&&fcOrd()==='az';
- let h=`<div class="fc"><div class="fcst"><span><b>${known}</b> / ${tot} thẻ đã nhớ</span><span>${FC.mode==='miss'?'Đang ôn các thẻ chưa nhớ':FC.c?'Tất cả thẻ của bài':'Tất cả các bài'}${FC.c?'':' · '+(az?'xếp A→Z':'trộn ngẫu nhiên')}</span></div><div class="fcprog"><i style="width:${tot?Math.round(known*100/tot):0}%"></i></div>`;
+ let h=`<div class="fc"><div class="fcst"><span><b>${known}</b> / ${tot} thẻ đã nhớ</span><span>${FC.mode==='miss'?'Đang ôn các thẻ chưa nhớ':FC.c?'Tất cả thẻ của bài':mixName}${FC.c?'':' · '+(az?'xếp A→Z':'trộn ngẫu nhiên')}</span></div><div class="fcprog"><i style="width:${tot?Math.round(known*100/tot):0}%"></i></div>`;
  if(FC.i>=d.length){
   h+=`<div class="fcend"><h3>${d.length?'Hết lượt thẻ':'Không còn thẻ nào chưa nhớ'}</h3><p class="muted">Đã nhớ ${known} / ${tot} thẻ${tot-known>0?'. Còn '+(tot-known)+' thẻ chưa nhớ.':'. Bạn đã nhớ hết các thẻ này.'}</p><div class="fcrow"><button type="button" class="pri" data-fc="again">${az?'Học lại từ đầu (A→Z)':'Trộn và học lại tất cả'}</button>${tot-known>0?`<button type="button" data-fc="miss">Ôn ${tot-known} thẻ chưa nhớ</button>`:''}</div></div>`;
  }else{
@@ -1234,7 +1236,7 @@ document.addEventListener('keydown',e=>{
 })();
 /* thẻ học toàn bộ các bài */
 function fcqSave(){
- if(fcOrd()==='az'&&FC.mode==='all')store.set('dl-fcpos',String(FC.i));
+ if(fcOrd()==='az'&&FC.mode==='all')store.set('dl-fcpos2',String(FC.i));
  const s=VB.querySelector('#fcqL');if(!s)return;
  if(fcOrd()!=='az'||!FC.deck.length){s.hidden=true;return;}
  if(s.__d!==FC.deck){s.__d=FC.deck;let o='<option value="">Đến chữ…</option>',last='';
@@ -1242,16 +1244,16 @@ function fcqSave(){
  s.hidden=false;}
 function openAllCards(){
  const ord=fcOrd();
- $('#vTitle').innerHTML=`Thẻ học toàn bộ các bài`;
- VB.innerHTML=`<p class="muted">Mỗi câu là một thẻ: mặt trước là đề, lật ra là đáp án đúng và giải thích. Tiến độ “Đã nhớ” dùng chung với tab Thẻ học của từng bài.</p>
+ $('#vTitle').innerHTML=`Thẻ học trộn chung`;
+ VB.innerHTML=`<p class="muted">Lấy câu của ${mixName}. Mỗi câu là một thẻ: mặt trước là đề, lật ra là đáp án đúng và giải thích. Tiến độ “Đã nhớ” dùng chung với tab Thẻ học của từng bài.</p>
  <div class="fcqm"><span class="lb">Thứ tự thẻ:</span><div class="fcqseg" role="group" aria-label="Thứ tự thẻ"><button type="button" data-fcord="az" aria-pressed="${ord==='az'}">Theo alphabet (A→Z)</button><button type="button" data-fcord="mix" aria-pressed="${ord==='mix'}">Trộn ngẫu nhiên</button></div><select class="fcqL" id="fcqL" aria-label="Đến chữ cái" hidden></select></div>
  <section class="cpane on" data-pane="the"><div id="fcbody"></div></section>`;
  fcBuild(0,'all');
- if(!fcResume()&&ord==='az'){const p=parseInt(store.get('dl-fcpos')||'0',10)||0;FC.i=Math.max(0,Math.min(p,FC.deck.length));const k=fcLoad();FC.deck.slice(0,FC.i).forEach(x=>{if(k[x.id]===0)FC.no[x.id]=1});}
+ if(!fcResume()&&ord==='az'){const p=parseInt(store.get('dl-fcpos2')||'0',10)||0;FC.i=Math.max(0,Math.min(p,FC.deck.length));const k=fcLoad();FC.deck.slice(0,FC.i).forEach(x=>{if(k[x.id]===0)FC.no[x.id]=1});}
  fcDraw();
  VB.querySelectorAll('[data-fcord]').forEach(b=>b.onclick=()=>{const v=b.dataset.fcord;if(v===fcOrd())return;store.set('dl-fcord',v);
   VB.querySelectorAll('[data-fcord]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-  fcBuild(0,FC.mode==='miss'?'miss':'all');if(v==='az')store.set('dl-fcpos','0');fcDraw();});
+  fcBuild(0,FC.mode==='miss'?'miss':'all');if(v==='az')store.set('dl-fcpos2','0');fcDraw();});
  $('#fcqL').onchange=function(){const i=parseInt(this.value,10);this.value='';if(isNaN(i))return;FC.i=i;FC.side=0;fcDraw();
   const f=VB.querySelector('#fcbody .fc');if(f)V.scrollTo({top:f.offsetTop-$('.vbar').offsetHeight-62});};
  V.hidden=false;vbH();document.body.style.overflow='hidden';V.scrollTop=0;VB.focus({preventScroll:true});
