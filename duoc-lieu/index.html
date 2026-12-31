@@ -276,6 +276,12 @@ mark.hl{background:#ffe27a;color:#241b12;border-radius:3px;padding:0 1px}
 .ltt h1{margin:0;font-size:21px;line-height:1.35}
 .ltt p{margin:2px 0 0;font-size:14.5px;color:var(--mute)}
 .vin>.ctabs{position:static}
+/* bộ câu hỏi: hàng thẻ nằm luôn trên thanh đầu, không trôi khi cuộn */
+.vbar .vt:has(.ctabs){overflow:visible}
+.vbar .ctabs{position:static;margin:0;border:0;background:none;flex-wrap:nowrap;gap:2px}
+.vbar .ctabs button{min-height:40px;margin:0;border:0;border-radius:8px;color:#fff;padding:0 14px;white-space:nowrap}
+.vbar .ctabs button[aria-selected="true"]{background:#fff;color:var(--pri2)}
+@media (max-width:600px){.vbar .ctabs button{flex:1 1 auto;padding:0 4px;font-size:13.5px;line-height:1.2;white-space:pre-line}}
 @media (max-width:899px){.azl{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.azl::-webkit-scrollbar{display:none}.azl button{flex:none}}
 /* ---- phần thực hành ---- */
 .item .no.th{background:#e6f4ea;color:#127a4c;font-size:15px}
@@ -829,14 +835,13 @@ const V=$('#viewer'),VB=$('#vBody');
 function barJump(id,label,opts,pick){$('#vTitle').innerHTML=`<div class="ltjump"><span id="ltNow" aria-hidden="true">${label}</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><select id="${id}" aria-label="Chuyển tới">${opts}</select></div>`;
  $('#'+id).onchange=e=>{const v=e.target.value;e.target.value='';if(v)pick(v)};}
 function barNow(t){const s=$('#ltNow');if(s&&s.textContent!==t)s.textContent=t}
-const tabOpts=()=>'<option value="">Chuyển tới…</option>'+[...VB.querySelectorAll('[data-ctab]')].map(b=>`<option value="${b.dataset.ctab}">${b.textContent.replace(/\s+/g,' ')}</option>`).join('');
 const vHead=(t,d)=>`<div class="ltt"><h1>${t}</h1><p>${d}</p></div>`;
 function openCh(id){
  const idx=CH.findIndex(c=>c.id===id);if(idx<0)return closeV();
  const c=CH[idx];
  const grid=c.q.map(q=>`<a href="#q${q.n}" class="${q.f?'fl':''}" data-j="${q.n}">${parseInt(q.id.split('-').pop(),10)}<b>${L[q.a]}</b></a>`).join('');
  const prev=CH[idx-1],next=CH[idx+1];
- VB.innerHTML=vHead(`Bài ${c.id}: ${c.t}`,`${c.q.length} câu`)+`<div class="ctabs" role="tablist"><button type="button" role="tab" data-ctab="nhanh">Đáp án nhanh</button><button type="button" role="tab" data-ctab="chitiet">Đáp án chi tiết</button><button type="button" role="tab" data-ctab="kiemtra">Tự kiểm tra</button></div>
+ VB.innerHTML=vHead(`Bài ${c.id}: ${c.t}`,`${c.q.length} câu`)+`<div class="ctabs" role="tablist"><button type="button" role="tab" data-ctab="nhanh">Đáp án\nnhanh</button><button type="button" role="tab" data-ctab="chitiet">Đáp án\nchi tiết</button><button type="button" role="tab" data-ctab="kiemtra">Tự\nkiểm tra</button></div>
  <section class="cpane" data-pane="nhanh"><p class="muted">Bấm vào một câu để xem lời giải chi tiết của câu đó. Ô viền vàng là câu nên hỏi lại giảng viên.</p><div class="qgrid">${grid}</div></section>
  <section class="cpane" data-pane="chitiet">${c.q.map(qHtml).join('')}</section>
  <section class="cpane" data-pane="kiemtra" id="tBox"><div class="tin" id="tIn"></div></section>
@@ -844,7 +849,7 @@ function openCh(id){
  VB.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{location.hash='bai-'+b.dataset.go});
  VB.querySelectorAll('.qgrid a').forEach(a=>a.onclick=e=>{e.preventDefault();tab('chitiet',true);const t=document.getElementById('q'+a.dataset.j);if(t)V.scrollTop+=t.getBoundingClientRect().top-posTop()-10});
  VB.querySelectorAll('[data-ctab]').forEach(b=>b.onclick=()=>tab(b.dataset.ctab));
- $('#vTitle').dataset.b='Bài '+c.id;barJump('chJump','Bài '+c.id,tabOpts(),v=>tab(v));
+ $('#vTitle').replaceChildren(VB.querySelector('.ctabs'));
  const st=(posAll()[c.id]||{}).tab||store.get('dl-tab');tab(st==='chitiet'||st==='kiemtra'?st:'nhanh',true);
  setupTest(c);
  V.hidden=false;const sb=()=>V.style.setProperty('--vbh',document.querySelector('.vbar').offsetHeight+'px');sb();window.addEventListener('resize',sb);document.body.style.overflow='hidden';V.scrollTop=0;VB.focus({preventScroll:true});
@@ -869,10 +874,9 @@ window.addEventListener('pagehide',posSave);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)posSave()});
 function tab(name,quiet){
  const cur=VB.querySelector('.cpane.on');if(cur){if(cur.dataset.pane===name)return;posSave();}
- VB.querySelectorAll('[data-ctab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.ctab===name?'true':'false'));
+ V.querySelectorAll('[data-ctab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.ctab===name?'true':'false'));
  VB.querySelectorAll('.cpane').forEach(p=>p.classList.toggle('on',p.dataset.pane===name));
  store.set('dl-tab',name);
- barNow($('.vt').dataset.b+' · '+VB.querySelector('[data-ctab="'+name+'"]').textContent);
  if(!quiet){posGo(posGet(name));posSave();}
 }
 function closeV(){posSave();curCh=0;VB.querySelectorAll('video').forEach(v=>v.pause());V.hidden=true;document.body.style.overflow='';document.body.classList.remove('vopen');updTop();}
