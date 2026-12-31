@@ -333,6 +333,18 @@ ol.chk{padding-left:22px}ol.chk li{margin:0 0 4px}
 .zm{overflow-x:auto;-webkit-overflow-scrolling:touch}.zm img{cursor:zoom-in}.zm.big img{width:900px;max-width:none;cursor:zoom-out}
 .tw table.cmp{font-size:15.5px}
 .tw table.bc td:nth-child(2){min-width:96px}.tw table.bc td:nth-child(3){min-width:130px}.tw table.bc td:nth-child(4){min-width:110px}.tw table.bc td:nth-child(5){min-width:260px}.tw table.bc td:nth-child(6){min-width:130px}
+/* thanh chọn nhanh trong từng phần */
+.qp{padding:0 12px 14px}
+.qpbar{display:flex;gap:4px;background:var(--pribg);border-radius:12px;padding:4px}
+.qpbar>*{flex:1 1 0;display:grid;place-items:center;min-height:44px;border:0;border-radius:9px;background:none;color:var(--ink);font:600 16px "Be Vietnam Pro",sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.qpbar>[aria-pressed="true"]{background:var(--pri2);color:#fff}
+.qp h3{margin:12px 2px 0;font-size:17.5px;line-height:1.35}
+.qp .d{margin:2px 2px 10px;font-size:15.5px;color:var(--mute);line-height:1.45}
+.qpgo{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px}
+.qpgo button{min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:600 15.5px/1.25 "Be Vietnam Pro",sans-serif;padding:6px 4px;cursor:pointer}
+.qpgo button:hover{border-color:var(--pri)}
+.qp .lb{margin:0 2px 6px;font-size:15.5px;font-weight:600;color:var(--mute)}
+.qp .qpbar+.lb{margin-top:12px}
 /* vào từ sticker thực hành (?phan=thuc-hanh): chỉ còn Phần thực hành và Nhận biết dược liệu */
 .chi-th #secLT,.chi-th #secQ,.chi-th #heroSearch{display:none}
 </style>
@@ -353,13 +365,15 @@ ol.chk{padding-left:22px}ol.chk li{margin:0 0 4px}
 </details>
 <details class="sec" id="secTH">
 <summary><span class="ic" aria-hidden="true">🔬</span><span>Phần thực hành<span class="sub" id="thSub"></span></span><span class="chev" aria-hidden="true">›</span></summary>
-<div class="list" id="thList"></div>
+<div class="qp" id="thList"></div>
 </details>
 <details class="sec" id="secNB">
 <summary><span class="ic" aria-hidden="true">🃏</span><span>Nhận biết dược liệu<span class="sub">Lý thuyết thực hành và nhận biết thực tế</span></span><span class="chev" aria-hidden="true">›</span></summary>
-<div class="list">
-<a class="item" style="text-decoration:none" href="vi-thuoc/"><span class="no th" aria-hidden="true">📖</span><span><b>Lý thuyết thực hành</b><span class="d">Bài 1, 2, 3 · đặc điểm 31 vị thuốc</span></span></a>
-<a class="item" style="text-decoration:none" href="vi-thuoc/#tt"><span class="no th" aria-hidden="true">📷</span><span><b>Nhận biết thực tế</b><span class="d">Ảnh chụp mẫu dược liệu</span></span></a>
+<div class="qp">
+<p class="lb">Lý thuyết thực hành (31 vị thuốc)</p>
+<div class="qpbar"><a href="vi-thuoc/?bai=1">Bài 1</a><a href="vi-thuoc/?bai=2">Bài 2</a><a href="vi-thuoc/?bai=3">Bài 3</a></div>
+<p class="lb">Nhận biết thực tế</p>
+<div class="qpbar"><a href="vi-thuoc/#tt">📷 Ảnh chụp mẫu dược liệu</a></div>
 </div>
 </details>
 <script>
@@ -993,9 +1007,18 @@ function openAZ(){
 /* ===== phần thực hành ===== */
 const TB=(window.TH&&window.TH.b)||[];
 $('#thSub').textContent=TB.length+' bài · bài soạn, vị thuốc, lượng giá, video, báo cáo';
-TB.forEach(b=>{const x=document.createElement('button');x.type='button';x.className='item';
- x.innerHTML=`<span class="no th">TH${b.id}</span><span><b>Bài ${b.id}: ${b.t}</b><span class="d">${b.d}</span></span>`;
- x.onclick=()=>{location.hash='th-'+b.id};$('#thList').appendChild(x);});
+/* thanh chọn nhanh: chọn bài ở trên, bấm mục ở dưới là vào thẳng mục đó; nhớ bài chọn gần nhất */
+const TABS=b=>[['soan','Bài soạn'],['vi',b.viT||'Vị thuốc'],['lg','Lượng giá'],['vd','Video\nthực hành'],['bc','Báo cáo\nthực hành']];
+function thPick(id){
+ const b=TB.find(x=>x.id===id)||TB[0];if(!b)return;store.set('dl-thbai',b.id);
+ $('#thList').innerHTML=`<div class="qpbar">${TB.map(x=>`<button type="button" data-pick="${x.id}" aria-pressed="${x===b}">Bài ${x.id}</button>`).join('')}</div><h3>${b.t}</h3><p class="d">${b.d}</p><div class="qpgo">${TABS(b).map(t=>`<button type="button" data-go-th="${t[0]}">${t[1].replace('\n',' ')}</button>`).join('')}</div>`;
+}
+$('#thList').addEventListener('click',e=>{
+ const p=e.target.closest('[data-pick]'),g=e.target.closest('[data-go-th]');
+ if(p){thPick(+p.dataset.pick);$(`#thList [data-pick="${p.dataset.pick}"]`).focus({preventScroll:true})}
+ else if(g){store.set('dl-thtab',g.dataset.goTh);location.hash='th-'+$('#thList [aria-pressed="true"]').dataset.pick}
+});
+thPick(+store.get('dl-thbai'));
 VB.addEventListener('click',e=>{const z=e.target.closest('.zm');if(z&&e.target.tagName==='IMG')z.classList.toggle('big')});
 /* video thực hành: chọn tốc độ 1x / 1,25x / 1,5x, nhớ lựa chọn trên máy */
 function thVideo(){
@@ -1024,8 +1047,8 @@ function thTab(name,quiet){
 function openTH(id){
  const i=TB.findIndex(b=>b.id===id);if(i<0)return closeV();
  const b=TB[i],prev=TB[i-1],next=TB[i+1];
- curTH=b.id;
- VB.innerHTML=vHead(`Thực hành ${b.id}`,b.t)+`<div class="ctabs t5" role="tablist">${[['soan','Bài soạn'],['vi',b.viT||'Vị thuốc'],['lg','Lượng giá'],['vd','Video\nthực hành'],['bc','Báo cáo\nthực hành']].map(t=>`<button type="button" role="tab" data-ctab="${t[0]}">${t[1]}</button>`).join('')}</div>
+ curTH=b.id;thPick(b.id);
+ VB.innerHTML=vHead(`Thực hành ${b.id}`,b.t)+`<div class="ctabs t5" role="tablist">${TABS(b).map(t=>`<button type="button" role="tab" data-ctab="${t[0]}">${t[1]}</button>`).join('')}</div>
  <section class="cpane" data-pane="soan">${b.soan}</section>
  <section class="cpane" data-pane="vi">${b.vi}</section>
  <section class="cpane" data-pane="lg">${b.lg}</section>
