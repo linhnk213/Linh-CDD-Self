@@ -44,6 +44,7 @@ main{max-width:888px;margin:0 auto;padding:14px max(4vw,14px) calc(80px + env(sa
 .fcard h2{margin:0;font-size:25px;line-height:1.25}
 .la{font-style:italic;color:var(--mute);font-size:15.5px}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.top .nb{flex:none}
 .top .n{flex:none;font-size:14.5px;color:var(--mute);padding-top:5px}
 .pic{background:#ecf4ee;border-radius:10px;margin:12px 0;overflow:hidden}
 .pic img{display:block;width:100%;height:auto;max-height:min(44vh,430px);object-fit:contain}
@@ -193,10 +194,12 @@ Object.values(BAI).forEach(b=>b.v.forEach(v=>{v.id=v.id||v.img;const x=NB[v.id];
 const $=s=>document.querySelector(s),st={get(k){try{return JSON.parse(localStorage.getItem('dl-vt'+B+'-'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('dl-vt'+B+'-'+k,JSON.stringify(v))}catch(e){}}};
 const badge=k=>`<span class="nb ${k}">${TEN[k]}</span>`;
 /* ảnh chụp mẫu thật: ../hinh/anh-<id>.webp, [rộng, cao]; GC: ghi chú dưới ảnh */
-const ANH={'hoang-ba':[1100,1008],'tho-hoang-lien':[1100,1034],'hoang-dang':[1100,1000],'to-moc':[1100,1001],'son-tra':[1100,939],'dai-hoang':[1100,1036],'thao-quyet-minh':[1100,1003],'than-khuc':[995,1100],'dai-hoi':[1070,1100],'thao-qua':[1100,1022],'ngo-thu-du':[1003,1100]};
+const ANH={'thong-thao':[1100,921],'bach-mao-can':[1100,1062],'ty-giai':[1100,938],'coi-xay':[1100,904],'ma-de':[1100,938],'phuc-linh':[1100,979],'rau-ngo':[1100,915],
+'hoang-ba':[1100,1008],'tho-hoang-lien':[1100,1034],'hoang-dang':[1100,1000],'to-moc':[1100,1001],'son-tra':[1100,939],'dai-hoang':[1100,1036],'thao-quyet-minh':[1100,1003],'than-khuc':[995,1100],'dai-hoi':[1070,1100],'thao-qua':[1100,1022],'ngo-thu-du':[1003,1100]};
 const GC={'tho-hoang-lien':'Nhãn trên đĩa ghi “Hoàng liên”, giáo trình Bài 2 ghi Thổ hoàng liên. Nên hỏi lại giảng viên.'};
 const anh=(v,lazy)=>`<img src="../hinh/anh-${v.id}.webp" width="${ANH[v.id][0]}" height="${ANH[v.id][1]}"${lazy?' loading="lazy"':''} alt="Ảnh chụp mẫu ${v.n}">`,gc=v=>GC[v.id]?`<p class="hint">${GC[v.id]}</p>`:'';
-const img=(v,lazy)=>ANH[v.id]?`<div class="pic">${anh(v,lazy)}</div>${gc(v)}`:!v.img?'':`<div class="pic"><img src="../hinh/vi-${v.img}.webp" width="1360" height="1200"${lazy?' loading="lazy"':''} alt="Hình vẽ minh hoạ vị ${v.n}, khung cam là bộ phận dùng"></div>`;
+/* có ảnh thật thì ảnh thật đứng trước, hình vẽ (nếu có) ở dưới */
+const img=(v,lazy)=>(ANH[v.id]?`<div class="pic">${anh(v,lazy)}</div>${gc(v)}`:'')+(!v.img?'':`<div class="pic"><img src="../hinh/vi-${v.img}.webp" width="1360" height="1200"${lazy?' loading="lazy"':''} alt="Hình vẽ minh hoạ vị ${v.n}, khung cam là bộ phận dùng"></div>`);
 const why=v=>`<p class="src">Danh mục Bộ Y tế ghi “${KY[v.k]}” (số ${v.stt}). ${v.why}</p>`;
 const dd=d=>`<div class="nd"><strong>Đặc điểm theo Dược điển Việt Nam V</strong><p>${d.md}</p><p><b>Độ ẩm:</b> không quá ${d.da}%</p>${d.lk?`<p><b>Liều mỗi ngày:</b> ${d.lk} (khác giáo trình)</p>`:''}${d.kk?`<p><b>Kiêng kỵ:</b> ${d.kk}</p>`:''}${d.gc?`<p>${d.gc}</p>`:''}</div>`;
 const info=v=>`<p class="gt">Theo Giáo trình thực hành</p><dl><dt>Nguồn gốc</dt><dd>${v.ng}</dd>${v.th?`<dt>Thu hái, chế biến</dt><dd>${v.th}</dd>`:''}<dt>Thành phần hoá học</dt><dd>${v.hh}</dd><dt>${v.cd?'Tác dụng':'Tác dụng, công dụng'}</dt><dd>${v.td}</dd>${v.cd?`<dt>Công dụng</dt><dd>${v.cd}</dd>`:''}<dt>Liều dùng mỗi ngày</dt><dd><b>${v.lieu}</b></dd><dt>Dạng dùng</dt><dd>${v.dd}</dd></dl>${v.kk?`<p class="kk">⛔ ${v.kk}</p>`:''}${DD[v.id]?dd(DD[v.id]):`<div class="nd"><strong>Nhận dạng</strong><p>${v.nd}</p><p class="src">${v.lt?'Theo giáo trình lý thuyết':'Bổ sung ngoài giáo trình'}</p></div>`}`;
