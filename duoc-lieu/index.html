@@ -711,11 +711,107 @@ ${cs('1. Kiểm nghiệm vi phẫu lá và bột Cà độc dược','<p><b>a.</
 const VD3=`<h3 class="thh">Video thực hành Bài 3</h3>${vid(3,'🎬 Video hướng dẫn từng bước (2 phút 3 giây, có giọng đọc và phụ đề).')}
 <p><b>Trong video:</b> chuẩn bị dụng cụ, cảm quan bột Hòe hoa, làm tiêu bản giọt ép, tìm 8 đặc điểm vi học, phân biệt với bột Ích mẫu, ghi báo cáo.</p>
 <p class="muted">Thao tác làm tiêu bản giọt ép và tìm bột ở vật kính 10 trước là phần bổ sung, giáo trình không mô tả. Hãy làm theo thao tác mẫu của giảng viên.</p>`;
+/* ================= BÀI 4 ================= */
+const V4=[
+{n:'Hòe hoa',l:'Flos Sophorae japonicae',bp:'Nụ hoa',ng:'<b>Nụ hoa</b> của cây Hoè.',nb:'Nụ hoa cây Hoè',th:'<b>Mùa hạ, khi hoa chưa nở</b>. Bẻ lấy chùm hoa, phơi nắng nhanh hoặc sấy nhẹ cho khô.',hh:'Flavonoid, hoạt chất chính là <b>Rutin</b>',td:'Thanh nhiệt, <b>cầm máu, làm bền thành mạch</b>, giảm huyết áp.',cd:'Chảy máu cam, băng huyết, huyết áp tăng và các trường hợp xuất huyết khác.',lieu:'8–16 g',dd:'Thuốc sắc, hãm',nd:'Nụ hình trứng nhỏ, dài 3–6 mm, <b>vàng xanh đến vàng nâu</b>, có cuống rất ngắn; bóp nhẹ thấy giòn. Mùi thơm nhẹ, vị hơi chát, đắng nhẹ.'},
+{n:'Trắc bách diệp',l:'Folium Platycladi',bp:'Lá (cành mang lá)',ng:'<b>Lá</b> của cây Trắc bá.',nb:'Lá cây Trắc bá',th:'Quanh năm, tốt nhất mùa thu đông. Hái cả cành và lá, bỏ cành to, <b>phơi khô trong râm</b>.',hh:'Tinh dầu, nhựa, chất đắng',td:'<b>Làm mát máu, cầm máu</b>, trừ phong thấp.',cd:'Chảy máu cam, nôn ra máu, lỵ và tiểu tiện ra máu, băng huyết.',lieu:'5–10 g',dd:'Thuốc sắc',nd:'Cành dẹt, lá nhỏ hình vảy <b>mọc áp sát và xếp lợp lên nhau</b>, màu lục sẫm đến nâu lục. Vò có mùi thơm hắc đặc trưng, vị đắng chát.'},
+{n:'Ngũ bội tử',l:'Galla chinensis',bp:'Tổ sâu (ngũ bội)',ng:'<b>Tổ</b> đã phơi hay sấy khô của tổ ấu trùng sâu <i>Schlechtendalia chinensis</i> Bell., <b>ký sinh trên cây Muối</b> (<i>Rhus sinensis</i> Mill.), họ Đào lộn hột (Anacardiaceae). Một số tỉnh miền Bắc nước ta có sản xuất dược liệu này.',nb:'Tổ ấu trùng sâu ký sinh trên cây Muối',hh:'<b>Tanin (50–70%)</b>',td:'<b>Làm săn da</b>; là nguyên liệu chế tanin.',cd:'Ỉa lỏng, lỵ xuất huyết, nôn ra máu, chảy máu cam, ra nhiều mồ hôi, ho, lở loét. Dung dịch 5–10% ngậm trị loét trong miệng. Dùng ngoài trị lở loét, bỏng.',lieu:'4–8 g',dd:'Thuốc sắc, bột hoặc viên; dùng ngoài',nd:'Túi phồng méo mó hình quả trứng hay có nhánh, <b>vỏ ngoài phủ lông tơ xám</b>, thành giòn, bẻ ra rỗng, trong có xác sâu và bột. Vị <b>rất chát</b>.'},
+{n:'Long não',l:'Camphor',bp:'Tinh dầu (camphor kết tinh)',ng:'<b>Chiết xuất từ tinh dầu</b> của cây Long não; cất kéo hơi nước ở những cây lâu năm để thu tinh dầu Long não.',nb:'Chiết từ tinh dầu cây Long não',hh:'<b>Camphor</b>, cineol',td:'<b>Trợ tim</b>, sát trùng.',cd:'Dạng cồn xoa bóp chữa đau bụng, đau nhức, chân tay mỏi, cảm lạnh. Dạng thuốc tiêm <b>natri camphosulfonat</b> tiêm tĩnh mạch chữa ngất, trụy tim mạch.',lieu:'Tiêm 1–5 ống',dd:'Cồn xoa bóp, thuốc tiêm',nd:'Khối hoặc bột kết tinh <b>trắng, trong</b>, sờ mát tay, <b>dễ thăng hoa</b>, mùi thơm hắc rất đặc trưng, vị nóng rồi mát.'},
+{n:'Dừa cạn',l:'Herba Catharanthi',bp:'Toàn cây (trừ gốc rễ)',ng:'<b>Toàn cây</b> (trừ gốc rễ) của cây Dừa cạn.',nb:'Toàn cây trừ gốc rễ',th:'<b>Khi cây chưa ra hoa</b>, cắt cả cây, rửa sạch, phơi sấy khô.',hh:'Alcaloid',td:'<b>Giảm huyết áp</b>.',cd:'Chữa cao huyết áp. Ngày nay đã chiết xuất và phân lập được <b>vincristin, vinblastin</b> chữa ung thư.',lieu:'15–20 g',dd:'Thuốc sắc',nd:'Đoạn thân nhỏ nhẵn, lá mọc đối, <b>hình trứng ngược, đầu tù có mũi nhọn ngắn</b>, gân giữa trắng rõ; đôi khi còn hoa màu trắng hoặc hồng 5 cánh. Vị đắng.'},
+{n:'Câu đằng',l:'Ramulus Uncariae cum uncis',bp:'Đoạn thân có móc câu',ng:'<b>Đoạn thân có móc câu</b> của cây Câu đằng.',nb:'Đoạn thân có móc câu',th:'Cắt đoạn <b>thân bánh tẻ</b>, chặt thành từng đoạn có mang móc, phơi sấy khô.',hh:'Alcaloid',td:'<b>An thần</b>, giảm huyết áp, <b>chống động kinh</b>, làm dịu thần kinh, giảm đau.',cd:'Động kinh co giật sốt cao, đau váng đầu, bứt rứt khó chịu do huyết áp tăng.',lieu:'10–20 g',dd:'Thuốc sắc',nd:'Đoạn thân vuông cạnh, nâu đến nâu tím, <b>mỗi mấu mang 1–2 móc cong như lưỡi câu</b> — đặc điểm dễ nhận nhất. Không mùi, vị nhạt.'},
+{n:'Táo nhân',l:'Semen Zizyphi jujubae',bp:'Nhân hạt',ng:'<b>Nhân hạt</b> của cây Táo ta.',nb:'Nhân hạt cây Táo ta',th:'Khi quả chín, lấy “hạt” ngâm nước, rửa sạch, phơi khô rồi <b>xay cho vỡ hạch cứng</b>, sàng sảy sạch, lấy nhân phơi khô.',hh:'Dầu béo, tinh dầu, alcaloid, saponin',td:'<b>An thần</b>, giảm huyết áp, thúc đẻ.',cd:'Người yếu mệt, hồi hộp, <b>ít ngủ</b>, tim đập mạnh, hay quên, dễ bị kích thích, hay ra mồ hôi.',lieu:'6–12 g',dd:'Thuốc sắc, bột',kk:'Dùng nhiều sẽ gây độc; phụ nữ có thai dùng thận trọng.',nd:'Nhân dẹt hình trứng, dài 5–9 mm, <b>đỏ nâu đến nâu tím, bóng</b>, một đầu có rốn hạt; bẻ ra trong trắng ngà, có dầu. Vị nhạt, hơi béo.'},
+{n:'Bình vôi',l:'Tuber Stephaniae glabrae',bp:'Thân củ',ng:'<b>Thân củ</b> của cây Bình vôi.',nb:'Thân củ cây Bình vôi',th:'Quanh năm, đào lấy thân củ, <b>cạo vỏ ngoài</b>, thái miếng, phơi sấy khô.',hh:'Alcaloid, hoạt chất chính là <b>rotundin</b>',td:'<b>An thần</b>, thanh nhiệt, giải độc, giảm đau.',cd:'Mất ngủ, sốt nóng, nhức đầu, đau dạ dày; trị ho có đờm, hen suyễn, khó thở.',lieu:'3–6 g',dd:'Thuốc sắc, bột, ngâm rượu',nd:'Miếng thái ngang <b>gần tròn, vàng nâu nhạt</b>, mặt cắt có nhiều <b>vân tròn đồng tâm và tia nhỏ</b>, chất bột cứng nhẹ. Vị đắng.'},
+{n:'Lạc tiên',l:'Herba Passiflorae',bp:'Toàn cây (trừ gốc rễ)',ng:'<b>Toàn cây</b> Lạc tiên (trừ gốc rễ).',nb:'Toàn cây trừ gốc rễ',th:'<b>Khi cây mới ra hoa</b>, cắt thành từng đoạn, phơi sấy khô.',hh:'Saponin, flavonoid, alcaloid',td:'Thanh tâm, <b>an thần</b>, dưỡng can.',cd:'Suy nhược thần kinh, <b>mất ngủ, kém ngủ</b>, tim hồi hộp.',lieu:'10–30 g',dd:'Thuốc sắc, siro',nd:'Đoạn thân tròn rỗng mảnh, <b>có nhiều lông mềm và tua cuốn</b>; lá chia 3 thuỳ nhọn, mép có răng nhỏ; đôi khi còn quả tròn bọc trong lớp lá bắc xẻ sợi. Vị nhạt, hơi đắng.'},
+{n:'Vông nem',l:'Folium Erythrinae variegatae',bp:'Lá',ng:'<b>Lá</b> của cây Vông nem.',nb:'Lá cây Vông nem',th:'Mùa hè, thời tiết khô ráo. Hái <b>lá bánh tẻ</b> không bị sâu, cắt bỏ cuống, phơi sấy khô.',hh:'Alcaloid, saponin',td:'<b>An thần, gây ngủ</b>, bổ máu.',cd:'Mất ngủ, khó ngủ, máu xấu.',lieu:'5–10 g',dd:'Thuốc sắc, hãm',nd:'Lá <b>kép gồm 3 lá chét</b>, lá chét giữa to nhất, rộng gần bằng dài, đầu nhọn, mỏng, lục xám. Vị nhạt, hơi chát.'},
+{n:'Tâm sen',l:'Embryo Nelumbinis',bp:'Cây mầm của hạt sen',ng:'<b>Cây mầm</b> của cây Sen. Tên khác: <b>Liên tâm</b>.',nb:'Cây mầm của hạt Sen',th:'<b>Tháng 7–9</b>, lấy gương sen thật già, tách lấy quả có vỏ tím đen, bóc vỏ và lấy cây mầm, phơi sấy khô.',hh:'Alcaloid',td:'<b>Thanh tâm</b>, thanh nhiệt, <b>an thần</b>.',cd:'Tâm phiền (tức ngực, đau nhói ở tim), nôn ra máu, <b>mất ngủ</b>, di mộng tinh.',lieu:'4–10 g',dd:'Thuốc sắc',nd:'Mầm nhỏ dài 1–1,5 cm, gồm <b>4 lá non cuộn lại màu lục sẫm</b> và chồi rễ vàng nhạt. Vị <b>rất đắng</b> — đắng nhất trong các vị của bài.'}
+];
+/* Ba phản ứng định tính glycosid tim: tên, phần cấu trúc, thuốc thử, điểm kết thúc */
+const GT3=`<div class="tw"><table class="cmp"><tr><th>Phản ứng</th><th>Xác định</th><th>Thuốc thử chính</th><th>Kết quả dương tính</th></tr>
+<tr><td><b>Liebermann</b></td><td>Nhân steran (steroid)</td><td>Anhydrid acetic + H₂SO₄ đặc</td><td><b>Vòng tím đỏ</b> ở mặt tiếp xúc; lớp dưới hồng, lớp trên xanh lá</td></tr>
+<tr><td><b>Legal</b></td><td>Vòng lacton 5 cạnh</td><td>Natri nitroprussiat 0,5% + NaOH 10%</td><td><b>Màu đỏ cam</b> (không bền)</td></tr>
+<tr><td><b>Keller-Kiliani</b></td><td>Đường khử 2,6-desoxy</td><td>FeCl₃ 5% trong acid acetic + H₂SO₄ đặc</td><td><b>Vòng nâu đỏ → nâu đen</b> ở mặt tiếp xúc; lắc nhẹ, lớp trên xanh lá</td></tr></table></div>`;
+const NGHIENG=`<figure class="kfig"><svg viewBox="0 0 360 176" role="img" aria-label="Cho acid sulfuric đặc từ từ theo thành ống nghiệm nghiêng 45 độ, kết quả là vòng màu tím đỏ ở mặt tiếp xúc giữa hai lớp">
+<text x="180" y="16" text-anchor="middle" class="b">Nghiêng 45°, rót acid theo thành ống</text>
+<text x="180" y="32" text-anchor="middle" class="s m">hai lớp không trộn vào nhau</text>
+<g transform="rotate(-42 76 104)"><path d="M58 50h36v62a18 18 0 0 1-36 0z" class="bx2"/><path d="M58 82h36v30a18 18 0 0 1-36 0z" fill="#f0a6b4" stroke="none"/><path d="M58 50h36v62a18 18 0 0 1-36 0z" class="l"/><path d="M58 82h36" class="l thin"/></g>
+<path d="M44 44c10-8 22-10 30-6" class="l"/><path d="M80 34l-10 1 5 7z" class="ah"/>
+<text x="76" y="166" text-anchor="middle" class="s">rót từ từ, không lắc</text>
+<path d="M140 100h32" class="l"/><path d="M170 95l9 5-9 5z" class="ah"/>
+<path d="M200 50h40v70a20 20 0 0 1-40 0z" fill="#f0a6b4" stroke="none"/>
+<path d="M200 68h40v14h-40z" fill="#8e3b6b" stroke="none"/>
+<path d="M200 50h40v18h-40z" fill="#9fcf9a" stroke="none"/>
+<path d="M200 50h40v70a20 20 0 0 1-40 0z" class="l"/><path d="M200 68h40M200 82h40" class="l thin"/>
+<path d="M242 59h18" class="l thin"/><text x="264" y="63" class="s">xanh lá</text>
+<path d="M242 75h18" class="l thin"/><text x="264" y="79" class="s b">vòng tím đỏ</text>
+<path d="M242 101h18" class="l thin"/><text x="264" y="105" class="s">hồng</text>
+<text x="220" y="166" text-anchor="middle" class="s">màu hiện ở mặt tiếp xúc</text></svg><figcaption>Phản ứng Liebermann: cho H₂SO₄ đặc theo thành ống nghiêng 45°, vòng tím đỏ xuất hiện ở mặt tiếp xúc giữa hai lớp</figcaption></figure>`;
+
+const T4=`${head(4,'ĐỊNH TÍNH DƯỢC LIỆU CHỨA GLYCOSID TIM BẰNG PHƯƠNG PHÁP HOÁ HỌC')}
+<div class="thgoal"><b>🎯 Cần làm được:</b> chiết glycosid tim từ <b>lá Trúc đào</b> và làm được <b>3 phản ứng định tính</b> (Liebermann, Legal, Keller-Kiliani); nhận biết và hướng dẫn dùng <b>11 vị thuốc</b> chữa bệnh tim mạch, cầm máu và an thần.</div>
+<div class="thtip">☠️ <b>Lá Trúc đào rất độc</b> (chứa oleandrin). Không nếm, không đưa tay lên miệng, rửa tay ngay sau khi làm. Không đổ dịch chiết vào chỗ có thể nhầm là nước uống.</div>
+<h3 class="thh" id="t4-nt">I. Nguyên tắc</h3>
+<p>Glycosid tim <b>tan nhiều trong ethanol cao độ</b> → dùng <b>ethanol 90°</b> để chiết ra khỏi dược liệu.</p>
+<p>Phân tử glycosid tim gồm <b>3 phần</b>, mỗi phần có phản ứng riêng để xác định:</p>
+${parts([['1','Nhân steran (pentanoperhydrophenanthren) → phản ứng <b>Liebermann</b>'],['2','Vòng lacton 5 cạnh → thuốc thử <b>Baljet</b> hoặc phản ứng <b>Legal</b>'],['3','Đường khử 2,6-desoxy → phản ứng <b>Keller-Kiliani</b>, phản ứng <b>Xanthydrol</b>']])}
+<p class="note">Bài thực hành chỉ làm 3 phản ứng: Liebermann, Legal, Keller-Kiliani. Baljet và Xanthydrol chỉ nêu trong phần nguyên tắc.</p>
+${GT3}
+<div class="thtip">💡 <b>Cách nhớ:</b> 3 phần cấu trúc – 3 ống nghiệm – 3 màu: <b>tím đỏ</b> (nhân steroid) · <b>đỏ cam</b> (vòng lacton) · <b>nâu đỏ sang nâu đen</b> (đường 2,6-desoxy).</div>
+<h3 class="thh" id="t4-cx">II. Chiết xuất glycosid tim từ lá Trúc đào</h3>
+<p><b>Chuẩn bị:</b> lá Trúc đào, kéo, mỗi sinh viên <b>2 ống nghiệm to</b> và <b>3 ống nghiệm nhỏ</b>, phễu thuỷ tinh, bông hút, bocan, đèn cồn.</p>
+<p><b>Hoá chất:</b> ethanol 90°, thuốc thử natri nitroprussiat, acid acetic đặc, sắt (III) clorid, acid sulfuric đặc.</p>
+${step([['Cắt nhỏ ½ lá Trúc đào','Bằng kéo, cho vào bình nón hoặc ống nghiệm to'],['Thêm khoảng 10 ml ethanol 90°','Ethanol 90° rất dễ cháy – để xa ngọn lửa khi rót'],['Đun sôi khoảng 2 phút','Trên đèn cồn, lắc nhẹ, không đun cạn'],['Lọc qua phễu có bông','Lấy dịch lọc'],['Chia dịch lọc vào 3 ống nghiệm nhỏ','Mỗi ống làm một phản ứng định tính',1]])}
+<div class="thtip">❓ Giáo trình chia <b>dịch lọc</b> vào 3 ống, nhưng cả 3 phản ứng lại mô tả “ống nghiệm có chứa <b>cắn</b> glycosid tim”. Hỏi giảng viên có phải <b>bốc hơi dung môi trên cách thuỷ cho đến cắn</b> rồi mới làm phản ứng không.</div>
+<h3 class="thh" id="t4-lb">III.1. Phản ứng Liebermann – xác định nhân steroid</h3>
+${NGHIENG}
+${step([['Thêm 1 ml anhydrid acetic vào ống có cắn glycosid tim','Lắc đều cho <b>tan hết cắn</b>'],['Nghiêng ống nghiệm 45°',''],['Cho từ từ 0,5 ml H₂SO₄ đặc <b>theo thành ống</b>','Tránh xáo trộn chất lỏng trong ống'],['Quan sát mặt tiếp xúc giữa hai lớp','<b>Vòng màu tím đỏ</b>; lớp dưới hồng, lớp trên xanh lá',1]])}
+<p class="note">⚠️ Pipet lấy thuốc thử <b>phải sấy khô</b> trước khi dùng (nước làm hỏng phản ứng).</p>
+<h3 class="thh" id="t4-lg">III.2. Phản ứng Legal – xác định vòng lacton 5 cạnh</h3>
+${step([['Thêm 0,5 ml ethanol 90° vào ống có cắn','Lắc đều cho tan hết cắn'],['Nhỏ 1 giọt thuốc thử natri nitroprussiat 0,5%',''],['Nhỏ thêm 2 giọt dung dịch NaOH 10%',''],['Lắc đều và quan sát <b>ngay</b>','Xuất hiện <b>màu đỏ cam</b>',1]])}
+<p class="note">⚠️ Màu của phản ứng vòng lacton <b>không bền</b>, phải quan sát ngay sau khi nhỏ thuốc thử, chậm một chút là mất màu.</p>
+<h3 class="thh" id="t4-kk">III.3. Phản ứng Keller-Kiliani – xác định đường khử 2,6-desoxy</h3>
+${step([['Thêm 0,5 ml ethanol 90° vào ống có cắn','Lắc đều cho tan hết cắn'],['Thêm vài giọt dung dịch FeCl₃ 5% pha trong acid acetic','Lắc đều'],['Nghiêng ống 45°, cho từ từ 0,5 ml H₂SO₄ đặc theo thành ống','Tránh xáo trộn chất lỏng'],['Quan sát mặt tiếp xúc, rồi lắc nhẹ','<b>Vòng nâu đỏ chuyển dần sang nâu đen</b>; lắc nhẹ thì lớp trên xanh lá',1]])}
+<p class="note">⚠️ Phản ứng Keller-Kiliani phải <b>đi găng tay</b> và làm <b>trong tủ hốt</b>.</p>
+${cs('Sau 3 phản ứng định tính','<ul><li>Mẫu thử: lá Trúc đào, lượng ……… (½ lá), ethanol 90° ……… ml</li><li>Ống 1 – Liebermann: màu quan sát được ………………</li><li>Ống 2 – Legal: màu quan sát được ………………</li><li>Ống 3 – Keller-Kiliani: màu quan sát được ………………</li></ul><p class="note">Ghi màu <b>đúng như mình nhìn thấy</b>, kể cả khi khác tài liệu; nếu âm tính thì ghi rõ và nêu nguyên nhân có thể (cắn chưa tan hết, pipet còn ẩm, acid rót quá nhanh làm trộn hai lớp, màu Legal đã mất).</p><p><b>Kết luận:</b> dược liệu ☐ có ☐ không có glycosid tim. Cơ sở: ………………</p>')}
+<h3 class="thh" id="t4-ss">Sai sót thường gặp</h3>
+<ul class="errs"><li>Rót H₂SO₄ đặc <b>quá nhanh</b> hoặc lắc ống → hai lớp trộn vào nhau, không còn vòng màu</li><li>Pipet lấy thuốc thử <b>còn ẩm</b> (phản ứng Liebermann)</li><li>Quan sát phản ứng Legal <b>quá muộn</b>, màu đã mất</li><li>Cắn <b>chưa tan hết</b> trước khi cho thuốc thử</li></ul>
+<h3 class="thh" id="t4-hoi">Chỗ nên hỏi lại giảng viên</h3>
+<ul class="ask"><li>Phần chiết xuất lấy <b>dịch lọc</b>, nhưng cả 3 phản ứng đều ghi “ống nghiệm có chứa <b>cắn</b>”. Có phải cô cách thuỷ cho bay hết dung môi trước không?</li><li>Phản ứng Liebermann dùng <b>anhydrid acetic</b>, nhưng danh mục hoá chất của bài chỉ ghi <b>acid acetic đặc</b>, không có anhydrid acetic.</li><li>Nguyên tắc nêu vòng lacton xác định bằng <b>Baljet hoặc Legal</b>, đường khử bằng <b>Keller-Kiliani hoặc Xanthydrol</b>; thực nghiệm chỉ làm Legal và Keller-Kiliani. Thi có hỏi hai phản ứng còn lại không?</li><li>Mục tiêu và mẫu báo cáo có <b>11 vị</b>, nhưng câu hỏi lượng giá số 2 chỉ liệt kê <b>5 vị</b> (Hòe hoa, trắc bách diệp, ngũ bội tử, long não, dừa cạn). Bài soạn này soạn đủ 11 vị.</li><li>Giáo trình ghi <b>Táo nhân</b> “an thần, giảm huyết áp, <b>thúc đẻ</b>” — trùng đúng câu của Viễn chí ở Bài 3; nên hỏi lại tác dụng thúc đẻ của Táo nhân.</li><li>Tên khoa học Câu đằng in là “<i>Ramulus Uncariae cumunsis</i>”, thường viết là <i>Ramulus Uncariae cum uncis</i> (cành có móc câu).</li></ul>
+<p class="srcn">Nguồn: Giáo trình Thực hành Dược liệu, Bài 4 (trang 28–36).</p>`;
+const D4=`<p class="muted">Bấm vào từng vị để mở. Thử tự đọc lại nguồn gốc, thành phần, tác dụng, liều trước khi mở.</p><button type="button" class="btn vtall">Mở tất cả</button>
+<h3 class="thh" id="d4-ds">11 vị chữa tim mạch, cầm máu, an thần</h3>${vt(V4)}
+<h3 class="thh" id="d4-b">Bảng ôn nhanh</h3><p class="muted">Các cột giống bảng “2. Nhận thức dược liệu” trong báo cáo kết quả Bài 4 (giáo trình thực hành, trang 34–36).</p>${vtReport(V4)}
+<h3 class="thh" id="d4-n">Nhớ theo nhóm tác dụng</h3>
+<ul><li><b>Cầm máu, bền thành mạch</b>: Hòe hoa, Trắc bách diệp, Ngũ bội tử.</li><li><b>Tim mạch</b>: Long não (trợ tim), Dừa cạn (hạ huyết áp), Câu đằng (hạ huyết áp, chống co giật).</li><li><b>An thần, gây ngủ</b>: Táo nhân, Bình vôi, Lạc tiên, Vông nem, Tâm sen.</li></ul>
+<h3 class="thh" id="d4-h">Nhớ theo thành phần hoá học</h3>
+<ul><li><b>Alcaloid</b>: Dừa cạn, Câu đằng, Bình vôi (<b>rotundin</b>), Vông nem, Tâm sen, Táo nhân, Lạc tiên.</li><li><b>Flavonoid</b>: Hòe hoa (<b>rutin</b>).</li><li><b>Tanin</b>: Ngũ bội tử (50–70%).</li><li><b>Tinh dầu</b>: Long não (<b>camphor</b>), Trắc bách diệp.</li></ul>
+<h3 class="thh" id="d4-p">Điểm để phân biệt</h3>
+<ul><li>Cùng “mất ngủ” nhưng: <b>Tâm sen</b> thêm tâm phiền, di mộng tinh · <b>Bình vôi</b> thêm đau dạ dày, ho hen · <b>Táo nhân</b> thêm hồi hộp, hay quên, ra mồ hôi · <b>Lạc tiên</b> thêm suy nhược thần kinh · <b>Vông nem</b> thêm bổ máu.</li><li>Cùng “cầm máu” nhưng: <b>Hòe hoa</b> làm bền thành mạch, hạ huyết áp · <b>Trắc bách diệp</b> mát máu, trừ phong thấp · <b>Ngũ bội tử</b> săn da, dùng cả ngoài da.</li><li><b>Dừa cạn</b> là nguồn <b>vincristin, vinblastin</b> chữa ung thư — hay hỏi.</li><li><b>Long não</b> là vị duy nhất của bài <b>không phải dược liệu thô</b>: chiết từ tinh dầu, dùng dạng tiêm và cồn xoa bóp.</li></ul>
+<div class="thtip">⚠️ <b>Nhớ cảnh báo:</b> Táo nhân dùng nhiều gây độc, phụ nữ có thai dùng thận trọng. Lá Trúc đào dùng để định tính trong bài <b>rất độc</b>, không phải vị thuốc để uống.</div>`;
+const L4=`<h3 class="thh" id="l4-1">Câu 1. Chiết xuất và làm các phản ứng định tính glycosid tim</h3>
+<ul><li><b>Chiết:</b> cắt nhỏ ½ lá Trúc đào + khoảng 10 ml ethanol 90° → đun sôi 2 phút → lọc → chia 3 ống nghiệm nhỏ.</li><li><b>Vì sao dùng ethanol 90°:</b> glycosid tim tan nhiều trong ethanol cao độ.</li></ul>
+<h4 class="thsub">Ba phản ứng và điểm kết thúc</h4>${GT3}
+<ul><li><b>Liebermann:</b> anhydrid acetic, nghiêng 45°, H₂SO₄ đặc theo thành ống → vòng <b>tím đỏ</b>, dưới hồng, trên xanh lá.</li><li><b>Legal:</b> ethanol 90° + 1 giọt natri nitroprussiat 0,5% + 2 giọt NaOH 10% → <b>đỏ cam</b>, quan sát ngay.</li><li><b>Keller-Kiliani:</b> ethanol 90° + FeCl₃ 5% trong acid acetic, rồi H₂SO₄ đặc theo thành ống → vòng <b>nâu đỏ → nâu đen</b>; lắc nhẹ, lớp trên xanh lá.</li></ul>
+<h3 class="thh" id="l4-2">Câu 2. Nhận biết và trình bày các vị thuốc</h3>
+<p>Câu hỏi lượng giá của giáo trình nêu 5 vị: <b>Hòe hoa, trắc bách diệp, ngũ bội tử, long não, dừa cạn</b>. Mẫu báo cáo và mục tiêu bài học có <b>11 vị</b>. Xem tab <b>Vị thuốc</b>: đủ 11 vị, mỗi vị đủ nguồn gốc, thành phần hoá học, tác dụng, công dụng, cách dùng và liều dùng.</p>
+<h3 class="thh" id="l4-3">Câu 3. Làm báo cáo bài thực hành</h3><p>Xem tab <b>Báo cáo thực hành</b>.</p>`;
+const VD4=`<h3 class="thh">Video thực hành Bài 4</h3>
+<p class="muted">Chưa có video cho Bài 4. Các bài 1–3 có video hoạt hình từng bước; Bài 4 sẽ làm sau.</p>
+<p>Trong lúc chờ, phần <b>Bài soạn</b> đã có sơ đồ từng bước của việc chiết xuất và của cả 3 phản ứng, kèm hình minh hoạ cách rót acid theo thành ống nghiêng 45°.</p>`;
+const R4=`<div class="sohd"><b>BÁO CÁO KẾT QUẢ</b><strong>BÀI 4</strong><p>Họ và tên sinh viên: …………………………<br>Lớp: ……… Tổ: ………</p></div>
+<h3 class="thh" id="r4-1">1. Định tính glycosid tim trong lá Trúc đào</h3>
+${cs('1.1. Mô tả phương pháp chiết xuất glycosid tim từ lá Trúc đào','<p><b>Câu mẫu để chép:</b> Cắt nhỏ ½ lá Trúc đào cho vào ống nghiệm to, thêm khoảng 10 ml ethanol 90°, đun sôi khoảng 2 phút, lọc qua phễu có bông, chia dịch lọc vào 3 ống nghiệm nhỏ để làm phản ứng định tính. Dùng ethanol 90° vì glycosid tim tan nhiều trong ethanol cao độ.</p><p>Lượng dược liệu đã dùng: ……… · Thể tích ethanol 90°: ……… ml · Thời gian đun: ……… phút</p>')}
+${cs('1.2. Kết quả 3 phản ứng và mô tả phương pháp làm','<p><b>Phản ứng Liebermann</b> (nhân steroid): cách làm ………………………………<br>Màu quan sát được: ………………  ☐ dương tính ☐ âm tính</p><p><b>Phản ứng Legal</b> (vòng lacton 5 cạnh): cách làm ………………………………<br>Màu quan sát được: ………………  ☐ dương tính ☐ âm tính</p><p><b>Phản ứng Keller-Kiliani</b> (đường khử 2,6-desoxy): cách làm ………………………………<br>Màu quan sát được: ………………  ☐ dương tính ☐ âm tính</p><p><b>Kết luận:</b> lá Trúc đào ☐ có ☐ không có glycosid tim.</p>')}
+<h4 class="thsub">Màu phải ra theo giáo trình (để đối chiếu)</h4>${GT3}
+<div class="thtip">⚠️ Báo cáo ghi <b>màu mình thật sự nhìn thấy</b>. Phản ứng không lên màu thì ghi âm tính kèm nguyên nhân có thể, không chép màu của tài liệu.</div>
+<h3 class="thh" id="r4-2">2. Nhận thức dược liệu</h3>
+<p class="muted">Bảng 11 vị, đúng các cột của mẫu báo cáo.</p>${vtReport(V4)}
+<p class="srcn">Nguồn: Giáo trình Thực hành Dược liệu, Bài 4 (trang 28–36).</p>`;
 /* Mỗi bài có 5 thẻ: soan, vi, lg, vd (video), bc (báo cáo). Bài không có vị thuốc: thêm viT:'tên thẻ thay thế' và để nội dung yêu cầu của bài vào vi */
 window.TH={b:[
 {id:1,t:'Xác định độ ẩm dược liệu, kiểm nghiệm bột Ích mẫu',d:'2 cách đo độ ẩm · soi bột Ích mẫu · 8 vị lợi tiểu, lợi mật',soan:T1,vi:D1,lg:L1,vd:VD1,bc:R1},
 {id:2,t:'Kiểm nghiệm bột Đại hoàng, Hà thủ ô đỏ',d:'Soi và phân biệt 2 bột · 11 vị tác dụng trên tiêu hoá',soan:T2,vi:D2,lg:L2,vd:VD2,bc:R2},
-{id:3,t:'Kiểm nghiệm bột Hòe hoa',d:'Soi bột Hòe hoa · 12 vị chữa ho, hen',soan:T3,vi:D3,lg:L3,vd:VD3,bc:R3}
+{id:3,t:'Kiểm nghiệm bột Hòe hoa',d:'Soi bột Hòe hoa · 12 vị chữa ho, hen',soan:T3,vi:D3,lg:L3,vd:VD3,bc:R3},
+{id:4,t:'Định tính glycosid tim bằng phương pháp hoá học',d:'Chiết từ lá Trúc đào · 3 phản ứng định tính · 11 vị tim mạch, cầm máu, an thần',soan:T4,vi:D4,lg:L4,vd:VD4,bc:R4}
 ]};
 })();
 </script>
