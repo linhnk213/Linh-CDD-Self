@@ -45,9 +45,6 @@ main{max-width:888px;margin:0 auto;padding:14px max(4vw,14px) calc(80px + env(sa
 .pic img{display:block;width:100%;height:auto;max-height:min(44vh,430px);object-fit:contain}
 .ask{margin:0;font-weight:600;text-align:center}
 .hint{margin:8px 0 0;text-align:center;color:var(--mute);font-size:14.5px}
-.why{border-radius:10px;padding:10px 12px;margin:12px 0;font-size:16.5px;line-height:1.5}
-.why.N{background:var(--Nbg)}.why.B{background:var(--Bbg)}.why.X{background:var(--Xbg)}
-.why strong{display:block;font-size:19px}.why.N strong{color:var(--N)}.why.B strong{color:var(--B)}.why.X strong{color:var(--X)}
 dl{margin:0}dt{font-size:14.5px;font-weight:700;color:var(--pri);margin-top:8px}dd{margin:0;line-height:1.5}
 .kk{background:var(--badbg);color:var(--bad);font-weight:600;border-radius:10px;padding:8px 12px;margin:12px 0 0}
 .nd{background:var(--pribg);border-radius:10px;padding:9px 12px;margin:12px 0 0;font-size:16.5px;line-height:1.5}
@@ -69,11 +66,6 @@ dl{margin:0}dt{font-size:14.5px;font-weight:700;color:var(--pri);margin-top:8px}
 .v summary::after{content:"›";color:var(--mute);font-size:24px;line-height:1;transition:transform .2s}.v[open] summary::after{transform:rotate(90deg)}
 .v .in{padding-bottom:14px}
 h3{font-size:20px;line-height:1.35;margin:24px 0 8px;color:var(--pri)}
-.g{border-radius:14px;padding:14px 16px;margin:0 0 10px}
-.g.N{background:var(--Nbg)}.g.B{background:var(--Bbg)}.g.X{background:var(--Xbg)}
-.g h4{margin:0;font-size:19px}.g.N h4{color:var(--N)}.g.B h4{color:var(--B)}.g.X h4{color:var(--X)}
-.g p{margin:2px 0 0}.g .m{font-size:15.5px;color:var(--mute)}
-.tip{background:var(--warnbg);border-radius:12px;padding:10px 14px;margin:12px 0}
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
 table{border-collapse:collapse;width:100%;min-width:860px;font-size:15.5px}
 td,th{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}th{background:var(--pribg)}td{background:var(--card)}
@@ -89,12 +81,12 @@ ul{padding-left:20px;margin:6px 0}li{margin:4px 0}
 <script src="../../mon-hoc.js?v=7d4f67f9"></script>
 <header><div class="w"><a class="homebtn" href="../#nhan-biet"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Về Dược liệu</a>
 <h1 id="h1">Nhận biết dược liệu</h1><p id="sub"></p></div></header>
-<div class="bar"><div class="w tabs" role="tablist"><button type="button" role="tab" data-t="the">Thẻ học</button><button type="button" role="tab" data-t="ds">Danh sách</button><button type="button" role="tab" data-t="nb">Nam hay bắc</button></div></div>
+<div class="bar"><div class="w tabs" role="tablist"><button type="button" role="tab" data-p="lt">Lý thuyết thực hành</button><button type="button" role="tab" data-p="tt">Nhận biết thực tế</button></div></div>
 <main>
-<div class="chips" id="chips" role="group" aria-label="Lọc theo thuốc nam, thuốc bắc"></div>
+<div class="chips" id="chips" role="group" aria-label="Cách xem"><button type="button" data-t="the">Thẻ học</button><button type="button" data-t="ds">Danh sách</button></div>
 <section class="pane" id="p-the"></section>
 <section class="pane" id="p-ds" hidden></section>
-<section class="pane" id="p-nb" hidden></section>
+<section class="pane" id="p-tt" hidden><div class="end"><h2>Chưa có ảnh thực tế</h2><p>Ảnh chụp mẫu dược liệu của bài này sẽ được thêm sau.</p></div></section>
 </main>
 <button type="button" class="totop" id="top" aria-label="Về đầu trang" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
 <script>
@@ -182,9 +174,9 @@ const DD={
 'coi-xay':{md:'Gồm đoạn thân, cành, lá, hoa, quả, <b>tất cả đều có lông</b>. Vỏ thân nhăn dạng lưới. Lá khô nhàu nát, hình tim, đầu nhọn, 5–10 cm. Hoa vàng, mọc đơn độc ở nách lá. Quả hình cầu, <b>khoảng 20 phân quả</b>.',da:'13,0',lk:'8–12 g',u:'coi-xay'}};
 /* mỗi bài một bộ thẻ, chọn bằng ?bai=1, 2, 3 */
 const BAI={
-1:{v:V1,sub:'8 vị lợi tiểu, nhuận gan, lợi mật',tr:'4–6',tip:'Nam có <b>Mã – Mao – Ngô – Cối</b>. Bắc có <b>Linh – Thông</b>. Cả hai là hai vị chữ T: <b>Trạch – Tỳ</b>.',two:'Trạch tả và Tỳ giải',sp:'<li><b>An thần, kiện tỳ</b>: Phục linh (là nấm).</li><li><b>Thông mật</b>, viêm túi mật: Râu ngô.</li><li><b>Lợi sữa</b>: Thông thảo (có thai không dùng). Trạch tả cũng dùng cho phụ nữ ít sữa.</li><li><b>Nước tiểu đục</b>, phong thấp: Tỳ giải.</li><li><b>Mát huyết, cầm máu</b>: Bạch mao căn.</li><li><b>Giãn phế quản</b>, chữa ho: Mã đề.</li><li><b>Lá, hạt, rễ dùng khác nhau</b>: Cối xay.</li>'},
-2:{v:V2,sub:'11 vị tác dụng trên tiêu hoá',tr:'10–19',tip:'Bắc là ba vị họ “Hoàng”: <b>Đại hoàng – Hoàng đằng – Hoàng bá</b>. Riêng <b>Thổ hoàng liên</b> có cả hai nguồn. Nam có <b>hai vị Thảo</b> (Thảo quyết minh, Thảo quả), <b>Tô mộc</b> và <b>Đại hồi</b>.',two:'Ngô thù du, Sơn tra, Thần khúc và Thổ hoàng liên',sp:'<li><b>Nhuận tràng, sáng mắt</b>: Thảo quyết minh (sống chữa táo bón, sao vàng chữa mất ngủ, cao huyết áp).</li><li><b>Cất sau 1 năm mới dùng</b>: Đại hoàng.</li><li><b>Lấy gỗ</b>: Tô mộc. <b>Lấy vỏ</b>: Hoàng bá.</li><li><b>Làm ấm dạ dày</b>, chữa nôn oẹ khan: Ngô thù du.</li><li><b>Nhúng nước sôi</b> trước khi phơi sấy: Đại hồi.</li><li><b>Sốt rét, tiêu đờm</b>: Thảo quả.</li><li><b>Ủ lên mốc vàng</b>: Thần khúc.</li><li><b>Chứa alcaloid, kháng khuẩn</b>: Thổ hoàng liên, Hoàng đằng, Hoàng bá.</li>'},
-3:{v:V3,sub:'12 vị chữa ho, hen',tr:'20–27',tip:'Bắc có <b>Cam – Cát – Hạ – Hợp – Viễn</b>. Cả hai chỉ có <b>Mạch môn</b>. Còn lại là nam, trong đó có <b>hai vị “bì”</b>: Trần bì, Tang bạch bì.',two:'Mạch môn',sp:'<li><b>Thuốc độc bảng A</b>: Cà độc dược.</li><li><b>Ho gà, sát trùng</b>: Bách bộ.</li><li><b>Lành vết loét dạ dày</b>, vị rất ngọt: Cam thảo.</li><li><b>Táo bón, nhuận tràng</b>: Thiên môn. <b>Giảm đường huyết</b>, khi dùng bỏ lõi: Mạch môn.</li><li><b>Chống nôn</b>: Bán hạ (không dùng sống, có thai không dùng).</li><li><b>An thần</b>: Bách hợp (ho lao), Viễn chí (hay quên).</li><li><b>Họng đau, khàn tiếng</b>: Cát cánh.</li><li><b>Kiện tỳ</b>, kém ăn: Trần bì.</li><li><b>Làm ấm phổi</b>: Bạch giới tử.</li><li><b>Thuỷ thũng, tiểu ít</b>: Tang bạch bì.</li>'}};
+1:{v:V1,sub:'8 vị lợi tiểu, nhuận gan, lợi mật',tr:'4–6',sp:'<li><b>An thần, kiện tỳ</b>: Phục linh (là nấm).</li><li><b>Thông mật</b>, viêm túi mật: Râu ngô.</li><li><b>Lợi sữa</b>: Thông thảo (có thai không dùng). Trạch tả cũng dùng cho phụ nữ ít sữa.</li><li><b>Nước tiểu đục</b>, phong thấp: Tỳ giải.</li><li><b>Mát huyết, cầm máu</b>: Bạch mao căn.</li><li><b>Giãn phế quản</b>, chữa ho: Mã đề.</li><li><b>Lá, hạt, rễ dùng khác nhau</b>: Cối xay.</li>'},
+2:{v:V2,sub:'11 vị tác dụng trên tiêu hoá',tr:'10–19',sp:'<li><b>Nhuận tràng, sáng mắt</b>: Thảo quyết minh (sống chữa táo bón, sao vàng chữa mất ngủ, cao huyết áp).</li><li><b>Cất sau 1 năm mới dùng</b>: Đại hoàng.</li><li><b>Lấy gỗ</b>: Tô mộc. <b>Lấy vỏ</b>: Hoàng bá.</li><li><b>Làm ấm dạ dày</b>, chữa nôn oẹ khan: Ngô thù du.</li><li><b>Nhúng nước sôi</b> trước khi phơi sấy: Đại hồi.</li><li><b>Sốt rét, tiêu đờm</b>: Thảo quả.</li><li><b>Ủ lên mốc vàng</b>: Thần khúc.</li><li><b>Chứa alcaloid, kháng khuẩn</b>: Thổ hoàng liên, Hoàng đằng, Hoàng bá.</li>'},
+3:{v:V3,sub:'12 vị chữa ho, hen',tr:'20–27',sp:'<li><b>Thuốc độc bảng A</b>: Cà độc dược.</li><li><b>Ho gà, sát trùng</b>: Bách bộ.</li><li><b>Lành vết loét dạ dày</b>, vị rất ngọt: Cam thảo.</li><li><b>Táo bón, nhuận tràng</b>: Thiên môn. <b>Giảm đường huyết</b>, khi dùng bỏ lõi: Mạch môn.</li><li><b>Chống nôn</b>: Bán hạ (không dùng sống, có thai không dùng).</li><li><b>An thần</b>: Bách hợp (ho lao), Viễn chí (hay quên).</li><li><b>Họng đau, khàn tiếng</b>: Cát cánh.</li><li><b>Kiện tỳ</b>, kém ăn: Trần bì.</li><li><b>Làm ấm phổi</b>: Bạch giới tử.</li><li><b>Thuỷ thũng, tiểu ít</b>: Tang bạch bì.</li>'}};
 const B=BAI[new URLSearchParams(location.search).get('bai')]?+new URLSearchParams(location.search).get('bai'):1,L=BAI[B],V=L.v;
 document.title=`Nhận biết dược liệu Bài ${B} – Dược liệu`;document.getElementById('h1').textContent='Nhận biết dược liệu Bài '+B;document.getElementById('sub').textContent=L.sub;
 const TEN={N:'Thuốc nam',B:'Thuốc bắc',X:'Cả nam và bắc'},KY={N:'N',B:'B',X:'B-N'};
@@ -192,26 +184,25 @@ V.forEach(v=>{v.id=v.id||v.img;const x=NB[v.id];v.k=x[0];v.stt=x[1];v.why=x[2]})
 const $=s=>document.querySelector(s),st={get(k){try{return JSON.parse(localStorage.getItem('dl-vt'+B+'-'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('dl-vt'+B+'-'+k,JSON.stringify(v))}catch(e){}}};
 const badge=k=>`<span class="nb ${k}">${TEN[k]}</span>`;
 const img=(v,lazy)=>!v.img?'':`<div class="pic"><img src="../hinh/vi-${v.img}.webp" width="1360" height="1200"${lazy?' loading="lazy"':''} alt="Hình vẽ minh hoạ vị ${v.n}, khung cam là bộ phận dùng"></div>`;
-const why=v=>`<div class="why ${v.k}"><strong>${TEN[v.k]}</strong>${v.why}<br><span class="src">Danh mục Bộ Y tế ghi “${KY[v.k]}” (số ${v.stt}).</span></div>`;
+const why=v=>`<p class="src">Danh mục Bộ Y tế ghi “${KY[v.k]}” (số ${v.stt}). ${v.why}</p>`;
 const dd=d=>`<div class="nd"><strong>Đặc điểm theo Dược điển Việt Nam V</strong><p>${d.md}</p><p><b>Độ ẩm:</b> không quá ${d.da}%</p>${d.lk?`<p><b>Liều mỗi ngày:</b> ${d.lk} (khác giáo trình)</p>`:''}${d.kk?`<p><b>Kiêng kỵ:</b> ${d.kk}</p>`:''}${d.gc?`<p>${d.gc}</p>`:''}</div>`;
 const info=v=>`<p class="gt">Theo Giáo trình thực hành</p><dl><dt>Nguồn gốc</dt><dd>${v.ng}</dd>${v.th?`<dt>Thu hái, chế biến</dt><dd>${v.th}</dd>`:''}<dt>Thành phần hoá học</dt><dd>${v.hh}</dd><dt>${v.cd?'Tác dụng':'Tác dụng, công dụng'}</dt><dd>${v.td}</dd>${v.cd?`<dt>Công dụng</dt><dd>${v.cd}</dd>`:''}<dt>Liều dùng mỗi ngày</dt><dd><b>${v.lieu}</b></dd><dt>Dạng dùng</dt><dd>${v.dd}</dd></dl>${v.kk?`<p class="kk">⛔ ${v.kk}</p>`:''}${DD[v.id]?dd(DD[v.id]):`<div class="nd"><strong>Nhận dạng</strong><p>${v.nd}</p><p class="src">${v.lt?'Theo giáo trình lý thuyết':'Bổ sung ngoài giáo trình'}</p></div>`}`;
 
-let fil='all',tabNow='the',D={d:[],i:0,s:0,no:{}},dir=0;
-const pool=()=>V.filter(v=>fil==='all'||v.k===fil),known=()=>st.get('known')||{},by=k=>V.find(v=>v.id===k);
+let tabNow='the',D={d:[],i:0,s:0,no:{}},dir=0;
+const pool=()=>V,known=()=>st.get('known')||{},by=k=>V.find(v=>v.id===k);
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function deck(list){D={d:list.map(v=>v.id),i:0,s:0,no:{}}}
-function chips(){$('#chips').innerHTML=[['all','Tất cả'],['N','Nam'],['B','Bắc'],['X','Cả hai']].map(c=>`<button type="button" data-f="${c[0]}" aria-pressed="${fil===c[0]}">${c[1]} (${c[0]==='all'?V.length:V.filter(v=>v.k===c[0]).length})</button>`).join('')}
 function card(){
  const k=known(),all=pool(),nk=all.filter(v=>k[v.id]).length,n=D.d.length;
  let h=`<div class="fc"><div class="fcst"><span><b>${nk}</b> / ${all.length} vị đã nhớ</span><span>${n?`Thẻ ${Math.min(D.i+1,n)} / ${n}`:''}</span></div><div class="prog"><i style="width:${nk*100/all.length}%"></i></div>`;
  if(D.i>=n){const left=all.length-nk;
   h+=`<div class="end"><h2>Hết lượt thẻ</h2><p>${left?`Còn ${left} vị chưa nhớ.`:'Bạn đã nhớ hết các vị này.'}</p><div class="row"><button type="button" class="pri" data-a="again">Học lại từ đầu</button>${left?`<button type="button" data-a="miss">Ôn ${left} vị chưa nhớ</button>`:''}</div></div>`;
- }else{const v=by(D.d[D.i]),hd=`<div class="top"><div><h2>${v.n}</h2><div class="la" lang="la">${v.l}</div></div></div>`,an=dir>0?' sl':dir<0?' sr':'';
+ }else{const v=by(D.d[D.i]),hd=`<div class="top"><div><h2>${v.n}</h2><div class="la" lang="la">${v.l}</div></div>${badge(v.k)}</div>`,an=dir>0?' sl':dir<0?' sr':'';
   h+=D.s?`<div class="fcard b${an}" data-a="flip" tabindex="0" role="button" aria-label="Lật lại thẻ ${v.n}">${hd}<div class="two">${img(v)}<div>${why(v)}${info(v)}</div></div></div><div class="row"><button type="button" class="no" data-a="no">Chưa nhớ</button><button type="button" class="yes" data-a="yes">Đã nhớ</button></div>`
-   :`<div class="fcard${an}" data-a="flip" tabindex="0" role="button" aria-label="Lật thẻ ${v.n}">${hd}${img(v)}<p class="ask">Thuốc nam hay thuốc bắc? Bộ phận dùng, thành phần, tác dụng, liều?</p><p class="hint">Bấm vào thẻ để lật, vuốt trái hoặc phải để chuyển thẻ</p></div><div class="row"><button type="button" class="pri" data-a="flip">Lật thẻ</button></div>`;
+   :`<div class="fcard${an}" data-a="flip" tabindex="0" role="button" aria-label="Lật thẻ ${v.n}">${hd}${img(v)}<p class="ask">Bộ phận dùng, thành phần, tác dụng, liều?</p><p class="hint">Bấm vào thẻ để lật, vuốt trái hoặc phải để chuyển thẻ</p></div><div class="row"><button type="button" class="pri" data-a="flip">Lật thẻ</button></div>`;
   h+=`<div class="row sm"><button type="button" data-a="prev"${D.i?'':' disabled'}>← Thẻ trước</button><button type="button" data-a="next">Thẻ sau →</button></div>`;}
  h+=`<div class="row sm"><select id="jump" aria-label="Đến vị thuốc"><option value="">Đến vị…</option>${D.d.map((x,i)=>`<option value="${i}">${by(x).n}</option>`).join('')}</select><button type="button" data-a="shuf">Trộn thẻ</button><button type="button" data-a="reset">Xoá tiến độ</button></div></div>`;
- $('#p-the').innerHTML=h;dir=0;st.set('deck',{D,fil});
+ $('#p-the').innerHTML=h;dir=0;st.set('deck',{D});
 }
 function act(a,b){const k=known(),id=D.d[D.i];let mv=true;
  dir=/next|yes|no/.test(a)?1:a==='prev'?-1:0;
@@ -238,23 +229,18 @@ document.addEventListener('keydown',e=>{if(tabNow!=='the'||e.ctrlKey||e.metaKey|
  p.addEventListener('touchend',e=>{if(!ok)return;ok=false;const c=e.changedTouches[0],dx=c.clientX-x,dy=c.clientY-y;if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5)return;if(dx<0&&D.i>=D.d.length||dx>0&&!D.i)return;act(dx<0?'next':'prev')},{passive:true})}
 
 function ds(){$('#p-ds').innerHTML=pool().map(v=>`<details class="v"><summary><span class="t"><b>${v.n}</b><span class="la" lang="la">${v.l}</span></span>${badge(v.k)}</summary><div class="in">${img(v,1)}${v.img?'<p class="hint">Khung cam là bộ phận dùng. Hình vẽ minh hoạ, không thay cho mẫu thật.</p>':''}${why(v)}${info(v)}</div></details>`).join('')+
- `<h3>Bảng ôn nhanh</h3><p class="src">Các cột theo bảng “Nhận thức dược liệu” trong báo cáo Bài ${B}, thêm cột nam/bắc. Vuốt ngang để xem hết.</p><div class="tw"><table><tr><th>Tên</th><th>Nam/bắc</th><th>Nguồn gốc</th><th>TPHH</th><th>Tác dụng, công dụng</th><th>Cách dùng, liều dùng</th></tr>${pool().map(v=>`<tr><td><b>${v.n}</b></td><td>${badge(v.k)}</td><td>${v.ng}</td><td>${v.hh}</td><td>${v.cd?`<b>Tác dụng:</b> ${v.td}<br><b>Công dụng:</b> ${v.cd}`:v.td}</td><td>${v.dd}.<br><b>${v.lieu}${v.lieu.includes('×')?'':'/ngày'}</b>${v.kk?`<br>⛔ ${v.kk}`:''}</td></tr>`).join('')}</table></div>`}
-const grp=(k,m)=>`<div class="g ${k}"><h4>${TEN[k]}</h4><p><b>${V.filter(v=>v.k===k).map(v=>v.n).join(', ')}</b></p><p class="m">${m}</p></div>`;
-$('#p-nb').innerHTML=grp('N','Danh mục ghi N: nuôi, trồng hoặc khai thác trong nước')+grp('B','Danh mục ghi B: nuôi, trồng, khai thác từ nước ngoài')+grp('X','Danh mục ghi B-N: có cả hai nguồn')+
-`<div class="tip"><b>Mẹo nhớ:</b> ${L.tip}</div>
-<h3>Hiểu cho đúng</h3><ul><li><b>Thuốc nam</b> thường chỉ vị dùng cây cỏ trong nước. <b>Thuốc bắc</b> chỉ vị theo y học cổ truyền Trung Quốc, trước nay chủ yếu nhập từ đó.</li><li>Giáo trình thực hành <b>không ghi</b> từng vị là nam hay bắc. Cách chia ở đây dựa vào cột nguồn gốc trong danh mục của Bộ Y tế.</li><li>Ghi B không có nghĩa là nước ta hoàn toàn không có vị đó.</li><li>${L.two} có cả hai nguồn. Nếu bài kiểm tra chỉ cho chọn một, hãy hỏi giảng viên.</li></ul>
-<h3>Điểm riêng của từng vị</h3><ul>${L.sp}</ul>
-<p class="src">Nguồn: Giáo trình Thực hành Dược liệu, Bài ${B} (trang ${L.tr}). ${B===1?`Đặc điểm, độ ẩm, kiêng kỵ: Dược điển Việt Nam V, đọc qua bản đăng ở duocdienvietnam.com: ${V.map(v=>`<a href="https://duocdienvietnam.com/${DD[v.img].u}/">${v.n}</a>`).join(', ')}.`:''} Nam/bắc: <a href="https://vnras.com/danh-muc-thuoc-dong-y/">Danh mục vị thuốc y học cổ truyền, Thông tư 05/2015/TT-BYT</a>.${B===1?` Phục linh: <a href="https://vnras.com/duoc-lieu-phuc-linh-bach-phuc-linh-nhung-cay-thuoc-va-vi-thuoc-viet-nam-do-tat-loi">Những cây thuốc và vị thuốc Việt Nam, Đỗ Tất Lợi</a>.`:''}</p>`;
-function tab(t){tabNow=t;document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));['the','ds','nb'].forEach(x=>{$('#p-'+x).hidden=x!==t});$('#chips').hidden=t==='nb';$('#chips').style.display=t==='nb'?'none':''}
-const route=()=>{const t=location.hash.slice(1);tab(/^(ds|nb)$/.test(t)?t:'the');const y=$('.bar').offsetTop;if(scrollY>y)scrollTo(0,$('header').offsetHeight)};
-document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{history.replaceState(null,'','#'+b.dataset.t);route()});
+ `<h3>Bảng ôn nhanh</h3><p class="src">Các cột theo bảng “Nhận thức dược liệu” trong báo cáo Bài ${B}, thêm cột nam/bắc. Vuốt ngang để xem hết.</p><div class="tw"><table><tr><th>Tên</th><th>Nam/bắc</th><th>Nguồn gốc</th><th>TPHH</th><th>Tác dụng, công dụng</th><th>Cách dùng, liều dùng</th></tr>${pool().map(v=>`<tr><td><b>${v.n}</b></td><td>${badge(v.k)}</td><td>${v.ng}</td><td>${v.hh}</td><td>${v.cd?`<b>Tác dụng:</b> ${v.td}<br><b>Công dụng:</b> ${v.cd}`:v.td}</td><td>${v.dd}.<br><b>${v.lieu}${v.lieu.includes('×')?'':'/ngày'}</b>${v.kk?`<br>⛔ ${v.kk}`:''}</td></tr>`).join('')}</table></div><h3>Điểm riêng của từng vị</h3><ul>${L.sp}</ul><p class="src">Nguồn: Giáo trình Thực hành Dược liệu, Bài ${B} (trang ${L.tr}). ${B===1?`Đặc điểm, độ ẩm, kiêng kỵ: Dược điển Việt Nam V, đọc qua bản đăng ở duocdienvietnam.com: ${V.map(v=>`<a href="https://duocdienvietnam.com/${DD[v.img].u}/">${v.n}</a>`).join(', ')}.`:''} Giáo trình không ghi nam hay bắc, nhãn trên từng vị theo <a href="https://vnras.com/danh-muc-thuoc-dong-y/">Danh mục vị thuốc y học cổ truyền, Thông tư 05/2015/TT-BYT</a>.${B===1?` Phục linh: <a href="https://vnras.com/duoc-lieu-phuc-linh-bach-phuc-linh-nhung-cay-thuoc-va-vi-thuoc-viet-nam-do-tat-loi">Những cây thuốc và vị thuốc Việt Nam, Đỗ Tất Lợi</a>.`:''}</p>`}
+function tab(t){tabNow=t;const tt=t==='tt';document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-selected',(b.dataset.p==='tt')===tt));document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));['the','ds','tt'].forEach(x=>{$('#p-'+x).hidden=x!==t});$('#chips').style.display=tt?'none':''}
+const route=()=>{const t=location.hash.slice(1);tab(/^(ds|tt)$/.test(t)?t:'the');const y=$('.bar').offsetTop;if(scrollY>y)scrollTo(0,$('header').offsetHeight)};
+let ltNow='the';
+document.querySelectorAll('[data-t],[data-p]').forEach(b=>b.onclick=()=>{if(b.dataset.t)ltNow=b.dataset.t;history.replaceState(null,'','#'+(b.dataset.t||(b.dataset.p==='tt'?'tt':ltNow)));route()});
 addEventListener('hashchange',route);
-$('#chips').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;fil=b.dataset.f;chips();deck(pool());card();ds()};
 addEventListener('scroll',()=>{$('#top').hidden=scrollY<300},{passive:true});
 $('#top').onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+if(location.hash==='#ds')ltNow='ds';
 /* mở lại đúng thẻ đang học dở */
-const o=st.get('deck');if(o&&o.D&&Array.isArray(o.D.d)&&o.D.d.length&&o.D.d.every(by)&&o.D.i<o.D.d.length&&(o.fil==='all'||TEN[o.fil])){fil=o.fil;D=o.D;D.no=D.no||{}}else deck(pool());
-chips();card();ds();route();
+const o=st.get('deck');if(o&&o.D&&Array.isArray(o.D.d)&&o.D.d.length&&o.D.d.every(by)&&o.D.i<o.D.d.length&&(!o.fil||o.fil==='all')){D=o.D;D.no=D.no||{}}else deck(pool());
+card();ds();route();
 }
 </script>
 </body>
