@@ -352,7 +352,14 @@ ol.chk{padding-left:22px}ol.chk li{margin:0 0 4px}
 <summary><span class="ic" aria-hidden="true">🔬</span><span>Phần thực hành<span class="sub" id="thSub"></span></span><span class="chev" aria-hidden="true">›</span></summary>
 <div class="list" id="thList"></div>
 </details>
-<a class="sec seclink" href="vi-thuoc/"><span class="ic" aria-hidden="true">🃏</span><span>Vị thuốc thực hành Bài 1<span class="sub">Thẻ học 8 vị, ghi rõ thuốc nam hay thuốc bắc</span></span><span class="chev" aria-hidden="true">›</span></a>
+<details class="sec" id="secNB">
+<summary><span class="ic" aria-hidden="true">🃏</span><span>Nhận biết dược liệu<span class="sub">Lý thuyết thực hành và nhận biết thực tế</span></span><span class="chev" aria-hidden="true">›</span></summary>
+<div class="list">
+<a class="item" style="text-decoration:none" href="vi-thuoc/"><span class="no th" aria-hidden="true">📖</span><span><b>Lý thuyết thực hành</b><span class="d">Bài 1, 2, 3 · đặc điểm 31 vị thuốc</span></span></a>
+<a class="item" style="text-decoration:none" href="vi-thuoc/#tt"><span class="no th" aria-hidden="true">📷</span><span><b>Nhận biết thực tế</b><span class="d">Ảnh chụp mẫu dược liệu</span></span></a>
+</div>
+</details>
+<script>if(location.hash==='#nhan-biet')document.getElementById('secNB').open=true</script>
 <details class="sec" id="secQ">
 <summary><span class="ic" aria-hidden="true">📝</span><span>Bộ câu hỏi<span class="sub" id="qSub"></span></span><span class="chev" aria-hidden="true">›</span></summary>
 <div class="list" id="chList"></div>
@@ -451,7 +458,7 @@ ${cs('Sau khi soi bột Ích mẫu','<ul><li>Màu ……… mùi ……… vị 
 <h3 class="thh" id="t1-hoi">Chỗ nên hỏi lại giảng viên</h3>
 <ul class="ask"><li>Công thức trong giáo trình ghi X% = (a − b)/a, <b>thiếu “× 100”</b>. Bài soạn này đã thêm để ra %.</li><li>Phần chuẩn bị ghi <b>chén sứ có nắp</b>, bước 1 lại ghi sấy <b>chén thuỷ tinh</b>.</li><li>Câu hỏi lượng giá có <b>Mộc thông</b> nhưng trong bài không có mục Mộc thông.</li></ul>
 <p class="srcn">Nguồn: Giáo trình Thực hành Dược liệu, Bài 1 (trang 1–9).</p>`;
-const D1=`<p><a class="btn pri" style="text-decoration:none" href="vi-thuoc/">🃏 Thẻ học 8 vị, nam hay bắc</a></p><p class="muted">Bấm vào từng vị để mở. Thử tự đọc lại nguồn gốc, thành phần, tác dụng, liều trước khi mở.</p><button type="button" class="btn vtall">Mở tất cả</button>
+const D1=`<p><a class="btn pri" style="text-decoration:none" href="vi-thuoc/?bai=1">🃏 Thẻ học 8 vị, nam hay bắc</a></p><p class="muted">Bấm vào từng vị để mở. Thử tự đọc lại nguồn gốc, thành phần, tác dụng, liều trước khi mở.</p><button type="button" class="btn vtall">Mở tất cả</button>
 <h3 class="thh" id="d1-ds">8 vị lợi tiểu, nhuận gan, lợi mật</h3>${vt(V1)}
 <h3 class="thh" id="d1-b">Bảng ôn nhanh</h3><p class="muted">Các cột giống bảng “3. Nhận thức dược liệu” trong báo cáo kết quả Bài 1 (giáo trình thực hành, trang 8–9).</p>${vtReport(V1)}
 <h3 class="thh" id="d1-n">Điểm để phân biệt</h3>

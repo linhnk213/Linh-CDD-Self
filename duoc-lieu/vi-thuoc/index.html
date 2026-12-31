@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Vị thuốc thực hành – Dược liệu</title>
+<title>Nhận biết dược liệu – Dược liệu</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -26,6 +26,10 @@ header p{margin:0;opacity:.9;font-size:15.5px}
 .tabs button[aria-selected="true"]{color:var(--pri);border-bottom-color:var(--pri)}
 main{max-width:888px;margin:0 auto;padding:14px max(4vw,14px) calc(80px + env(safe-area-inset-bottom,0px))}
 .pane[hidden]{display:none}
+.bh{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px;min-height:66px;cursor:pointer;font-size:19px}
+.bh b{display:block;line-height:1.3}.bh .d{display:block;font-size:15.5px;color:var(--mute);line-height:1.4}.bh .t{flex:1}
+.bh::after{content:"›";color:var(--mute);font-size:26px;line-height:1;transition:transform .2s}.bh[aria-expanded="true"]{border-color:var(--pri);background:var(--pribg)}.bh[aria-expanded="true"]::after{transform:rotate(90deg)}
+#box{padding:2px 0 14px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
 .chips button{min-height:44px;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:0 12px;font-weight:600;font-size:15px;cursor:pointer}
 .chips button[aria-pressed="true"]{background:var(--pri2);border-color:var(--pri2);color:#fff}
@@ -40,14 +44,19 @@ main{max-width:888px;margin:0 auto;padding:14px max(4vw,14px) calc(80px + env(sa
 .fcard h2{margin:0;font-size:25px;line-height:1.25}
 .la{font-style:italic;color:var(--mute);font-size:15.5px}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.top .nb{flex:none}
 .top .n{flex:none;font-size:14.5px;color:var(--mute);padding-top:5px}
 .pic{background:#ecf4ee;border-radius:10px;margin:12px 0;overflow:hidden}
 .pic img{display:block;width:100%;height:auto;max-height:min(44vh,430px);object-fit:contain}
-.ask{margin:0;font-weight:600;text-align:center}
+.pic.real>img{max-height:none}
+.top.t2{flex-wrap:wrap;align-items:center}.top.t2>div{flex:1 1 0}.top.t2 .nb{display:table;margin-top:7px}
+.bpt{font-size:15.5px;line-height:1.4;margin-top:7px}
+.ins{flex:0 0 104px;width:104px;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#edf5ee;cursor:zoom-in}
+.ins img{display:block;width:100%;height:auto}
+.ins[aria-expanded="true"]{flex:0 0 100%;width:100%;cursor:zoom-out}
+.bpr{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 12px}.bpr p{flex:1 1 0;margin:0;text-align:left}
+.ask{margin:12px 0 0;font-weight:600;text-align:center}
 .hint{margin:8px 0 0;text-align:center;color:var(--mute);font-size:14.5px}
-.why{border-radius:10px;padding:10px 12px;margin:12px 0;font-size:16.5px;line-height:1.5}
-.why.N{background:var(--Nbg)}.why.B{background:var(--Bbg)}.why.X{background:var(--Xbg)}
-.why strong{display:block;font-size:19px}.why.N strong{color:var(--N)}.why.B strong{color:var(--B)}.why.X strong{color:var(--X)}
 dl{margin:0}dt{font-size:14.5px;font-weight:700;color:var(--pri);margin-top:8px}dd{margin:0;line-height:1.5}
 .kk{background:var(--badbg);color:var(--bad);font-weight:600;border-radius:10px;padding:8px 12px;margin:12px 0 0}
 .nd{background:var(--pribg);border-radius:10px;padding:9px 12px;margin:12px 0 0;font-size:16.5px;line-height:1.5}
@@ -68,12 +77,12 @@ dl{margin:0}dt{font-size:14.5px;font-weight:700;color:var(--pri);margin-top:8px}
 .v summary .t{flex:1;line-height:1.35}.v summary .t b{display:block}
 .v summary::after{content:"›";color:var(--mute);font-size:24px;line-height:1;transition:transform .2s}.v[open] summary::after{transform:rotate(90deg)}
 .v .in{padding-bottom:14px}
+.ban{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 12px;margin:0 auto 14px;max-width:620px}.ban h2{margin:0;font-size:22px;line-height:1.25}.ban.sau{border-color:var(--pri)}
+.khung{position:relative;margin:12px 0 0;border-radius:10px;overflow:hidden;cursor:pointer}.khung img{display:block;width:100%;height:auto}.khung .ms,.ban.sau .mt{display:none}.ban.sau .ms{display:block}
+.ban.to .khung{overflow:auto;max-height:76vh;-webkit-overflow-scrolling:touch}.ban.to .khung img{width:240%;max-width:none}
+.khung:focus-visible{outline:3px solid #ffd54a;outline-offset:2px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.gal figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}.gal img{display:block;width:100%;height:auto}.gal figcaption{padding:8px 12px 10px;font-weight:700;font-size:18px}.gal .hint{text-align:left;font-weight:400;margin:2px 0 0}
 h3{font-size:20px;line-height:1.35;margin:24px 0 8px;color:var(--pri)}
-.g{border-radius:14px;padding:14px 16px;margin:0 0 10px}
-.g.N{background:var(--Nbg)}.g.B{background:var(--Bbg)}.g.X{background:var(--Xbg)}
-.g h4{margin:0;font-size:19px}.g.N h4{color:var(--N)}.g.B h4{color:var(--B)}.g.X h4{color:var(--X)}
-.g p{margin:2px 0 0}.g .m{font-size:15.5px;color:var(--mute)}
-.tip{background:var(--warnbg);border-radius:12px;padding:10px 14px;margin:12px 0}
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
 table{border-collapse:collapse;width:100%;min-width:860px;font-size:15.5px}
 td,th{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}th{background:var(--pribg)}td{background:var(--card)}
@@ -87,19 +96,24 @@ ul{padding-left:20px;margin:6px 0}li{margin:4px 0}
 </head>
 <body>
 <script src="../../mon-hoc.js?v=7d4f67f9"></script>
-<header><div class="w"><a class="homebtn" href="../"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Về Dược liệu</a>
-<h1>Vị thuốc thực hành Bài 1</h1><p>8 vị lợi tiểu, nhuận gan, lợi mật</p></div></header>
-<div class="bar"><div class="w tabs" role="tablist"><button type="button" role="tab" data-t="the">Thẻ học</button><button type="button" role="tab" data-t="ds">Danh sách</button><button type="button" role="tab" data-t="nb">Nam hay bắc</button></div></div>
+<header><div class="w"><a class="homebtn" href="../#nhan-biet"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Về Dược liệu</a>
+<h1>Nhận biết dược liệu</h1><p>31 vị thuốc thực hành Bài 1, 2, 3</p></div></header>
+<div class="bar"><div class="w tabs" role="tablist"><button type="button" role="tab" data-p="lt">Lý thuyết thực hành</button><button type="button" role="tab" data-p="tt">Nhận biết thực tế</button></div></div>
 <main>
-<div class="chips" id="chips" role="group" aria-label="Lọc theo thuốc nam, thuốc bắc"></div>
+<section class="pane" id="p-lt">
+<div id="bais"></div>
+<div id="box" hidden>
+<div class="chips" id="chips" role="group" aria-label="Cách xem"><button type="button" data-t="the">Thẻ học</button><button type="button" data-t="ds">Danh sách</button></div>
 <section class="pane" id="p-the"></section>
 <section class="pane" id="p-ds" hidden></section>
-<section class="pane" id="p-nb" hidden></section>
+</div>
+</section>
+<section class="pane" id="p-tt" hidden></section>
 </main>
 <button type="button" class="totop" id="top" aria-label="Về đầu trang" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
 <script>
 {
-/* nội dung vị thuốc: giáo trình Thực hành Dược liệu, Bài 1 (trang 4–6) */
+/* nội dung vị thuốc: giáo trình Thực hành Dược liệu; V1, V2, V3 giống các mảng cùng tên trong ../index.html */
 const V1=[
 {n:'Mã đề',img:'ma-de',l:'Herba Plantaginis',bp:'Toàn cây (trừ gốc rễ)',ng:'Toàn cây (trừ gốc rễ) của cây Mã đề.',th:'Khi cây <b>sắp ra hoa</b>, cắt cả cây, phơi sấy khô.',hh:'Flavonoid',td:'Lợi tiểu, tăng thải urê, acid uric, muối; giãn phế quản; kháng khuẩn, kháng viêm.',cd:'Bí tiểu, phù thũng, tiểu ra máu, viêm thận, viêm bàng quang; viêm phế quản, phế nhiệt, ho lâu ngày; đau mắt đỏ, lỵ.',lieu:'15–20 g',dd:'Thuốc sắc, thuốc hãm',lt:1,nd:'Lá nguyên hình trứng, cuống dài và rộng, có <b>5–7 gân hình cung</b> chạy dọc, gặp nhau ở gốc và ngọn lá. Hoa mọc thành bông có cán dài.'},
 {n:'Trạch tả',img:'trach-ta',l:'Rhizoma Alismatis',bp:'Thân rễ',ng:'Thân rễ của cây Trạch tả.',th:'Một năm 2 vụ (<b>tháng 6 và tháng 12</b>): nhổ cả cây, cắt lấy củ, gọt sạch rễ con, phơi sấy khô.',hh:'Triterpen, tinh bột',td:'Lợi tiểu, trừ thấp nhiệt, mát thận, trị tả lỵ, bổ huyết cho phụ nữ đang nuôi con.',cd:'Bí tiểu, thuỷ thũng, viêm thận, tiểu ra máu, đái buốt, cước khí, bụng đầy trướng; phụ nữ ít sữa.',lieu:'6–9 g',dd:'Thuốc sắc, hoàn tán',nd:'Củ hình cầu hoặc hình trứng, ngoài trắng ngà đến vàng nhạt, có nhiều chấm nhỏ là vết sẹo rễ. Mặt cắt trắng ngà, có bột, nhiều lỗ nhỏ li ti.'},
@@ -110,6 +124,33 @@ const V1=[
 {n:'Thông thảo',img:'thong-thao',l:'Medulla Tetrapanacis',bp:'Lõi thân',ng:'<b>Lõi thân</b> của cây Thông thảo.',th:'Cây <b>trên 3 năm</b>: cắt thân thành đoạn, dùng que tròn vừa bằng lõi đẩy lõi ra, phơi sấy khô.',hh:'Protein, chất béo',td:'Lợi tiểu, <b>lợi sữa</b>, thông khí, thanh nhiệt.',cd:'Bí tiểu, thuỷ thũng, tiểu khó, không ra sữa.',lieu:'3–5 g',dd:'Thuốc sắc, hoàn tán',kk:'Phụ nữ có thai không dùng.',nd:'Đoạn hình trụ trắng, <b>rất nhẹ và xốp</b> như bấc, ấn thấy mềm. Không mùi, không vị.'},
 {n:'Cối xay',img:'coi-xay',l:'Herba Abutili indici',bp:'Phần trên mặt đất, rễ, hạt',ng:'Phần trên mặt đất, rễ, hạt của cây Cối xay. Tên khác: Nhĩ hương thảo, Kim hoa thảo.',hh:'Chất nhầy',td:'<b>Lá</b> thông tiểu tiện, chữa đái buốt. <b>Hạt</b> chữa xích bạch lỵ, mụn nhọt. <b>Rễ</b> chữa sốt, nhức đầu, bạch đới.',lieu:'Lá 8–20 g; rễ 2–4 g',dd:'Sắc uống, hoặc giã nát đắp mụn nhọt; dùng riêng hoặc phối hợp',nd:'Đoạn thân, lá có lông mềm; lá hình tim, mép khía răng. Quả gồm nhiều mảnh xếp vòng, trông như cái thớt cối xay.'}
 ];
+const V2=[
+{id:'thao-quyet-minh',n:'Thảo quyết minh',l:'Semen Cassiae torae',bp:'Hạt',ng:'Hạt của cây Thảo quyết minh.',th:'Khi quả già, cắt cả cây, phơi khô, đập lấy hạt, loại tạp chất.',hh:'Antraglycosid',td:'Nhuận tràng, tẩy; mát gan, lợi mật, lợi tiểu, thanh nhiệt, làm sáng mắt.',cd:'<b>Dạng sống</b>: táo bón. <b>Sao vàng</b>: nhức đầu, mắt đau sưng đỏ hay có màng mộng, mất ngủ, cao huyết áp.',lieu:'Sống 5–10 g; sao vàng 10–20 g',dd:'Thuốc sắc, bột',lt:1,nd:'Hạt hình trụ, <b>hai đầu vát chéo</b>, dài 5–7 mm, nâu lục bóng, hai bên có 2 đường gờ. Rất cứng, vị hơi đắng và nhớt.'},
+{id:'dai-hoang',n:'Đại hoàng',l:'Rhizoma Rhei',bp:'Thân rễ',ng:'Thân rễ của cây Đại hoàng, họ Rau răm (Polygonaceae).',th:'Cây <b>3–4 năm</b> trở lên, mùa thu khi cây bắt đầu lụi; bỏ rễ, gọt vỏ ngoài, phơi sấy khô; <b>cất sau 1 năm mới dùng</b>.',hh:'Tanin, antraglycosid',td:'Kích thích nhu động ruột, thanh nhiệt, giải độc, sát khuẩn.',cd:'Đầy bụng, ăn không tiêu, lỵ, táo bón; chảy máu cam, đau mắt đỏ, đau họng, đau do chấn thương.',lieu:'0,1–2 g',dd:'Thuốc sắc, thuốc bột',nd:'Miếng hoặc khối màu vàng nâu, chắc, mặt cắt có vân. Mùi đặc biệt, vị đắng hơi chát, nhai thấy sạn, nước bọt nhuộm vàng.'},
+{id:'to-moc',n:'Tô mộc',l:'Lignum Sappan',bp:'Gỗ thân, cành',ng:'<b>Gỗ</b> thân và cành của cây Tô mộc.',th:'Quanh năm, cây <b>trên 10 năm</b>; bỏ vỏ và phần lớn gỗ giác, lấy lõi, cưa khúc, chẻ nhỏ, phơi sấy khô.',hh:'Tanin, chất màu',td:'Sát khuẩn, tiêu viêm, lưu thông khí huyết.',cd:'Tiêu chảy, lỵ trực khuẩn, nhiễm khuẩn đường ruột; phụ nữ bế kinh, sản hậu; chấn thương ứ huyết, bụng trướng đau.',lieu:'3–9 g',dd:'Thuốc sắc, hoàn tán, cao lỏng',nd:'Thanh gỗ chẻ nhỏ màu <b>đỏ cam đến đỏ nâu</b>, cứng, nặng, thớ dọc. Ngâm nước nóng cho màu đỏ.'},
+{id:'dai-hoi',n:'Đại hồi',l:'Fructus Anisi stellati',bp:'Quả chín',ng:'Quả chín của cây Đại hồi.',th:'Mùa thu đông, khi quả chuyển từ lục sang vàng; <b>nhúng nước sôi</b> rồi phơi sấy khô.',hh:'Tinh dầu',td:'Giúp tiêu hoá, trừ lạnh, khai vị, chống co thắt.',cd:'Bụng đầy chướng, đau bụng do lạnh, ăn không tiêu, ngộ độc, nôn mửa, tiêu chảy.',lieu:'4–8 g',dd:'Thuốc sắc, thuốc bột',lt:1,nd:'Quả thường có <b>8 đại xếp hình sao</b>, khô màu nâu thẫm, mỗi đại một hạt nâu bóng.'},
+{id:'ngo-thu-du',n:'Ngô thù du',l:'Fructus Evodiae',bp:'Quả già',ng:'Quả già của cây Ngô thù du.',th:'Mùa thu, hái quả già, phơi sấy khô.',hh:'Tinh dầu',td:'Tán hàn, ôn trung, <b>làm ấm dạ dày</b>, giúp tiêu hoá, lợi tiểu, giảm đau, sát khuẩn.',cd:'Nôn oẹ khan, ăn không tiêu, đầy bụng, tiêu chảy, hành kinh đau bụng.',lieu:'1,5–4,5 g',dd:'Thuốc sắc, hoàn tán',nd:'Quả rất nhỏ (vài mm), hình cầu dẹt, vàng lục sẫm đến nâu, đỉnh có <b>khe nứt hình sao 5 cánh</b>. Mùi thơm nồng, vị cay đắng.'},
+{id:'son-tra',n:'Sơn tra',l:'Fructus Mali',bp:'Quả',ng:'Quả của cây <b>Chua chát</b> và cây <b>Táo mèo</b>.',th:'Khi quả chín, phơi sấy khô.',hh:'Acid tartric, acid citric, vitamin C',td:'Kích thích tiêu hoá.',cd:'Ăn không tiêu, đầy bụng; phụ nữ sản hậu ứ huyết, đau bụng.',lieu:'8–12 g',dd:'Thuốc sắc, bột, viên',nd:'Phiến quả cắt ngang, tròn, nhăn nheo, vỏ nâu, thịt vàng nâu. Vị <b>chua</b>, hơi chát.'},
+{id:'thao-qua',n:'Thảo quả',l:'Fructus Amomi Tsao-ko',bp:'Quả',ng:'Quả của cây Thảo quả.',th:'Mùa thu đông, hái quả, phơi sấy khô.',hh:'Tinh dầu',td:'Bổ tỳ vị, kích thích tiêu hoá, trừ lạnh, <b>tiêu đờm</b>.',cd:'Bụng đầy trướng, ăn không tiêu, nôn mửa, <b>sốt rét</b>, ho, tiêu chảy.',lieu:'4–8 g',dd:'Thuốc sắc',lt:1,nd:'Quả hình trứng, cuống ngắn, đỏ sẫm; bên trong nhiều hạt có cạnh, mùi thơm.'},
+{id:'than-khuc',n:'Thần khúc',l:'Massa medicata fermentata',bp:'Chế phẩm lên men',nb:'<b>Chế</b> từ các vị thuốc khác nhau phối hợp với bột mỳ hay bột gạo, trộn đều, <b>ủ kín cho lên mốc vàng</b>, phơi sấy khô, đóng bánh hoặc nắm thành thỏi.',ng:'<b>Chế</b> từ nhiều vị thuốc phối hợp với bột mỳ hay bột gạo.',th:'Trộn đều, <b>ủ kín cho lên mốc vàng</b>, phơi sấy khô, đóng bánh hoặc nắm thành thỏi.',hh:'Tinh dầu',td:'Tiêu thực, hành khí, dưỡng tỳ, kiện vị.',cd:'Cảm mạo, ăn không tiêu, nôn mửa, đi lỏng, kiết lỵ, cam tích.',lieu:'4–12 g',dd:'Thuốc sắc, thuốc bột, thuốc viên',nd:'Bánh hoặc thỏi màu vàng nâu, mặt thô, dễ vỡ vụn, mùi thơm lên men.'},
+{id:'tho-hoang-lien',n:'Thổ hoàng liên',l:'Rhizoma Thalictri',bp:'Thân rễ',ng:'Thân rễ của cây Thổ hoàng liên.',th:'Mùa thu đông khi cây khô lụi, đào thân rễ, dội nước cho sạch đất, phơi sấy khô.',hh:'Alcaloid (berberin)',td:'Kháng khuẩn, tiêu viêm, thanh nhiệt.',cd:'Viêm ruột, lỵ trực khuẩn, viêm họng, viêm gan, đau mắt.',lieu:'4–12 g',dd:'Thuốc sắc, bột, viên',nd:'Thân rễ nhỏ, nhiều mấu, mang nhiều rễ con; mặt bẻ màu vàng. Vị rất đắng.'},
+{id:'hoang-dang',n:'Hoàng đằng',l:'Caulis et radix Fibraureae',bp:'Thân và rễ',ng:'Thân và rễ của cây Hoàng đằng.',th:'Quanh năm, cắt đoạn ngắn, phơi sấy khô.',hh:'Alcaloid',td:'Kháng sinh.',cd:'Kiết lỵ, đau mắt, viêm ruột, viêm bàng quang, mụn nhọt, mẩn ngứa.',lieu:'6–12 g',dd:'Thuốc sắc, viên',nd:'Đoạn hình trụ, cứng; mặt cắt <b>vàng, có tia hình nan hoa bánh xe</b>. Vị đắng.'},
+{id:'hoang-ba',n:'Hoàng bá',l:'Cortex Phellodendri',bp:'Vỏ thân, vỏ cành',ng:'<b>Vỏ</b> thân, vỏ cành của cây Hoàng bá.',th:'Mùa hạ, bóc vỏ, cạo sạch lớp vỏ thô bên ngoài, phơi sấy khô.',hh:'Alcaloid',td:'Kháng khuẩn mạnh, thanh nhiệt, giải độc.',cd:'Nhiễm trùng (tả, lỵ, viêm ruột, viêm họng, viêm âm đạo), đau mắt đỏ, đại tiện ra máu.',lieu:'6–12 g',dd:'Thuốc sắc, bột',nd:'<b>Mảnh vỏ</b> dẹt, mặt trong vàng, vết bẻ có xơ sợi tách lớp. Vị rất đắng, nhai hơi nhớt.'}
+];
+const V3=[
+{id:'ca-doc-duoc',n:'Cà độc dược',l:'Folium, Flos Daturae',bp:'Lá, hoa',ng:'Lá, hoa của cây Cà độc dược (<i>Datura metel</i> L.), họ Cà (Solanaceae).',th:'Cây mọc hoang khắp nơi trong nước ta. Giáo trình lý thuyết: hái lá lúc cây <b>sắp ra hoa</b>, phơi hay sấy khô.',hh:'Alcaloid (scopolamin, hyoscyamin, atropin)',td:'Chữa ho hen; chống co thắt trong bệnh loét dạ dày và ruột; chữa các cơn đau; chống say sóng.',cd:'',lieu:'Bột lá, cao lỏng 1/1: 0,1 g × 3 lần; cồn 1/10: 0,5 g × 4 lần; cuốn hút chữa hen: 1–1,5 g',dd:'Cao, bột, cồn để uống; hoa, lá thái nhỏ phơi khô cuốn hút',kk:'Thuốc độc bảng A. Không tự ý dùng, không tự tăng liều.',lt:1,nd:'Lá hình trứng dài, <b>gốc lá lệch</b>, ngọn nhọn, mép lượn sóng hoặc hơi xẻ 3–4 răng cưa. Hoa to hình phễu, trắng hoặc tím.'},
+{id:'bach-bo',n:'Bách bộ',l:'Radix Stemonae',bp:'Rễ củ',ng:'Rễ củ của cây Bách bộ.',th:'Mùa thu đông, đào rễ củ, bỏ đất cát và rễ con, <b>đồ qua hơi nước</b>, phơi sấy khô.',hh:'Alcaloid',td:'Nhuận phổi, tiêu đờm, <b>sát trùng</b>.',cd:'Ho mới hay ho lâu ngày, <b>ho gà</b>.',lieu:'6–20 g',dd:'Thuốc sắc, bột, cao lỏng, dùng ngoài',nd:'Rễ củ dài, hai đầu thuôn, vàng nhạt đến nâu nhạt, có <b>nhiều rãnh dọc sâu</b>. Hơi dẻo, vị ngọt sau rất đắng.'},
+{id:'cam-thao',n:'Cam thảo',l:'Radix Glycyrrhizae',bp:'Rễ',ng:'Rễ của cây Cam thảo.',th:'Mùa thu đông, rửa sạch, <b>xếp đống để lên men</b> cho rễ có màu vàng sẫm, phơi sấy khô.',hh:'Saponin',td:'Trừ ho, thông đờm, chống viêm, <b>làm lành vết loét dạ dày</b>.',cd:'Đau dạ dày, ho, làm thuốc bổ.',lieu:'10–14 g',dd:'Thuốc sắc, bột',kk:'Dùng lâu dễ gây phù, nên nghỉ vài ngày (giáo trình lý thuyết).',nd:'Rễ hình trụ, vỏ nâu đỏ có nếp nhăn dọc, mặt cắt <b>vàng</b>, nhiều xơ, có tia như nan hoa. Vị <b>rất ngọt</b>.'},
+{id:'thien-mon',n:'Thiên môn',l:'Radix Asparagi',bp:'Rễ củ',ng:'Rễ củ của cây Thiên môn.',th:'Mùa thu đông, cây <b>trên 2 năm</b>; bỏ cổ rễ và rễ con, <b>đồ chín, bóc bỏ vỏ</b> và đuôi củ, phơi sấy khô.',hh:'Đường, acid amin, chất nhầy',td:'Bổ âm, nhuận phổi, <b>nhuận tràng</b>, lợi tiểu.',cd:'Ho khan, ho gà, họng khô, miệng khát, <b>táo bón</b>.',lieu:'6–12 g',dd:'Thuốc sắc, bột, cao thuốc',nd:'Củ hình thoi, <b>to và dài hơn Mạch môn</b>, vàng nhạt, <b>hơi trong</b>, mềm dính. Vị ngọt hơi đắng.'},
+{id:'mach-mon',n:'Mạch môn',l:'Radix Ophiopogonis',bp:'Rễ củ',ng:'Rễ củ của cây Mạch môn.',th:'Mùa thu đông, cây <b>trên 2 năm</b>, bỏ rễ nhỏ ở hai đầu, phơi sấy khô; <b>khi dùng bỏ lõi</b>.',hh:'Đường, chất nhầy, chất dính, saponin',td:'Hạ sốt, trừ ho, thông đờm, bổ phổi, <b>giảm đường huyết</b>, chống viêm.',cd:'Người yếu mệt và ho, ho khan, <b>ho ra máu</b>, viêm phổi.',lieu:'6–20 g',dd:'Thuốc sắc',lt:1,nd:'Củ hình thoi <b>nhỏ</b>, dài 2–7 cm, rộng 0,2–0,8 cm. Vị ngọt hơi đắng.'},
+{id:'ban-ha',n:'Bán hạ',l:'Rhizoma Pinelliae',bp:'Thân rễ đã chế',ng:'<b>Thân rễ đã chế biến</b> của cây Bán hạ.',th:'Mùa thu đông, đào thân rễ, rửa sạch, phơi sấy khô.',hh:'Alcaloid, chất béo, tinh bột, chất nhầy',td:'Giảm đau, <b>chống nôn</b>, chữa ho, tiêu đờm.',cd:'Rối loạn tiêu hoá, nôn mửa, chóng mặt, mất ngủ, ho do viêm cuống phổi, tăng nhãn áp.',lieu:'3–10 g',dd:'Thuốc sắc',kk:'Không dùng Bán hạ sống. Phụ nữ có thai không dùng.',nd:'Củ nhỏ gần <b>hình cầu</b>, trắng ngà hoặc vàng nhạt, đỉnh lõm, quanh có nhiều chấm nhỏ; chắc, nhiều bột. <b>Không nếm củ sống</b>: gây ngứa rát miệng, họng.'},
+{id:'bach-hop',n:'Bách hợp',l:'Bulbus Lilii',bp:'Vảy thân hành',ng:'<b>Vảy của thân hành</b> cây Bách hợp.',th:'Mùa thu đông, sau khi hoa nở và cây khô héo; tách rời từng tép, <b>đồ hay nhúng nước sôi</b> cho vừa chín, phơi sấy khô.',hh:'Colchicein, protein, tinh bột',td:'Bổ phổi, định tâm, <b>an thần</b>, thanh nhiệt, lợi đại tiểu tiện.',cd:'<b>Ho lao</b>, nôn ra máu, hư phiền, hồi hộp, phù thũng, táo bón.',lieu:'6–12 g',dd:'Thuốc sắc',nd:'<b>Phiến vảy</b> thuôn, giữa dày mép mỏng, hơi cong vào trong, trắng ngà đến vàng nhạt, có gân dọc; cứng, giòn.'},
+{id:'cat-canh',n:'Cát cánh',l:'Radix Platycodi grandiflori',bp:'Rễ',ng:'Rễ của cây Cát cánh.',th:'Mùa thu đông, cây <b>3–4 năm tuổi</b>, rửa sạch, phơi sấy khô.',hh:'Saponin',td:'Thông đờm, trừ ho, giảm glucose huyết, chống viêm, giãn mạch, hạ huyết áp, giảm đau, hạ sốt, chống dị ứng.',cd:'Ho nhiều đờm, tức ngực, <b>họng đau, khàn tiếng</b>, mụn nhọt.',lieu:'4–10 g',dd:'Thuốc sắc',lt:1,nd:'Rễ hình trụ, dưới thon nhỏ, dài 15–20 cm, đường kính 1–2 cm, ít nhánh, <b>trắng ngà</b>, có vết nhăn ngang dọc. Vị hơi ngọt, sau đắng.'},
+{id:'tran-bi',n:'Trần bì',l:'Pericarpium Citri reticulatae perenne',bp:'Vỏ quả chín',ng:'<b>Vỏ quả chín</b> của cây Quýt.',th:'Khi quả chín, bóc vỏ, thái nhỏ, phơi sấy khô.',hh:'Tinh dầu',td:'Điều hoà khí huyết, tiêu đờm, <b>kiện tỳ</b>.',cd:'Ho có đờm, <b>đầy bụng, kém ăn</b>, nôn mửa, tiêu chảy.',lieu:'3–10 g',dd:'Thuốc sắc',nd:'Mảnh vỏ quăn, mặt ngoài vàng nâu có <b>nhiều chấm nhỏ</b> (túi tinh dầu), mặt trong trắng ngà, giòn. <b>Thơm mùi quýt</b>, vị đắng hơi cay.'},
+{id:'bach-gioi-tu',n:'Bạch giới tử',l:'Semen Sinapis albae',bp:'Hạt',ng:'<b>Hạt</b> của cây Cải trắng.',th:'Khi quả chín, đập lấy hạt, phơi sấy khô.',hh:'Glycosid, alcaloid, dầu béo',td:'<b>Làm ấm phổi</b>, tiêu và long đờm, giảm đau, lợi tiểu.',cd:'Ho nhiều đờm, hen suyễn, tức ngực, chân tay và khớp đau nhức, phù thũng.',lieu:'3–9 g',dd:'Thuốc sắc, hoàn tán',nd:'Hạt <b>rất nhỏ, hình cầu</b>, trắng xám đến vàng nhạt. Nhai thấy cay hăng như mù tạt.'},
+{id:'vien-chi',n:'Viễn chí',l:'Radix Polygalae',bp:'Rễ',ng:'Rễ của cây Viễn chí.',th:'Mùa thu đông, đào rễ, rửa sạch, phơi sấy khô.',hh:'Saponosid, chất béo, chất nhựa',td:'Thông đờm, <b>an thần</b>, giảm huyết áp, <b>thúc đẻ</b>.',cd:'Hồi hộp, <b>hay quên</b>, suy nhược, viêm cuống phổi, ho nhiều đờm.',lieu:'2–6 g',dd:'Thuốc sắc',lt:1,nd:'Rễ hình trụ hơi cong queo, dài 10–15 cm, đường kính 0,3–0,8 cm, xám nâu nhạt, nhăn ngang và dọc; <b>vỏ dày dễ tách khỏi lõi gỗ</b>. Vị đắng nồng.'},
+{id:'tang-bach-bi',n:'Tang bạch bì',l:'Cortex Mori albae radicis',bp:'Vỏ rễ',ng:'<b>Vỏ rễ</b> của cây Dâu tằm.',th:'Đào rễ, phơi, bóc vỏ rễ, cạo sạch lớp vỏ thô bên ngoài, phơi sấy khô.',hh:'Đường, acid hữu cơ, tanin, pectin',td:'Nhuận phổi, giúp <b>tiêu thoát nước</b>.',cd:'Ho hen, thổ huyết, <b>thuỷ thũng</b>, đầy bụng, tiểu tiện ít.',lieu:'6–12 g',dd:'Thuốc sắc',nd:'Mảnh vỏ dẹt hoặc cuộn, trắng ngà đến vàng nhạt, <b>dai, nhiều xơ sợi</b>, khó bẻ ngang nhưng dễ xé dọc.'}
+];
 /* N = trong nước, B = nước ngoài, X = B-N (cả hai): theo Danh mục vị thuốc, Thông tư 05/2015/TT-BYT */
 const NB={
 'ma-de':['N',246,'Cây quen thuộc trong nước. Đừng lẫn với <b>hạt</b> Mã đề (Xa tiền tử): vị đó danh mục ghi B-N.'],
@@ -119,7 +160,30 @@ const NB={
 'rau-ngo':['N',251,'Lấy từ bắp ngô trồng trong nước.'],
 'ty-giai':['X',256,'Có cả nguồn trong nước và nguồn từ nước ngoài.'],
 'thong-thao':['B',253,'Danh mục chỉ ghi B, không ghi B-N như Trạch tả và Tỳ giải.'],
-'coi-xay':['N',103,'Cây quen thuộc trong nước.']};
+'coi-xay':['N',103,'Cây quen thuộc trong nước.'],
+'thao-quyet-minh':['N',187,'Hạt của cây mọc trong nước.'],
+'dai-hoang':['B',262,'Danh mục chỉ ghi nguồn từ nước ngoài.'],
+'to-moc':['N',225,'Gỗ của cây trong nước.'],
+'dai-hoi':['N',60,'Nước ta trồng nhiều, nổi tiếng ở Lạng Sơn.'],
+'ngo-thu-du':['X',63,'Có cả nguồn trong nước và nguồn từ nước ngoài.'],
+'son-tra':['X',278,'Vị trong nước lấy từ cây <b>Chua chát</b> và <b>Táo mèo</b>. Danh mục ghi có thêm nguồn từ nước ngoài.'],
+'thao-qua':['N',64,'Đừng lẫn với Thảo quyết minh: vị đó là hạt, nhưng cũng ghi N.'],
+'than-khuc':['X',274,'Là chế phẩm lên men, không phải một cây thuốc. Danh mục ghi tên <b>Lục thần khúc</b>.'],
+'tho-hoang-lien':['X',128,'Đừng lẫn với <b>Hoàng liên</b>: vị đó danh mục ghi B.'],
+'hoang-dang':['B',117,'Dễ nhầm: cây này có mọc ở nước ta nhưng danh mục vẫn ghi B. Nên hỏi lại giảng viên.'],
+'hoang-ba':['B',114,'Đừng lẫn với <b>Hoàng bá nam</b> (Núc nác): vị đó danh mục ghi N.'],
+'ca-doc-duoc':['N',155,'Giáo trình ghi cây mọc hoang khắp nơi trong nước ta.'],
+'bach-bo':['N',151,'Dễ nhầm với <b>Bách hợp</b>: Bách bộ là nam, Bách hợp là bắc.'],
+'cam-thao':['B',329,'Danh mục chỉ ghi nguồn từ nước ngoài.'],
+'thien-mon':['N',311,'Danh mục ghi tên <b>Thiên môn đông</b>. Khác Mạch môn: vị đó ghi B-N.'],
+'mach-mon':['X',305,'Có cả nguồn trong nước và nguồn từ nước ngoài.'],
+'ban-ha':['B',140,'Giáo trình ghi <i>Rhizoma Pinelliae</i> nên đây là <b>Bán hạ bắc</b>. Bán hạ nam (Củ chóc) là cây khác, danh mục ghi N.'],
+'bach-hop':['B',152,'Dễ nhầm với <b>Bách bộ</b>: Bách hợp là bắc, Bách bộ là nam.'],
+'cat-canh':['B',156,'Danh mục chỉ ghi nguồn từ nước ngoài.'],
+'tran-bi':['N',208,'Vỏ quả Quýt trồng trong nước.'],
+'bach-gioi-tu':['N',138,'Hạt của cây Cải trắng.'],
+'vien-chi':['B',189,'Danh mục chỉ ghi nguồn từ nước ngoài.'],
+'tang-bach-bi':['N',162,'Vỏ rễ của cây Dâu tằm, cây quen thuộc trong nước.']};
 /* Đặc điểm theo Dược điển Việt Nam V: md mô tả, da độ ẩm tối đa, lk liều khi khác giáo trình, kk kiêng kỵ, gc ghi chú, u trang nguồn */
 const DD={
 'ma-de':{md:'Lá nhàu nát, hình <b>cái thìa</b>, đỉnh tù, dài 7–10 cm, rộng 5–7 cm. Mặt trên lục sẫm, mặt dưới lục nhạt; phiến dày, nhẵn, mép nguyên. Có <b>3–5 gân hình cung</b>, nổi rõ ở mặt dưới. Cuống 5–10 cm, loe rộng ở gốc.',da:'13,0',lk:'16–20 g',kk:'Có thai phải thận trọng. Người già thận yếu, đi tiểu nhiều về đêm không nên dùng.',gc:'Dược điển viết chuyên luận riêng cho <b>lá</b>, còn giáo trình dùng toàn cây trừ gốc rễ.',u:'ma-de-la'},
@@ -130,31 +194,44 @@ const DD={
 'ty-giai':{md:'Phiến <b>cắt vát</b>, không đều, dày 2–5 mm. Mặt ngoài nâu vàng đến nâu, còn rễ nhỏ. Mặt cắt trắng xám đến nâu xám, có <b>đốm bó mạch</b>. Chất xốp, mùi nhẹ, vị hơi đắng.',da:'12,0',lk:'9–15 g',kk:'Âm hư hoả vượng, đau lưng do thận hư không dùng.',u:'ty-giai-than-re'},
 'thong-thao':{md:'Hình trụ, dài 20–40 cm, đường kính 1–2,5 cm. Trắng hoặc vàng nhạt, có rãnh dọc nông. <b>Nhẹ, mềm, xốp, dễ bẻ</b>. Mặt bẻ phẳng, trắng bạc, sáng bóng, <b>ở giữa rỗng</b>. Không mùi, vị nhạt.',da:'13,0',kk:'Có thai không được dùng. Khí hư không có nhiệt không dùng.',u:'thong-thao-loi-than'},
 'coi-xay':{md:'Gồm đoạn thân, cành, lá, hoa, quả, <b>tất cả đều có lông</b>. Vỏ thân nhăn dạng lưới. Lá khô nhàu nát, hình tim, đầu nhọn, 5–10 cm. Hoa vàng, mọc đơn độc ở nách lá. Quả hình cầu, <b>khoảng 20 phân quả</b>.',da:'13,0',lk:'8–12 g',u:'coi-xay'}};
+/* mỗi bài một bộ thẻ, chọn bằng ?bai=1, 2, 3 */
+const BAI={
+1:{v:V1,sub:'8 vị lợi tiểu, nhuận gan, lợi mật',tr:'4–6',sp:'<li><b>An thần, kiện tỳ</b>: Phục linh (là nấm).</li><li><b>Thông mật</b>, viêm túi mật: Râu ngô.</li><li><b>Lợi sữa</b>: Thông thảo (có thai không dùng). Trạch tả cũng dùng cho phụ nữ ít sữa.</li><li><b>Nước tiểu đục</b>, phong thấp: Tỳ giải.</li><li><b>Mát huyết, cầm máu</b>: Bạch mao căn.</li><li><b>Giãn phế quản</b>, chữa ho: Mã đề.</li><li><b>Lá, hạt, rễ dùng khác nhau</b>: Cối xay.</li>'},
+2:{v:V2,sub:'11 vị tác dụng trên tiêu hoá',tr:'10–19',sp:'<li><b>Nhuận tràng, sáng mắt</b>: Thảo quyết minh (sống chữa táo bón, sao vàng chữa mất ngủ, cao huyết áp).</li><li><b>Cất sau 1 năm mới dùng</b>: Đại hoàng.</li><li><b>Lấy gỗ</b>: Tô mộc. <b>Lấy vỏ</b>: Hoàng bá.</li><li><b>Làm ấm dạ dày</b>, chữa nôn oẹ khan: Ngô thù du.</li><li><b>Nhúng nước sôi</b> trước khi phơi sấy: Đại hồi.</li><li><b>Sốt rét, tiêu đờm</b>: Thảo quả.</li><li><b>Ủ lên mốc vàng</b>: Thần khúc.</li><li><b>Chứa alcaloid, kháng khuẩn</b>: Thổ hoàng liên, Hoàng đằng, Hoàng bá.</li>'},
+3:{v:V3,sub:'12 vị chữa ho, hen',tr:'20–27',sp:'<li><b>Thuốc độc bảng A</b>: Cà độc dược.</li><li><b>Ho gà, sát trùng</b>: Bách bộ.</li><li><b>Lành vết loét dạ dày</b>, vị rất ngọt: Cam thảo.</li><li><b>Táo bón, nhuận tràng</b>: Thiên môn. <b>Giảm đường huyết</b>, khi dùng bỏ lõi: Mạch môn.</li><li><b>Chống nôn</b>: Bán hạ (không dùng sống, có thai không dùng).</li><li><b>An thần</b>: Bách hợp (ho lao), Viễn chí (hay quên).</li><li><b>Họng đau, khàn tiếng</b>: Cát cánh.</li><li><b>Kiện tỳ</b>, kém ăn: Trần bì.</li><li><b>Làm ấm phổi</b>: Bạch giới tử.</li><li><b>Thuỷ thũng, tiểu ít</b>: Tang bạch bì.</li>'}};
+let B=0,L=null,V=[];/* bài đang mở; 0 = chưa mở bài nào */
 const TEN={N:'Thuốc nam',B:'Thuốc bắc',X:'Cả nam và bắc'},KY={N:'N',B:'B',X:'B-N'};
-V1.forEach(v=>{const x=NB[v.img];v.k=x[0];v.stt=x[1];v.why=x[2]});
-const $=s=>document.querySelector(s),st={get(k){try{return JSON.parse(localStorage.getItem('dl-vt1-'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('dl-vt1-'+k,JSON.stringify(v))}catch(e){}}};
+Object.values(BAI).forEach(b=>b.v.forEach(v=>{v.id=v.id||v.img;if(b===BAI[2])v.img=v.id;const x=NB[v.id];v.k=x[0];v.stt=x[1];v.why=x[2]}));
+const $=s=>document.querySelector(s),st={get(k){try{return JSON.parse(localStorage.getItem('dl-vt'+B+'-'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('dl-vt'+B+'-'+k,JSON.stringify(v))}catch(e){}}};
 const badge=k=>`<span class="nb ${k}">${TEN[k]}</span>`;
-const img=(v,lazy)=>`<div class="pic"><img src="../hinh/vi-${v.img}.webp" width="1360" height="1200"${lazy?' loading="lazy"':''} alt="Hình vẽ minh hoạ vị ${v.n}, khung cam là bộ phận dùng"></div>`;
-const why=v=>`<div class="why ${v.k}"><strong>${TEN[v.k]}</strong>${v.why}<br><span class="src">Danh mục Bộ Y tế ghi “${KY[v.k]}” (số ${v.stt}).</span></div>`;
+/* ảnh chụp mẫu thật: ../hinh/anh-<id>.webp, [rộng, cao]; GC: ghi chú dưới ảnh */
+const ANH={'thong-thao':[1100,921],'bach-mao-can':[1100,1062],'ty-giai':[1100,938],'coi-xay':[1100,904],'ma-de':[1100,938],'phuc-linh':[1100,979],'rau-ngo':[1100,915],
+'hoang-ba':[1100,1008],'tho-hoang-lien':[1100,1034],'hoang-dang':[1100,1000],'to-moc':[1100,1001],'son-tra':[1100,939],'dai-hoang':[1100,1036],'thao-quyet-minh':[1100,1003],'than-khuc':[995,1100],'dai-hoi':[1070,1100],'thao-qua':[1100,1022],'ngo-thu-du':[1003,1100]};
+const GC={'tho-hoang-lien':'Nhãn trên đĩa ghi “Hoàng liên”, giáo trình Bài 2 ghi Thổ hoàng liên. Nên hỏi lại giảng viên.'};
+const anh=(v,lazy)=>`<img src="../hinh/anh-${v.id}.webp" width="${ANH[v.id][0]}" height="${ANH[v.id][1]}"${lazy?' loading="lazy"':''} alt="Ảnh chụp mẫu ${v.n}">`,gc=v=>GC[v.id]?`<p class="hint">${GC[v.id]}</p>`:'';
+/* ảnh thật luôn để trống, không đè gì lên; hình vẽ bộ phận dùng (nut) là ô nhỏ nằm ngoài ảnh, chạm để phóng to; chưa có ảnh thật thì hiện hình vẽ to */
+const ve=(v,lazy)=>`<img src="../hinh/vi-${v.img}.webp" width="1360" height="1200"${lazy?' loading="lazy"':''} alt="Hình vẽ minh hoạ vị ${v.n}, khung cam là bộ phận dùng: ${v.bp}">`;
+const nut=(v,lazy)=>ANH[v.id]&&v.img?`<button type="button" class="ins" aria-expanded="false" aria-label="Phóng to hình vẽ bộ phận dùng">${ve(v,lazy)}</button>`:'';
+const img=(v,lazy)=>ANH[v.id]?`<div class="pic real">${anh(v,lazy)}</div>${gc(v)}`:v.img?`<div class="pic">${ve(v,lazy)}</div>`:'';
+const why=v=>`<p class="src">Danh mục Bộ Y tế ghi “${KY[v.k]}” (số ${v.stt}). ${v.why}</p>`;
 const dd=d=>`<div class="nd"><strong>Đặc điểm theo Dược điển Việt Nam V</strong><p>${d.md}</p><p><b>Độ ẩm:</b> không quá ${d.da}%</p>${d.lk?`<p><b>Liều mỗi ngày:</b> ${d.lk} (khác giáo trình)</p>`:''}${d.kk?`<p><b>Kiêng kỵ:</b> ${d.kk}</p>`:''}${d.gc?`<p>${d.gc}</p>`:''}</div>`;
-const info=v=>`<p class="gt">Theo Giáo trình thực hành</p><dl><dt>Nguồn gốc</dt><dd>${v.ng}</dd>${v.th?`<dt>Thu hái, chế biến</dt><dd>${v.th}</dd>`:''}<dt>Thành phần hoá học</dt><dd>${v.hh}</dd><dt>${v.cd?'Tác dụng':'Tác dụng, công dụng'}</dt><dd>${v.td}</dd>${v.cd?`<dt>Công dụng</dt><dd>${v.cd}</dd>`:''}<dt>Liều dùng mỗi ngày</dt><dd><b>${v.lieu}</b></dd><dt>Dạng dùng</dt><dd>${v.dd}</dd></dl>${v.kk?`<p class="kk">⛔ ${v.kk}</p>`:''}${dd(DD[v.img])}`;
+const info=v=>`<p class="gt">Theo Giáo trình thực hành</p><dl><dt>Nguồn gốc</dt><dd>${v.ng}</dd>${v.th?`<dt>Thu hái, chế biến</dt><dd>${v.th}</dd>`:''}<dt>Thành phần hoá học</dt><dd>${v.hh}</dd><dt>${v.cd?'Tác dụng':'Tác dụng, công dụng'}</dt><dd>${v.td}</dd>${v.cd?`<dt>Công dụng</dt><dd>${v.cd}</dd>`:''}<dt>Liều dùng mỗi ngày</dt><dd><b>${v.lieu}</b></dd><dt>Dạng dùng</dt><dd>${v.dd}</dd></dl>${v.kk?`<p class="kk">⛔ ${v.kk}</p>`:''}${DD[v.id]?dd(DD[v.id]):`<div class="nd"><strong>Nhận dạng</strong><p>${v.nd}</p><p class="src">${v.lt?'Theo giáo trình lý thuyết':'Bổ sung ngoài giáo trình'}</p></div>`}`;
 
-let fil='all',tabNow='the',D={d:[],i:0,s:0,no:{}},dir=0;
-const pool=()=>V1.filter(v=>fil==='all'||v.k===fil),known=()=>st.get('known')||{},by=k=>V1.find(v=>v.img===k);
+let tabNow='the',D={d:[],i:0,s:0,no:{}},dir=0;
+const pool=()=>V,known=()=>st.get('known')||{},by=k=>V.find(v=>v.id===k);
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function deck(list){D={d:list.map(v=>v.img),i:0,s:0,no:{}}}
-function chips(){$('#chips').innerHTML=[['all','Tất cả'],['N','Nam'],['B','Bắc'],['X','Cả hai']].map(c=>`<button type="button" data-f="${c[0]}" aria-pressed="${fil===c[0]}">${c[1]} (${c[0]==='all'?V1.length:V1.filter(v=>v.k===c[0]).length})</button>`).join('')}
+function deck(list){D={d:list.map(v=>v.id),i:0,s:0,no:{}}}
 function card(){
- const k=known(),all=pool(),nk=all.filter(v=>k[v.img]).length,n=D.d.length;
+ const k=known(),all=pool(),nk=all.filter(v=>k[v.id]).length,n=D.d.length;
  let h=`<div class="fc"><div class="fcst"><span><b>${nk}</b> / ${all.length} vị đã nhớ</span><span>${n?`Thẻ ${Math.min(D.i+1,n)} / ${n}`:''}</span></div><div class="prog"><i style="width:${nk*100/all.length}%"></i></div>`;
  if(D.i>=n){const left=all.length-nk;
   h+=`<div class="end"><h2>Hết lượt thẻ</h2><p>${left?`Còn ${left} vị chưa nhớ.`:'Bạn đã nhớ hết các vị này.'}</p><div class="row"><button type="button" class="pri" data-a="again">Học lại từ đầu</button>${left?`<button type="button" data-a="miss">Ôn ${left} vị chưa nhớ</button>`:''}</div></div>`;
- }else{const v=by(D.d[D.i]),hd=`<div class="top"><div><h2>${v.n}</h2><div class="la" lang="la">${v.l}</div></div></div>`,an=dir>0?' sl':dir<0?' sr':'';
+ }else{const v=by(D.d[D.i]),hd=nut(v)?`<div class="top t2"><div><h2>${v.n}</h2><div class="la" lang="la">${v.l}</div>${badge(v.k)}<div class="bpt">Dùng: <b>${v.bp.charAt(0).toLowerCase()+v.bp.slice(1)}</b></div></div>${nut(v)}</div>`:`<div class="top"><div><h2>${v.n}</h2><div class="la" lang="la">${v.l}</div></div>${badge(v.k)}</div>`,an=dir>0?' sl':dir<0?' sr':'';
   h+=D.s?`<div class="fcard b${an}" data-a="flip" tabindex="0" role="button" aria-label="Lật lại thẻ ${v.n}">${hd}<div class="two">${img(v)}<div>${why(v)}${info(v)}</div></div></div><div class="row"><button type="button" class="no" data-a="no">Chưa nhớ</button><button type="button" class="yes" data-a="yes">Đã nhớ</button></div>`
-   :`<div class="fcard${an}" data-a="flip" tabindex="0" role="button" aria-label="Lật thẻ ${v.n}">${hd}${img(v)}<p class="ask">Thuốc nam hay thuốc bắc? Bộ phận dùng, thành phần, tác dụng, liều?</p><p class="hint">Bấm vào thẻ để lật, vuốt trái hoặc phải để chuyển thẻ</p></div><div class="row"><button type="button" class="pri" data-a="flip">Lật thẻ</button></div>`;
+   :`<div class="fcard${an}" data-a="flip" tabindex="0" role="button" aria-label="Lật thẻ ${v.n}">${hd}${img(v)}<p class="ask">Bộ phận dùng, thành phần, tác dụng, liều?</p><p class="hint">Bấm vào thẻ để lật, vuốt trái hoặc phải để chuyển thẻ</p></div><div class="row"><button type="button" class="pri" data-a="flip">Lật thẻ</button></div>`;
   h+=`<div class="row sm"><button type="button" data-a="prev"${D.i?'':' disabled'}>← Thẻ trước</button><button type="button" data-a="next">Thẻ sau →</button></div>`;}
  h+=`<div class="row sm"><select id="jump" aria-label="Đến vị thuốc"><option value="">Đến vị…</option>${D.d.map((x,i)=>`<option value="${i}">${by(x).n}</option>`).join('')}</select><button type="button" data-a="shuf">Trộn thẻ</button><button type="button" data-a="reset">Xoá tiến độ</button></div></div>`;
- $('#p-the').innerHTML=h;dir=0;st.set('deck',{D,fil});
+ $('#p-the').innerHTML=h;dir=0;st.set('deck',{D});
 }
 function act(a,b){const k=known(),id=D.d[D.i];let mv=true;
  dir=/next|yes|no/.test(a)?1:a==='prev'?-1:0;
@@ -165,39 +242,57 @@ function act(a,b){const k=known(),id=D.d[D.i];let mv=true;
  else if(a==='no'){delete k[id];D.no[id]=1;D.i++;D.s=0}
  else if(a==='shuf')deck(shuf(pool()));
  else if(a==='again')deck(pool());
- else if(a==='miss')deck(pool().filter(v=>!k[v.img]));
+ else if(a==='miss')deck(pool().filter(v=>!k[v.id]));
  else if(a==='reset'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Bấm lần nữa để xoá';return}st.set('known',{});deck(pool());card();return}
  st.set('known',k);card();up();
 }
 /* sau khi lật hoặc đổi thẻ, đưa đầu thẻ về ngay dưới thanh tab nếu đang cuộn quá */
 function up(){const e=$('#p-the .fc'),y=$('.bar').offsetHeight;if(e&&e.getBoundingClientRect().top<y)scrollTo(0,scrollY+e.getBoundingClientRect().top-y-8)}
+/* chạm hình vẽ ở góc: phóng to, thu nhỏ; không lật thẻ */
+$('#p-lt').addEventListener('click',e=>{const b=e.target.closest('.ins');if(!b)return;e.stopPropagation();b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')},true);
 $('#p-the').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;if(b.classList.contains('fcard')&&String(getSelection()))return;act(b.dataset.a,b)});
 $('#p-the').addEventListener('change',e=>{if(e.target.id==='jump'&&e.target.value!==''){D.i=+e.target.value;D.s=0;card();up()}});
-document.addEventListener('keydown',e=>{if(tabNow!=='the'||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target,ar=/^Arrow(Left|Right)$/.test(e.key);
- if(/^(SELECT|INPUT|A)$/.test(t.tagName)||(t.tagName==='BUTTON'&&!ar))return;
+document.addEventListener('keydown',e=>{if(!B||tabNow!=='the'||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target,ar=/^Arrow(Left|Right)$/.test(e.key);
+ if(t.closest('.bh')||/^(SELECT|INPUT|A)$/.test(t.tagName)||(t.tagName==='BUTTON'&&!ar))return;
  const a=e.key==='ArrowRight'?'next':e.key==='ArrowLeft'?'prev':(e.key===' '||e.key==='Enter')?'flip':'';if(!a||D.i>=D.d.length&&a!=='prev')return;e.preventDefault();act(a)});
 {let x=0,y=0,ok=false;const p=$('#p-the');
  p.addEventListener('touchstart',e=>{ok=e.touches.length===1&&!!e.target.closest('.fcard,.end');if(ok){x=e.touches[0].clientX;y=e.touches[0].clientY}},{passive:true});
  p.addEventListener('touchend',e=>{if(!ok)return;ok=false;const c=e.changedTouches[0],dx=c.clientX-x,dy=c.clientY-y;if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5)return;if(dx<0&&D.i>=D.d.length||dx>0&&!D.i)return;act(dx<0?'next':'prev')},{passive:true})}
 
-function ds(){$('#p-ds').innerHTML=pool().map(v=>`<details class="v"><summary><span class="t"><b>${v.n}</b><span class="la" lang="la">${v.l}</span></span>${badge(v.k)}</summary><div class="in">${img(v,1)}<p class="hint">Khung cam là bộ phận dùng. Hình vẽ minh hoạ, không thay cho mẫu thật.</p>${why(v)}${info(v)}</div></details>`).join('')+
- `<h3>Bảng ôn nhanh</h3><p class="src">Các cột theo bảng “Nhận thức dược liệu” trong báo cáo Bài 1, thêm cột nam/bắc. Vuốt ngang để xem hết.</p><div class="tw"><table><tr><th>Tên</th><th>Nam/bắc</th><th>Nguồn gốc</th><th>TPHH</th><th>Tác dụng, công dụng</th><th>Cách dùng, liều dùng</th></tr>${pool().map(v=>`<tr><td><b>${v.n}</b></td><td>${badge(v.k)}</td><td>${v.ng}</td><td>${v.hh}</td><td>${v.cd?`<b>Tác dụng:</b> ${v.td}<br><b>Công dụng:</b> ${v.cd}`:v.td}</td><td>${v.dd}.<br><b>${v.lieu}/ngày</b>${v.kk?`<br>⛔ ${v.kk}`:''}</td></tr>`).join('')}</table></div>`}
-const grp=(k,m)=>`<div class="g ${k}"><h4>${TEN[k]}</h4><p><b>${V1.filter(v=>v.k===k).map(v=>v.n).join(', ')}</b></p><p class="m">${m}</p></div>`;
-$('#p-nb').innerHTML=grp('N','Danh mục ghi N: nuôi, trồng hoặc khai thác trong nước')+grp('B','Danh mục ghi B: nuôi, trồng, khai thác từ nước ngoài')+grp('X','Danh mục ghi B-N: có cả hai nguồn')+
-`<div class="tip"><b>Mẹo nhớ:</b> Nam có <b>Mã – Mao – Ngô – Cối</b>. Bắc có <b>Linh – Thông</b>. Cả hai là hai vị chữ T: <b>Trạch – Tỳ</b>.</div>
-<h3>Hiểu cho đúng</h3><ul><li><b>Thuốc nam</b> thường chỉ vị dùng cây cỏ trong nước. <b>Thuốc bắc</b> chỉ vị theo y học cổ truyền Trung Quốc, trước nay chủ yếu nhập từ đó.</li><li>Giáo trình thực hành <b>không ghi</b> từng vị là nam hay bắc. Cách chia ở đây dựa vào cột nguồn gốc trong danh mục của Bộ Y tế.</li><li>Ghi B không có nghĩa là nước ta hoàn toàn không có vị đó.</li><li>Trạch tả và Tỳ giải có cả hai nguồn. Nếu bài kiểm tra chỉ cho chọn một, hãy hỏi giảng viên.</li></ul>
-<h3>Điểm riêng của từng vị</h3><ul><li><b>An thần, kiện tỳ</b>: Phục linh (là nấm).</li><li><b>Thông mật</b>, viêm túi mật: Râu ngô.</li><li><b>Lợi sữa</b>: Thông thảo (có thai không dùng). Trạch tả cũng dùng cho phụ nữ ít sữa.</li><li><b>Nước tiểu đục</b>, phong thấp: Tỳ giải.</li><li><b>Mát huyết, cầm máu</b>: Bạch mao căn.</li><li><b>Giãn phế quản</b>, chữa ho: Mã đề.</li><li><b>Lá, hạt, rễ dùng khác nhau</b>: Cối xay.</li></ul>
-<p class="src">Nguồn: Giáo trình Thực hành Dược liệu, Bài 1 (trang 4–6). Đặc điểm, độ ẩm, kiêng kỵ: Dược điển Việt Nam V, đọc qua bản đăng ở duocdienvietnam.com: ${V1.map(v=>`<a href="https://duocdienvietnam.com/${DD[v.img].u}/">${v.n}</a>`).join(', ')}. Nam/bắc: <a href="https://vnras.com/danh-muc-thuoc-dong-y/">Danh mục vị thuốc y học cổ truyền, Thông tư 05/2015/TT-BYT</a>. Phục linh: <a href="https://vnras.com/duoc-lieu-phuc-linh-bach-phuc-linh-nhung-cay-thuoc-va-vi-thuoc-viet-nam-do-tat-loi">Những cây thuốc và vị thuốc Việt Nam, Đỗ Tất Lợi</a>.</p>`;
-function tab(t){tabNow=t;document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));['the','ds','nb'].forEach(x=>{$('#p-'+x).hidden=x!==t});$('#chips').hidden=t==='nb';$('#chips').style.display=t==='nb'?'none':''}
-const route=()=>{const t=location.hash.slice(1);tab(/^(ds|nb)$/.test(t)?t:'the');const y=$('.bar').offsetTop;if(scrollY>y)scrollTo(0,$('header').offsetHeight)};
-document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{history.replaceState(null,'','#'+b.dataset.t);route()});
+function ds(){$('#p-ds').innerHTML=pool().map(v=>`<details class="v"><summary><span class="t"><b>${v.n}</b><span class="la" lang="la">${v.l}</span></span>${badge(v.k)}</summary><div class="in">${img(v,1)}${nut(v)?`<div class="bpr">${nut(v,1)}<p class="hint">Bộ phận dùng: <b>${v.bp}</b> (khung cam). Hình vẽ minh hoạ, chạm để phóng to.</p></div>`:v.img?'<p class="hint">Khung cam là bộ phận dùng. Hình vẽ minh hoạ, không thay cho mẫu thật.</p>':''}${why(v)}${info(v)}</div></details>`).join('')+
+ `<h3>Bảng ôn nhanh</h3><p class="src">Các cột theo bảng “Nhận thức dược liệu” trong báo cáo Bài ${B}, thêm cột nam/bắc. Vuốt ngang để xem hết.</p><div class="tw"><table><tr><th>Tên</th><th>Nam/bắc</th><th>Nguồn gốc</th><th>TPHH</th><th>Tác dụng, công dụng</th><th>Cách dùng, liều dùng</th></tr>${pool().map(v=>`<tr><td><b>${v.n}</b></td><td>${badge(v.k)}</td><td>${v.ng}</td><td>${v.hh}</td><td>${v.cd?`<b>Tác dụng:</b> ${v.td}<br><b>Công dụng:</b> ${v.cd}`:v.td}</td><td>${v.dd}.<br><b>${v.lieu}${v.lieu.includes('×')?'':'/ngày'}</b>${v.kk?`<br>⛔ ${v.kk}`:''}</td></tr>`).join('')}</table></div><h3>Điểm riêng của từng vị</h3><ul>${L.sp}</ul><p class="src">Nguồn: Giáo trình Thực hành Dược liệu, Bài ${B} (trang ${L.tr}). ${B===1?`Đặc điểm, độ ẩm, kiêng kỵ: Dược điển Việt Nam V, đọc qua bản đăng ở duocdienvietnam.com: ${V.map(v=>`<a href="https://duocdienvietnam.com/${DD[v.img].u}/">${v.n}</a>`).join(', ')}.`:''} Giáo trình không ghi nam hay bắc, nhãn trên từng vị theo <a href="https://vnras.com/danh-muc-thuoc-dong-y/">Danh mục vị thuốc y học cổ truyền, Thông tư 05/2015/TT-BYT</a>.${B===1?` Phục linh: <a href="https://vnras.com/duoc-lieu-phuc-linh-bach-phuc-linh-nhung-cay-thuoc-va-vi-thuoc-viet-nam-do-tat-loi">Những cây thuốc và vị thuốc Việt Nam, Đỗ Tất Lợi</a>.`:''}</p>`}
+function tab(t){tabNow=t;const tt=t==='tt';document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-selected',(b.dataset.p==='tt')===tt));document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));['the','ds','tt'].forEach(x=>{$('#p-'+x).hidden=x!==t});$('#p-lt').hidden=tt}
+const route=()=>{const t=location.hash.slice(1);tab(/^(ds|tt)$/.test(t)?t:'the')};
+let ltNow='the';
+document.querySelectorAll('[data-t],[data-p]').forEach(b=>b.onclick=()=>{if(b.dataset.t)ltNow=b.dataset.t;history.replaceState(null,'','#'+(b.dataset.t||(b.dataset.p==='tt'?'tt':ltNow)));route()});
 addEventListener('hashchange',route);
-$('#chips').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;fil=b.dataset.f;chips();deck(pool());card();ds()};
 addEventListener('scroll',()=>{$('#top').hidden=scrollY<300},{passive:true});
 $('#top').onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-/* mở lại đúng thẻ đang học dở */
-const o=st.get('deck');if(o&&o.D&&Array.isArray(o.D.d)&&o.D.d.length&&o.D.d.every(by)&&o.D.i<o.D.d.length&&(o.fil==='all'||TEN[o.fil])){fil=o.fil;D=o.D;D.no=D.no||{}}else deck(pool());
-chips();card();ds();route();
+if(location.hash==='#ds')ltNow='ds';
+/* heading các bài: bấm bài nào thì vị thuốc của bài đó xổ ra ngay dưới heading, bấm lại để thu gọn */
+$('#bais').innerHTML=Object.keys(BAI).map(n=>`<div><button type="button" class="bh" data-b="${n}" aria-expanded="false" aria-controls="box"><span class="t"><b>Bài ${n}</b><span class="d">${BAI[n].sub}</span></span></button></div>`).join('');
+function mo(n){
+ B=BAI[n]?+n:0;$('#box').hidden=!B;
+ document.querySelectorAll('[data-b]').forEach(b=>b.setAttribute('aria-expanded',+b.dataset.b===B));
+ if(!B)return;
+ L=BAI[B];V=L.v;document.querySelector(`[data-b="${B}"]`).after($('#box'));
+ /* mở lại đúng thẻ đang học dở của bài */
+ const o=st.get('deck');if(o&&o.D&&Array.isArray(o.D.d)&&o.D.d.length&&o.D.d.every(by)&&o.D.i<o.D.d.length&&(!o.fil||o.fil==='all')){D=o.D;D.no=D.no||{}}else deck(pool());
+ card();ds();
+}
+$('#bais').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;mo(+b.dataset.b===B?0:b.dataset.b);history.replaceState(null,'',location.pathname+(B?'?bai='+B:'')+location.hash);
+ const y=b.getBoundingClientRect().top-$('.bar').offsetHeight-8;if(y<0||B&&y>innerHeight*.5)scrollTo(0,scrollY+y)});
+/* Nhận biết thực tế: thẻ lật cả bàn (t: ảnh chưa ghi tên, s: ảnh đáp án, hai ảnh cùng khung), dưới là ảnh từng vị theo bài */
+const BAN=[{ten:'17 vị thuốc trên bàn',sub:'Bài 1 và Bài 2',t:['ban-1-truoc',1140,1955],s:['ban-1-sau',1600,2744]}];
+const ban=(b,i)=>`<div class="ban" data-i="${i}"><div class="top"><div><h2>${b.ten}</h2><div class="src">${b.sub}</div></div><span class="nb X" data-mat>Câu hỏi</span></div><div class="khung" tabindex="0" role="button" aria-label="Lật thẻ ${b.ten}"><img class="mt" src="../hinh/${b.t[0]}.webp" width="${b.t[1]}" height="${b.t[2]}" alt="Ảnh bàn dược liệu chưa ghi tên"><img class="ms" src="../hinh/${b.s[0]}.webp" width="${b.s[1]}" height="${b.s[2]}" alt="Đáp án: tên và bộ phận dùng của từng vị"></div><p class="hint">Gọi tên từng vị và bộ phận dùng, rồi chạm vào ảnh để lật xem đáp án.</p><div class="row"><button type="button" class="pri" data-ban="lat">Xem đáp án</button><button type="button" data-ban="to" aria-pressed="false">Phóng to</button></div></div>`;
+$('#p-tt').innerHTML=BAN.map(ban).join('')+Object.keys(BAI).map(n=>{const a=BAI[n].v.filter(v=>ANH[v.id]);return `<h3>Bài ${n}</h3>`+(a.length?`<div class="gal">${a.map(v=>`<figure>${anh(v,1)}<figcaption>${v.n}${gc(v)}</figcaption></figure>`).join('')}</div>`:'<p class="src">Chưa có ảnh thực tế.</p>')}).join('');
+/* lật thẻ cả bàn; phóng to thì kéo để xem, lật vẫn giữ đúng chỗ đang xem */
+function latBan(c){const s=c.classList.toggle('sau'),m=c.querySelector('[data-mat]');m.textContent=s?'Đáp án':'Câu hỏi';m.className='nb '+(s?'N':'X');c.querySelector('[data-ban=lat]').textContent=s?'Xem lại câu hỏi':'Xem đáp án'}
+$('#p-tt').addEventListener('click',e=>{const c=e.target.closest('.ban');if(!c)return;const b=e.target.closest('[data-ban]');
+ if(b&&b.dataset.ban==='to'){const k=c.querySelector('.khung'),z=c.classList.toggle('to');b.textContent=z?'Thu nhỏ':'Phóng to';b.setAttribute('aria-pressed',z);if(z)k.scrollTo(0,0)}
+ else if(b||e.target.closest('.khung'))latBan(c)});
+$('#p-tt').addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&e.target.classList.contains('khung')){e.preventDefault();latBan(e.target.closest('.ban'))}});
+mo(new URLSearchParams(location.search).get('bai'));route();
 }
 </script>
 </body>
