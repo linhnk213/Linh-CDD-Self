@@ -333,10 +333,13 @@ ol.chk{padding-left:22px}ol.chk li{margin:0 0 4px}
 .zm{overflow-x:auto;-webkit-overflow-scrolling:touch}.zm img{cursor:zoom-in}.zm.big img{width:900px;max-width:none;cursor:zoom-out}
 .tw table.cmp{font-size:15.5px}
 .tw table.bc td:nth-child(2){min-width:96px}.tw table.bc td:nth-child(3){min-width:130px}.tw table.bc td:nth-child(4){min-width:110px}.tw table.bc td:nth-child(5){min-width:260px}.tw table.bc td:nth-child(6){min-width:130px}
+/* vào từ sticker thực hành (?phan=thuc-hanh): chỉ còn Phần thực hành và Nhận biết dược liệu */
+.chi-th #secLT,.chi-th #secQ,.chi-th #heroSearch{display:none}
 </style>
+<script>if(new URLSearchParams(location.search).get('phan')==='thuc-hanh')document.documentElement.classList.add('chi-th')</script>
 </head>
 <body>
-<script src="../mon-hoc.js?v=7d4f67f9"></script>
+<script src="../mon-hoc.js?v=9475046b"></script>
 <header class="hero"><div class="w">
 <button type="button" class="srchbtn" id="heroSearch" aria-label="Tìm kiếm câu hỏi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Tìm</button>
 <a class="homebtn" href="../"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Về trang chủ</a>
@@ -359,7 +362,13 @@ ol.chk{padding-left:22px}ol.chk li{margin:0 0 4px}
 <a class="item" style="text-decoration:none" href="vi-thuoc/#tt"><span class="no th" aria-hidden="true">📷</span><span><b>Nhận biết thực tế</b><span class="d">Ảnh chụp mẫu dược liệu</span></span></a>
 </div>
 </details>
-<script>if(location.hash==='#nhan-biet')document.getElementById('secNB').open=true</script>
+<script>
+if(location.hash==='#nhan-biet')document.getElementById('secNB').open=true;
+if(document.documentElement.classList.contains('chi-th')){
+ document.getElementById('secTH').open=document.getElementById('secNB').open=true;
+ document.querySelector('.hero p').textContent='Thực hành Bài 1, Bài 2, Bài 3 và nhận biết dược liệu';
+}
+</script>
 <details class="sec" id="secQ">
 <summary><span class="ic" aria-hidden="true">📝</span><span>Bộ câu hỏi<span class="sub" id="qSub"></span></span><span class="chev" aria-hidden="true">›</span></summary>
 <div class="list" id="chList"></div>
@@ -821,8 +830,8 @@ CH.forEach(c=>{const b=document.createElement('button');b.type='button';b.classN
  b.onclick=()=>{location.hash='bai-'+c.id};list.appendChild(b);});
 {const b=document.createElement('button');b.type='button';b.className='item mix';b.innerHTML=`<span class="no">∑</span><span><b>Tự kiểm tra trộn tất cả câu</b><span class="d">${total} câu · chọn phạm vi, số câu, nộp bài mới chấm</span></span>`;b.onclick=()=>{location.hash='tron'};list.appendChild(b);}
 {const b=document.createElement('button');b.type='button';b.className='item';b.innerHTML=`<span class="no">A–Z</span><span><b>Tra cứu câu hỏi theo alphabet</b><span class="d">${total} câu · đáp án hiện sẵn, giải thích và kiến thức nền bấm mới mở</span></span>`;b.onclick=()=>{location.hash='az'};list.appendChild(b);}
-// remember open sections
-['secLT','secTH','secQ'].forEach(id=>{const el=document.getElementById(id);if(store.get('dl-open-'+id)==='1')el.open=true;
+// remember open sections (không ghi nhớ khi vào từ sticker thực hành)
+if(!document.documentElement.classList.contains('chi-th'))['secLT','secTH','secQ'].forEach(id=>{const el=document.getElementById(id);if(store.get('dl-open-'+id)==='1')el.open=true;
  el.addEventListener('toggle',()=>store.set('dl-open-'+id,el.open?'1':'0'));});
 
 function optList(q){return q.o.map((t,i)=>`<li class="${i===q.a?'ok':''}"><span class="L">${L[i]}.</span><span>${t}</span></li>`).join('')}

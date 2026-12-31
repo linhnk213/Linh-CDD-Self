@@ -6,11 +6,12 @@
 // lyThuyet (📖), cauHoi (hình quiz), thucHanh (🔬): chỉ ghi những phần đã có bài;
 //   là đường dẫn tính từ "path", mỗi phần tạo một sticker nhỏ dưới tên môn.
 //   "#ly-thuyet" / "#cau-hoi" / "#thuc-hanh" mở thẳng mục có id secLT / secQ / secTH trong trang môn (Sinh học: danh sách chương).
+//   Dược liệu "?phan=thuc-hanh": trang chỉ hiện Phần thực hành và Nhận biết dược liệu, không có bộ câu hỏi.
 const SUBJECTS = [
   {path:"sinh-hoc-di-truyen/", icon:"🧬", title:"Sinh học và Di truyền", cauHoi:"#cau-hoi"},
   {path:"vi-sinh-ky-sinh-trung/", icon:"🦠", title:"Vi Sinh – Ký Sinh Trùng", cauHoi:"#cau-hoi", thucHanh:"#thuc-hanh"},
   {path:"hoa-phan-tich/", icon:"⚗️", title:"Hoá phân tích", cauHoi:"#cau-hoi", thucHanh:"thuc-hanh/"},
-  {path:"duoc-lieu/", icon:"🌿", title:"Dược liệu", cauHoi:"#cau-hoi", thucHanh:"#thuc-hanh"},
+  {path:"duoc-lieu/", icon:"🌿", title:"Dược liệu", cauHoi:"#cau-hoi", thucHanh:"?phan=thuc-hanh"},
   {path:"hoa-duoc-duoc-li-1/", icon:"💊", title:"Hoá dược – Dược lí 1", lyThuyet:"#ly-thuyet", cauHoi:"#cau-hoi"}
 ];
 (function(){
