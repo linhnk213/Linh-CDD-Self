@@ -345,6 +345,46 @@ ol.chk{padding-left:22px}ol.chk li{margin:0 0 4px}
 .qpgo button:hover{border-color:var(--pri)}
 .qp .lb{margin:0 2px 6px;font-size:15.5px;font-weight:600;color:var(--mute)}
 .qp .qpbar+.lb{margin-top:12px}
+/* ---- thẻ học ---- */
+.fc{max-width:860px;margin:0 auto;touch-action:pan-y pinch-zoom;overscroll-behavior-x:none}
+.fcst{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:15.5px;color:var(--mute);margin:2px 0 8px}
+.fcst b{color:var(--pri)}
+.fcprog{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:12px}
+.fcprog i{display:block;height:100%;background:var(--pri);border-radius:99px}
+.fcard{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px 18px;cursor:pointer}
+.fcard.f{min-height:230px}
+.fcard.b{border-color:var(--pri)}
+.fcard .fctag{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:14.5px;color:var(--mute);margin-bottom:6px}
+.fcard .fctag .n{background:var(--pri);color:#fff;border-radius:8px;padding:1px 9px;font-weight:700;font-size:15px}
+.fcard .fctag .tag{background:var(--warnbg);color:var(--warn);border-radius:6px;padding:1px 8px;font-weight:600}
+.fcard .stem{font-weight:700;font-size:18.5px;line-height:1.5;margin:4px 0 12px}
+.fchint{color:var(--mute);font-size:14.5px;text-align:center;margin:14px 0 0}
+.fchint .sw{display:none}
+@media (hover:none){.fchint .sw{display:inline}}
+.fcrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.fcrow button{flex:1 1 130px;min-height:48px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 16.5px "Be Vietnam Pro",sans-serif;cursor:pointer}
+.fcrow button:disabled{opacity:.45;cursor:default}
+.fcrow button.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.fcrow button.no{border-color:var(--bad);color:var(--bad)}
+.fcrow button.yes{background:var(--ok);border-color:var(--ok);color:#fff}
+.fcrow.sm button{min-height:40px;font-size:15px;font-weight:500;color:var(--mute)}
+.fcend{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:22px 18px;text-align:center}
+.fcend h3{margin:0 0 6px;font-size:20px}
+@keyframes fcL{from{opacity:.25;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes fcR{from{opacity:.25;transform:translateX(-36px)}to{opacity:1;transform:none}}
+.fcard.sl{animation:fcL .22s ease-out}.fcard.sr{animation:fcR .22s ease-out}
+@media (prefers-reduced-motion:reduce){.fcard.sl,.fcard.sr{animation:none}}
+@media (max-width:600px){.fcrow button{flex:1 1 100%}.fcrow.two button{flex:1 1 40%}}
+.fcqm{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 14px}
+.fcqm .lb{font-weight:700;font-size:15.5px}
+.fcqseg{display:flex;flex:1 1 320px;border:1.5px solid var(--pri);border-radius:12px;overflow:hidden}
+.fcqseg button{flex:1;min-height:46px;border:0;background:var(--card);color:var(--pri);font:600 16px "Be Vietnam Pro",sans-serif;cursor:pointer;padding:0 8px}
+.fcqseg button+button{border-left:1.5px solid var(--pri)}
+.fcqseg button[aria-pressed="true"]{background:var(--pri);color:#fff}
+.fcqL{flex:0 1 190px;min-height:46px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:500 16px "Be Vietnam Pro",sans-serif;padding:0 8px}
+.fcqL[hidden]{display:none}
+@media (max-width:600px){.fcqm .lb,.fcqL{flex:1 1 100%}}
+@media (prefers-color-scheme:dark){.fcrow button.pri,.fcard .fctag .n,.fcrow button.yes,.fcqseg button[aria-pressed="true"]{color:#1a1206}}
 /* ---- phần lý thuyết ---- */
 .lt{max-width:860px;margin:0 auto}
 .lth{font-size:22px;margin:24px 0 10px;color:var(--pri)}
@@ -953,6 +993,7 @@ const list=$('#chList');
 CH.forEach(c=>{const b=document.createElement('button');b.type='button';b.className='item';
  b.innerHTML=`<span class="no">${c.id}</span><span><b>Bài ${c.id}: ${c.t}</b><span class="d">${c.q.length} câu</span></span>`;
  b.onclick=()=>{location.hash='bai-'+c.id};list.appendChild(b);});
+{const b=document.createElement('button');b.type='button';b.className='item mix';b.innerHTML=`<span class="no">🃏</span><span><b>Thẻ học toàn bộ các bài</b><span class="d">${total} thẻ · xếp A→Z hoặc trộn ngẫu nhiên</span></span>`;b.onclick=()=>{location.hash='the'};list.appendChild(b);}
 {const b=document.createElement('button');b.type='button';b.className='item mix';b.innerHTML=`<span class="no">∑</span><span><b>Tự kiểm tra trộn tất cả câu</b><span class="d">${total} câu · chọn phạm vi, số câu, nộp bài mới chấm</span></span>`;b.onclick=()=>{location.hash='tron'};list.appendChild(b);}
 {const b=document.createElement('button');b.type='button';b.className='item';b.innerHTML=`<span class="no">A–Z</span><span><b>Tra cứu câu hỏi theo alphabet</b><span class="d">${total} câu · đáp án hiện sẵn, giải thích và kiến thức nền bấm mới mở</span></span>`;b.onclick=()=>{location.hash='az'};list.appendChild(b);}
 // remember open sections (không ghi nhớ khi vào từ sticker thực hành)
@@ -982,17 +1023,18 @@ function openCh(id){
  const c=CH[idx];
  const grid=c.q.map(q=>`<a href="#q${q.n}" class="${q.f?'fl':''}" data-j="${q.n}">${parseInt(q.id.split('-').pop(),10)}<b>${L[q.a]}</b></a>`).join('');
  const prev=CH[idx-1],next=CH[idx+1];
- VB.innerHTML=vHead(`Bài ${c.id}: ${c.t}`,`${c.q.length} câu`)+`<div class="ctabs" role="tablist"><button type="button" role="tab" data-ctab="nhanh">Đáp án\nnhanh</button><button type="button" role="tab" data-ctab="chitiet">Đáp án\nchi tiết</button><button type="button" role="tab" data-ctab="kiemtra">Tự\nkiểm tra</button></div>
+ VB.innerHTML=vHead(`Bài ${c.id}: ${c.t}`,`${c.q.length} câu`)+`<div class="ctabs" role="tablist"><button type="button" role="tab" data-ctab="nhanh">Đáp án\nnhanh</button><button type="button" role="tab" data-ctab="chitiet">Đáp án\nchi tiết</button><button type="button" role="tab" data-ctab="kiemtra">Tự\nkiểm tra</button><button type="button" role="tab" data-ctab="the">Thẻ\nhọc</button></div>
  <section class="cpane" data-pane="nhanh"><p class="muted">Bấm vào một câu để xem lời giải chi tiết của câu đó. Ô viền vàng là câu nên hỏi lại giảng viên.</p><div class="qgrid">${grid}</div></section>
  <section class="cpane" data-pane="chitiet">${c.q.map(qHtml).join('')}</section>
  <section class="cpane" data-pane="kiemtra" id="tBox"><div class="tin" id="tIn"></div></section>
+ <section class="cpane" data-pane="the"><div id="fcbody"></div></section>
  <div class="nav"><button class="btn" type="button" ${prev?`data-go="${prev.id}"`:'disabled'}>← ${prev?'Bài '+prev.id:'Bài trước'}</button><button class="btn pri" type="button" ${next?`data-go="${next.id}"`:'disabled'}>${next?'Bài '+next.id:'Bài sau'} →</button></div>`;
  VB.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{location.hash='bai-'+b.dataset.go});
  VB.querySelectorAll('.qgrid a').forEach(a=>a.onclick=e=>{e.preventDefault();tab('chitiet',true);const t=document.getElementById('q'+a.dataset.j);if(t)V.scrollTop+=t.getBoundingClientRect().top-posTop()-10});
  VB.querySelectorAll('[data-ctab]').forEach(b=>b.onclick=()=>tab(b.dataset.ctab));
  $('#vTitle').replaceChildren(VB.querySelector('.ctabs'));
- const st=(posAll()[c.id]||{}).tab||store.get('dl-tab');tab(st==='chitiet'||st==='kiemtra'?st:'nhanh',true);
- setupTest(c);
+ const st=(posAll()[c.id]||{}).tab||store.get('dl-tab');tab(st==='chitiet'||st==='kiemtra'||st==='the'?st:'nhanh',true);
+ setupTest(c);fcBuild(c.id,'all');fcResume();fcDraw();
  V.hidden=false;const sb=()=>V.style.setProperty('--vbh',document.querySelector('.vbar').offsetHeight+'px');sb();window.addEventListener('resize',sb);document.body.style.overflow='hidden';V.scrollTop=0;VB.focus({preventScroll:true});
  posOpen(c.id);
 }
@@ -1029,7 +1071,7 @@ TT.onclick=()=>scroller().scrollTo({top:0,behavior:'smooth'});
 function goSearch(){if(location.hash==='#az'){const i=document.getElementById('azq');if(i){V.scrollTo({top:0});i.focus()}}else location.hash='az'}
 $('#heroSearch').onclick=goSearch;$('#vSearch').onclick=goSearch;
 $('#vClose').onclick=()=>{history.pushState('',document.title,location.pathname+location.search);closeV()};
-function route(){posSave();ltSave();curCh=curTH=curLT=0;const l=location.hash.match(/^#lt-(\d+)/);if(l){openLT(+l[1]);return updTop()}const m=location.hash.match(/^#bai-(\d+)/),h=location.hash.match(/^#th-(\d+)/);if(m)openCh(+m[1]);else if(h)openTH(+h[1]);else if(location.hash==='#tron')openMix();else if(location.hash==='#az')openAZ();else closeV();updTop()}
+function route(){posSave();ltSave();curCh=curTH=curLT=0;const l=location.hash.match(/^#lt-(\d+)/);if(l){openLT(+l[1]);return updTop()}const m=location.hash.match(/^#bai-(\d+)/),h=location.hash.match(/^#th-(\d+)/);if(m)openCh(+m[1]);else if(h)openTH(+h[1]);else if(location.hash==='#tron')openMix();else if(location.hash==='#the')openAllCards();else if(location.hash==='#az')openAZ();else closeV();updTop()}
 window.addEventListener('hashchange',route);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!V.hidden)$('#vClose').click()});
 
@@ -1115,6 +1157,104 @@ function openAZ(){
  VB.querySelectorAll('.azl button').forEach(b=>b.onclick=()=>{const t=document.getElementById('az-'+b.dataset.l);if(t)t.scrollIntoView({block:'start'})});
  $('#vTitle').replaceChildren(VB.querySelector('.azin'));VB.insertAdjacentHTML('afterbegin',vHead('Tra cứu câu hỏi A–Z',total+' câu'));
  V.hidden=false;const sb=()=>V.style.setProperty('--vbh',document.querySelector('.vbar').offsetHeight+'px');sb();document.body.style.overflow='hidden';V.scrollTop=0;
+}
+function vbH(){V.style.setProperty('--vbh',$('.vbar').offsetHeight+'px')}
+/* ===== Thẻ học: mỗi câu là một thẻ ===== */
+const FC={c:0,deck:[],i:0,side:0,mode:'all',dir:0,no:{}}; /* no: thẻ đã tự bấm Chưa nhớ trong lượt này */
+const plainT=t=>String(t).replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
+const azCmp=(a,b)=>a.key.localeCompare(b.key,'vi',{sensitivity:'base'});
+const azLetter=k=>{const ch=(String(k).match(/[A-Za-zÀ-ỹĐđ]/)||['#'])[0];return ch.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/,'D').toUpperCase();};
+function fcLoad(){try{return JSON.parse(localStorage.getItem('dl-fc')||'{}')||{}}catch(e){return {}}}
+function fcSave(v){try{localStorage.setItem('dl-fc',JSON.stringify(v))}catch(e){}}
+function fcOrd(){return store.get('dl-fcord')==='mix'?'mix':'az'}
+function fcAll(c){const out=[];CH.forEach(ch=>{if(c&&ch.id!==c)return;ch.q.forEach(q=>out.push({id:q.id,q,ch:ch.id,key:plainT(q.s),ord:null}))});return out}
+function fcBuild(c,mode){const k=fcLoad();let all=fcAll(c);if(mode==='miss')all=all.filter(x=>!k[x.id]);
+ if(!c&&fcOrd()==='az'){all.sort(azCmp);all.forEach(x=>{x.ord=x.q.o.map((_,i)=>i)})}else{all=shuffle(all);all.forEach(x=>{x.ord=optOrder(x.q)})}
+ FC.c=c;FC.mode=mode;FC.deck=all;FC.i=0;FC.side=0;FC.no={};}
+/* vào lại bài thì mở đúng thẻ đang học dở */
+function fcResume(){let o;try{o=JSON.parse(store.get('dl-fcs-'+FC.c)||'null')}catch(e){}
+ if(!o||!Array.isArray(o.d)||!(o.i<o.d.length)||!(o.i||o.s))return;
+ if(!FC.c&&(o.w!==fcOrd()||(o.m!=='miss'&&o.d.length!==FC.deck.length)))return;
+ const by={};FC.deck.forEach(x=>{by[x.id]=x});if(!o.d.every(v=>by[v[0]]&&Array.isArray(v[1])&&v[1].length===by[v[0]].q.o.length))return;
+ FC.deck=o.d.map(v=>{const x=by[v[0]];x.ord=v[1];return x});FC.i=o.i;FC.side=o.s?1:0;FC.no=o.n||{};FC.mode=o.m==='miss'?'miss':'all';return true;}
+function fcDraw(){
+ const box=VB.querySelector('#fcbody');if(!box)return;
+ const k=fcLoad(),all=fcAll(FC.c),tot=all.length,known=all.filter(x=>k[x.id]).length,d=FC.deck,az=!FC.c&&fcOrd()==='az';
+ let h=`<div class="fc"><div class="fcst"><span><b>${known}</b> / ${tot} thẻ đã nhớ</span><span>${FC.mode==='miss'?'Đang ôn các thẻ chưa nhớ':FC.c?'Tất cả thẻ của bài':'Tất cả các bài'}${FC.c?'':' · '+(az?'xếp A→Z':'trộn ngẫu nhiên')}</span></div><div class="fcprog"><i style="width:${tot?Math.round(known*100/tot):0}%"></i></div>`;
+ if(FC.i>=d.length){
+  h+=`<div class="fcend"><h3>${d.length?'Hết lượt thẻ':'Không còn thẻ nào chưa nhớ'}</h3><p class="muted">Đã nhớ ${known} / ${tot} thẻ${tot-known>0?'. Còn '+(tot-known)+' thẻ chưa nhớ.':'. Bạn đã nhớ hết các thẻ này.'}</p><div class="fcrow"><button type="button" class="pri" data-fc="again">${az?'Học lại từ đầu (A→Z)':'Trộn và học lại tất cả'}</button>${tot-known>0?`<button type="button" data-fc="miss">Ôn ${tot-known} thẻ chưa nhớ</button>`:''}</div></div>`;
+ }else{
+  const x=d[FC.i],q=x.q;
+  const tag=`<div class="fctag"><span class="n">Thẻ ${FC.i+1} / ${d.length}</span>${FC.c?'':`<span>Bài ${x.ch}</span>`}${q.f&&FC.side?'<span class="tag">Hỏi GV</span>':''}</div>`;
+  if(!FC.side){
+   h+=`<div class="fcard f" data-fc="flip" tabindex="0" role="button" aria-label="Lật thẻ">${tag}<p class="stem">${q.s}</p><ul class="opts">${x.ord.map((o,p)=>`<li><span class="L">${L[p]}.</span><span>${q.o[o]}</span></li>`).join('')}</ul>${q.note?`<p class="note">${q.note}</p>`:''}<p class="fchint">Nghĩ đáp án trước, rồi bấm vào thẻ để lật<span class="sw"> · vuốt trái/phải để chuyển thẻ</span><br>Qua thẻ sau là tự tính “Đã nhớ”. Chưa nhớ thì lật thẻ và bấm “Chưa nhớ”.</p></div>`;
+   h+='<div class="fcrow"><button type="button" class="pri" data-fc="flip">Lật thẻ</button></div>';
+  }else{
+   const p=x.ord.indexOf(q.a);
+   h+=`<div class="fcard b" data-fc="flip" tabindex="0" role="button" aria-label="Lật lại thẻ">${tag}<p class="stem">${q.s}</p><ul class="opts"><li class="ok"><span class="L">${L[p]}.</span><span>${q.o[q.a]}</span></li></ul><div class="exp"><h4>Giải thích chi tiết</h4><p>${q.e}</p></div>${tipHtml(q)}${q.f?`<div class="flag"><b>Lưu ý:</b> ${q.f}</div>`:''}${bgHtml(q.k)}<p class="fchint">Bấm vào thẻ để quay lại mặt trước<span class="sw"> · vuốt trái/phải để chuyển thẻ</span></p></div>`;
+   h+='<div class="fcrow two"><button type="button" class="no" data-fc="no">Chưa nhớ</button><button type="button" class="yes" data-fc="yes">Đã nhớ</button></div>';
+  }
+  h+=`<div class="fcrow sm two"><button type="button" data-fc="prev"${FC.i?'':' disabled'}>← Thẻ trước</button>${FC.side?'<button type="button" data-fc="flip">Lật lại</button>':''}<button type="button" data-fc="next">Thẻ sau →</button></div>`;
+ }
+ h+=`<div class="fcrow sm two"><button type="button" data-fc="shuf">${az?'Về thẻ đầu tiên':'Trộn lại thẻ'}</button><button type="button" data-fc="reset">Xoá tiến độ</button></div></div>`;
+ box.innerHTML=h;
+ if(FC.i<d.length&&FC.side){const x=d[FC.i],pos={};x.ord.forEach((o,p)=>{pos[o]=p});remapOL(box.querySelector('.fcard.b'),l=>L[pos[L.indexOf(l)]]);}
+ if(FC.dir){const cd=box.querySelector('.fcard');if(cd)cd.classList.add(FC.dir>0?'sl':'sr');FC.dir=0;}
+ if(!FC.c)fcqSave();
+ store.set('dl-fcs-'+FC.c,JSON.stringify({d:FC.deck.map(x=>[x.id,x.ord]),i:FC.i,s:FC.side,n:FC.no,m:FC.mode,w:FC.c?'':fcOrd()}));
+}
+VB.addEventListener('click',e=>{
+ const b=e.target.closest('#fcbody [data-fc]');if(!b||b.disabled)return;
+ if(b.classList.contains('fcard')){if(e.target.closest('details,summary,a'))return;const sel=window.getSelection&&window.getSelection().toString();if(sel)return;}
+ const a=b.dataset.fc,x=FC.deck[FC.i];let move=true;
+ FC.dir=(a==='next'||a==='yes'||a==='no')?1:a==='prev'?-1:0;
+ if(a==='flip'){FC.side=FC.side?0:1;move=false;}
+ else if(a==='next'){if(!FC.no[x.id]){const k=fcLoad();k[x.id]=1;fcSave(k);}FC.i++;FC.side=0;}
+ else if(a==='prev'){if(FC.i>0)FC.i--;FC.side=0;}
+ else if(a==='yes'||a==='no'){const k=fcLoad();if(a==='yes'){k[x.id]=1;delete FC.no[x.id];}else{k[x.id]=0;FC.no[x.id]=1;}fcSave(k);FC.i++;FC.side=0;}
+ else if(a==='shuf'){fcBuild(FC.c,FC.mode);}
+ else if(a==='again'){fcBuild(FC.c,'all');}
+ else if(a==='miss'){fcBuild(FC.c,'miss');}
+ else if(a==='reset'){if(b.dataset.sure){const k=fcLoad();fcAll(FC.c).forEach(x=>{delete k[x.id]});fcSave(k);fcBuild(FC.c,'all');}else{b.dataset.sure='1';b.textContent='Bấm lần nữa để xoá';return;}}
+ fcDraw();
+ if(move){const f=VB.querySelector('#fcbody .fc');if(f&&f.getBoundingClientRect().top<110)V.scrollTo({top:f.offsetTop-$('.vbar').offsetHeight-62});}
+});
+document.addEventListener('keydown',e=>{
+ if(V.hidden||e.ctrlKey||e.metaKey||e.altKey)return;const p=VB.querySelector('.cpane.on[data-pane="the"]');if(!p)return;
+ const t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||(t.tagName==='BUTTON'&&!/^Arrow(Left|Right)$/.test(e.key))))return;
+ const m=e.key==='ArrowRight'?'next':e.key==='ArrowLeft'?'prev':(e.key===' '||e.key==='Enter')?'flip':'';if(!m)return;
+ const b=p.querySelector('[data-fc="'+m+'"]');if(b&&!b.disabled){e.preventDefault();b.click();}
+});
+(function(){let sx=0,sy=0,t0=0,ok=false;
+ VB.addEventListener('touchstart',e=>{ok=false;if(e.touches.length!==1||!e.target.closest('#fcbody .fcard,#fcbody .fcend'))return;
+  ok=true;sx=e.touches[0].clientX;sy=e.touches[0].clientY;t0=Date.now();},{passive:true});
+ VB.addEventListener('touchend',e=>{if(!ok)return;ok=false;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+  if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5||Date.now()-t0>800)return;
+  const b=VB.querySelector('#fcbody [data-fc="'+(dx<0?'next':'prev')+'"]');if(b&&!b.disabled)b.click();},{passive:true});
+})();
+/* thẻ học toàn bộ các bài */
+function fcqSave(){
+ if(fcOrd()==='az'&&FC.mode==='all')store.set('dl-fcpos',String(FC.i));
+ const s=VB.querySelector('#fcqL');if(!s)return;
+ if(fcOrd()!=='az'||!FC.deck.length){s.hidden=true;return;}
+ if(s.__d!==FC.deck){s.__d=FC.deck;let o='<option value="">Đến chữ…</option>',last='';
+  FC.deck.forEach((x,i)=>{const l=azLetter(x.key);if(l!==last){o+=`<option value="${i}">${l} · thẻ ${i+1}</option>`;last=l;}});s.innerHTML=o;}
+ s.hidden=false;}
+function openAllCards(){
+ const ord=fcOrd();
+ $('#vTitle').innerHTML=`Thẻ học toàn bộ các bài`;
+ VB.innerHTML=`<p class="muted">Mỗi câu là một thẻ: mặt trước là đề, lật ra là đáp án đúng và giải thích. Tiến độ “Đã nhớ” dùng chung với tab Thẻ học của từng bài.</p>
+ <div class="fcqm"><span class="lb">Thứ tự thẻ:</span><div class="fcqseg" role="group" aria-label="Thứ tự thẻ"><button type="button" data-fcord="az" aria-pressed="${ord==='az'}">Theo alphabet (A→Z)</button><button type="button" data-fcord="mix" aria-pressed="${ord==='mix'}">Trộn ngẫu nhiên</button></div><select class="fcqL" id="fcqL" aria-label="Đến chữ cái" hidden></select></div>
+ <section class="cpane on" data-pane="the"><div id="fcbody"></div></section>`;
+ fcBuild(0,'all');
+ if(!fcResume()&&ord==='az'){const p=parseInt(store.get('dl-fcpos')||'0',10)||0;FC.i=Math.max(0,Math.min(p,FC.deck.length));const k=fcLoad();FC.deck.slice(0,FC.i).forEach(x=>{if(k[x.id]===0)FC.no[x.id]=1});}
+ fcDraw();
+ VB.querySelectorAll('[data-fcord]').forEach(b=>b.onclick=()=>{const v=b.dataset.fcord;if(v===fcOrd())return;store.set('dl-fcord',v);
+  VB.querySelectorAll('[data-fcord]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  fcBuild(0,FC.mode==='miss'?'miss':'all');if(v==='az')store.set('dl-fcpos','0');fcDraw();});
+ $('#fcqL').onchange=function(){const i=parseInt(this.value,10);this.value='';if(isNaN(i))return;FC.i=i;FC.side=0;fcDraw();
+  const f=VB.querySelector('#fcbody .fc');if(f)V.scrollTo({top:f.offsetTop-$('.vbar').offsetHeight-62});};
+ V.hidden=false;vbH();document.body.style.overflow='hidden';V.scrollTop=0;VB.focus({preventScroll:true});
 }
 /* ===== lý thuyết: mỗi bài là danh sách mục, nội dung lấy từ HUB.con ===== */
 const LTB=D.lt||[];
