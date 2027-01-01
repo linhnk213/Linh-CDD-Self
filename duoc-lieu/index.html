@@ -88,6 +88,7 @@ main{max-width:860px;margin:0 auto;padding:18px max(4vw,14px) 80px}
 /* hình cây trong Kiến thức nền: góc trên bên phải, chạm để phóng to (hinh/cay/<mã>.svg) */
 .bg details.cohinh[open]>summary{padding-right:150px}
 .hcay{float:right;position:relative;z-index:1;width:128px;margin:-36px 0 8px 12px;padding:0;border:1.5px solid var(--line);border-radius:12px;background:#fffdf7;overflow:hidden;cursor:zoom-in;line-height:0}
+.ltc.cohinh>h3{padding-right:142px}
 .hcay img{width:100%;height:auto;display:block}
 .hcay:focus-visible{outline:3px solid #ffd54a;outline-offset:1px}
 .hczoom{border:0;padding:0;margin:auto;width:min(94vw,520px);max-width:none;max-height:94dvh;overflow:auto;border-radius:16px;background:var(--card);color:var(--ink)}
@@ -1297,7 +1298,7 @@ function openLT(id){
  const i=LTB.findIndex(b=>b.id===id);if(i<0)return closeV();const b=LTB[i],prev=LTB[i-1],next=LTB[i+1],hasQ=CH.some(c=>c.id===id);
  barJump('ltJump',`Bài ${b.id} · Đi tới mục…`,`<option value="">Đi tới mục…</option>${b.s.map(s=>`<optgroup label="${s[0]}">${s[1].map(k=>`<option value="lt-${k}">${CON[k].t}</option>`).join('')}</optgroup>`).join('')}`,v=>ltGo(v,4));
  VB.innerHTML=`<div class="lt">${vHead(`Lý thuyết Bài ${b.id}: ${b.t}`,b.d)}
- ${b.s.map(s=>`<h2 class="lth">${s[0]}</h2>`+s[1].map(k=>`<article class="ltc cb" id="lt-${k}"><h3>${CON[k].t}</h3>${CON[k].b}</article>`).join('')).join('')}
+ ${b.s.map(s=>`<h2 class="lth">${s[0]}</h2>`+s[1].map(k=>`<article class="ltc cb${CAY.has(k)?' cohinh':''}" id="lt-${k}"><h3>${CON[k].t}</h3>${cayHtml(k)}${CON[k].b}</article>`).join('')).join('')}
  ${hasQ?`<button type="button" class="btn pri ltgo" id="ltQ">Làm bộ câu hỏi Bài ${b.id}</button>`:''}
  <div class="nav"><button class="btn" type="button" ${prev?`data-lt="${prev.id}"`:'disabled'}>← ${prev?'Bài '+prev.id:'Bài trước'}</button><button class="btn pri" type="button" ${next?`data-lt="${next.id}"`:'disabled'}>${next?'Bài '+next.id:'Bài sau'} →</button></div></div>`;
  VB.querySelectorAll('[data-lt]').forEach(x=>x.onclick=()=>{location.hash='lt-'+x.dataset.lt});
