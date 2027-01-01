@@ -85,6 +85,16 @@ main{max-width:860px;margin:0 auto;padding:18px max(4vw,14px) 80px}
 .bg details{border:1px solid var(--line);border-radius:10px;margin:0 0 6px;background:var(--bg)}
 .bg summary{cursor:pointer;padding:9px 12px;font-weight:600;font-size:16.5px}
 .bg .cb{padding:0 14px 10px;font-size:16.5px}
+/* hình cây trong Kiến thức nền: góc trên bên phải, chạm để phóng to (hinh/cay/<mã>.svg) */
+.bg details.cohinh[open]>summary{padding-right:150px}
+.hcay{float:right;position:relative;z-index:1;width:128px;margin:-36px 0 8px 12px;padding:0;border:1.5px solid var(--line);border-radius:12px;background:#fffdf7;overflow:hidden;cursor:zoom-in;line-height:0}
+.hcay img{width:100%;height:auto;display:block}
+.hcay:focus-visible{outline:3px solid #ffd54a;outline-offset:1px}
+.hczoom{border:0;padding:0;margin:auto;width:min(94vw,520px);max-width:none;max-height:94dvh;overflow:auto;border-radius:16px;background:var(--card);color:var(--ink)}
+.hczoom::backdrop{background:rgba(20,12,4,.72)}
+.hczoom .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 16px;font-weight:700;font-size:18px}
+.hczoom button{flex:none;min-width:44px;min-height:44px;border:0;border-radius:10px;background:var(--pribg);color:var(--ink);font:700 20px/1 inherit;cursor:pointer}
+.hczoom img{display:block;width:100%;height:auto;max-height:calc(94dvh - 62px);object-fit:contain;background:#fffdf7}
 .cb ul,.cb ol{padding-left:20px;margin:6px 0}
 .cb p{margin:6px 0}
 .cb .src{margin:10px 0 2px;padding:7px 10px;border:1px dashed var(--line);border-radius:8px;font-size:15px;color:var(--mute);background:var(--card)}
@@ -1003,8 +1013,16 @@ if(!document.documentElement.classList.contains('chi-th'))['secLT','secTH','secQ
  el.addEventListener('toggle',()=>store.set('dl-open-'+id,el.open?'1':'0'));});
 
 function optList(q){return q.o.map((t,i)=>`<li class="${i===q.a?'ok':''}"><span class="L">${L[i]}.</span><span>${t}</span></li>`).join('')}
+const CAY=new Set('b2-adragant b2-arabic b2-bong b2-hoaison b2-made b2-samboc b2-taobe b2-thach b2-ydi b4-boket b4-camthao b4-camthaoday b4-catcanh b4-dinhlang b4-giaocolam b4-kimtienthao b4-machmon b4-ngugiabi b4-nguutat b4-nhansam b4-rauma b4-tamthat b4-thienmon b4-vienchi b5-bakich b5-cotkhi b5-daihoang b5-hathuo b5-lohoi b5-muongtrau b5-phanta b5-thaoqm b6-actiso b6-bachqua b6-cheday b6-diepca b6-diephachau b6-hoe b6-kimngan b6-raumeo b6-tomoc b6-xacan b8-babenh b8-bachbo b8-binhvoi b8-cadocduoc b8-cagaileo b8-caphe b8-cau b8-che b8-dacam b8-duacan b8-hoangdang b8-hoanglien b8-hotieu b8-ichmau b8-lactien b8-luu b8-mahoang b8-matien b8-muc b8-odau b8-ot b8-sen b8-thuocphien b8-trinhnu b8-vangdang b8-vongnem'.split(' '));
 function bgHtml(keys){if(!keys||!keys.length)return'';
- return `<div class="bg"><h4>Kiến thức nền</h4>${keys.map(k=>`<details><summary>${CON[k].t}</summary><div class="cb">${CON[k].b}</div></details>`).join('')}</div>`}
+ return `<div class="bg"><h4>Kiến thức nền</h4>${keys.map(k=>`<details${CAY.has(k)?' class="cohinh"':''}><summary>${CON[k].t}</summary><div class="cb">${cayHtml(k)}${CON[k].b}</div></details>`).join('')}</div>`}
+/* hình minh hoạ đặc điểm từng cây; nhãn chỉ hiện khi phóng to */
+function cayHtml(k){return CAY.has(k)?`<button type="button" class="hcay" data-cay="${k}" aria-label="Phóng to hình minh hoạ ${CON[k].t}"><img src="hinh/cay/${k}.svg" width="400" height="500" loading="lazy" alt="Hình minh hoạ ${CON[k].t}"></button>`:''}
+{const z=document.createElement('dialog');z.className='hczoom';document.body.appendChild(z);
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.hcay');if(!b)return;e.preventDefault();e.stopPropagation();const k=b.dataset.cay;
+  z.innerHTML=`<div class="hd"><span>${CON[k].t}</span><button type="button" aria-label="Đóng hình">✕</button></div><img src="hinh/cay/${k}.svg" width="400" height="500" alt="Hình minh hoạ ${CON[k].t}, có chú thích">`;if(!z.open)z.showModal()},true);
+ document.addEventListener('keydown',e=>{if(e.target.closest&&(e.target.closest('.hcay')||z.open)&&(e.key==='Enter'||e.key===' '||e.key==='Escape'))e.stopPropagation()},true);
+ z.onclick=()=>z.close();addEventListener('hashchange',()=>{if(z.open)z.close()})}
 function tipHtml(q){return q.m?`<div class="tip">${q.m}</div>`:''}
 function qHtml(q){
  return `<article class="qcard" id="q${q.n}"><div class="qhead"><span class="n">Câu ${q.n}</span><span>${q.id}</span>${q.f?'<span class="tag">Hỏi GV</span>':''}</div>
