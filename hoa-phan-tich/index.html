@@ -684,13 +684,13 @@ function quizScore(){
   if(r){if(QZ.done===QZ.n){var pct=Math.round(QZ.ok*100/QZ.n);r.hidden=false;r.innerHTML='<b>Hoàn thành: đúng '+QZ.ok+'/'+QZ.n+' câu ('+pct+'%).</b> '+(pct>=80?'Rất tốt, bạn đã nắm chắc chương này.':pct>=50?'Khá ổn. Xem lại lời giải của các câu sai rồi làm bài mới.':'Nên đọc lại phần lý thuyết và các câu sai, sau đó làm bài mới.');}else r.hidden=true;}
 }
 /* ===== Thẻ học: mỗi câu của chương là một thẻ, trộn thứ tự thẻ và thứ tự đáp án ===== */
-var FC={c:0,deck:[],i:0,side:0,mode:'all'};
+var FC={c:0,deck:[],i:0,side:0,mode:'all',no:{}}; /* no: thẻ đã tự bấm Chưa nhớ trong lượt này */
 function fcLoad(){try{return JSON.parse(localStorage.getItem('hpt-fc')||'{}')||{};}catch(e){return {};}}
 function fcSave(v){try{localStorage.setItem('hpt-fc',JSON.stringify(v));}catch(e){}}
 function fcAll(c){if(!c)return fcAllQ();var items=BCH[c-1],out=[];items.forEach(function(it,idx){if(!it.o)return;out.push({id:'c'+c+'-'+(it.i||it.n),it:it,ctx:ctxOf(items,idx),ord:null});});return out;}
 function fcShuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function fcBuild(c,mode){var k=fcLoad(),all=fcAll(c);if(mode==='miss')all=all.filter(function(x){return !k[x.id];});
-  if(!c&&fcOrd()==='az'){all.sort(fcAz);all.forEach(function(x){x.ord=x.it.o.map(function(_,i){return i;});});}else{all=fcShuf(all);all.forEach(function(x){x.ord=optOrderH(x.it);});}FC.c=c;FC.mode=mode;FC.deck=all;FC.i=0;FC.side=0;}
+  if(!c&&fcOrd()==='az'){all.sort(fcAz);all.forEach(function(x){x.ord=x.it.o.map(function(_,i){return i;});});}else{all=fcShuf(all);all.forEach(function(x){x.ord=optOrderH(x.it);});}FC.c=c;FC.mode=mode;FC.deck=all;FC.i=0;FC.side=0;FC.no={};}
 function fcInit(c){if(FC.c!==c)fcBuild(c,'all');fcDraw();}
 function fcDraw(){
   var box=document.getElementById('fcbody');if(!box)return;
@@ -706,15 +706,15 @@ function fcDraw(){
     if(!FC.side){
       h+='<div class="fcard f" data-fc="flip" tabindex="0" role="button" aria-label="Lật thẻ">'+tag+ctx+'<div class="qs">'+fx(it.s)+'</div><div class="op">';
       x.ord.forEach(function(q,p){var o=it.o[q];h+='<div class="opt"><b>'+'ABCDEF'.charAt(p)+'.</b><span>'+fx(o[1])+'</span></div>';});
-      h+='</div><p class="fchint">Nghĩ đáp án trước, rồi bấm vào thẻ để lật<span class="sw"> · vuốt trái/phải để chuyển thẻ</span></p></div>';
+      h+='</div><p class="fchint">Nghĩ đáp án trước, rồi bấm vào thẻ để lật<span class="sw"> · vuốt trái/phải để chuyển thẻ</span><br>Qua thẻ sau là tự tính “Đã nhớ”. Chưa nhớ thì lật thẻ và bấm “Chưa nhớ”.</p></div>';
       h+='<div class="fcrow"><button type="button" class="pri" data-fc="flip">Lật thẻ</button></div>';
     }else{
       h+='<div class="fcard b" data-fc="flip" role="button" tabindex="0" aria-label="Lật lại thẻ">'+tag+ctx+'<div class="qs">'+fx(it.s)+'</div><div class="op">';
       x.ord.forEach(function(q,p){var o=it.o[q];if(o[0]===it.a)h+='<div class="opt ok"><b>'+'ABCDEF'.charAt(p)+'.</b><span>'+fx(o[1])+'</span></div>';});
       h+='</div>'+exBlock(it)+'<p class="fchint">Bấm vào thẻ để quay lại mặt trước<span class="sw"> · vuốt trái/phải để chuyển thẻ</span></p></div>';
-      h+='<div class="fcrow two"><button type="button" class="no" data-fc="no">Chưa nhớ</button><button type="button" class="yes" data-fc="yes">Đã nhớ</button></div>';
+      h+=FC.no[x.id]?'<div class="fcrow"><button type="button" data-fc="undo">Bỏ đánh dấu “Chưa nhớ”</button></div>':'<div class="fcrow"><button type="button" class="no" data-fc="no">Chưa nhớ</button></div>';
     }
-    h+='<div class="fcrow sm two"><button type="button" data-fc="prev"'+(FC.i?'':' disabled')+'>← Thẻ trước</button>'+(FC.side?'<button type="button" data-fc="flip">Lật lại</button>':'')+'<button type="button" data-fc="next">Bỏ qua →</button></div>';
+    h+='<div class="fcrow sm two"><button type="button" data-fc="prev"'+(FC.i?'':' disabled')+'>← Thẻ trước</button>'+(FC.side?'<button type="button" data-fc="flip">Lật lại</button>':'')+'<button type="button" data-fc="next">Thẻ sau →</button></div>';
   }
   h+='<div class="fcrow sm two"><button type="button" data-fc="shuf">'+(FC.c||fcOrd()!=='az'?'Trộn lại thẻ':'Về thẻ đầu tiên')+'</button><button type="button" data-fc="reset">Xoá tiến độ</button></div></div>';
   box.innerHTML=h;fcqSave();
@@ -726,11 +726,12 @@ function fcClick(e){
   var b=e.target.closest('[data-fc]');if(!b||b.disabled)return;
   if(b.classList.contains('fcard')){if(e.target.closest('details,summary,a'))return;var sel=window.getSelection&&window.getSelection().toString();if(sel)return;}
   var a=b.getAttribute('data-fc'),x=FC.deck[FC.i],k,move=true;
-  FC.dir=(a==='next'||a==='yes'||a==='no')?1:a==='prev'?-1:0;
+  FC.dir=(a==='next'||a==='no')?1:a==='prev'?-1:0;
   if(a==='flip'){FC.side=FC.side?0:1;move=false;}
-  else if(a==='next'){FC.i++;FC.side=0;}
+  else if(a==='next'){if(!FC.no[x.id]){k=fcLoad();k[x.id]=1;fcSave(k);}FC.i++;FC.side=0;}
   else if(a==='prev'){if(FC.i>0)FC.i--;FC.side=0;}
-  else if(a==='yes'||a==='no'){k=fcLoad();if(a==='yes')k[x.id]=1;else delete k[x.id];fcSave(k);FC.i++;FC.side=0;}
+  else if(a==='no'){k=fcLoad();k[x.id]=0;FC.no[x.id]=1;fcSave(k);FC.i++;FC.side=0;}
+  else if(a==='undo'){delete FC.no[x.id];move=false;}
   else if(a==='shuf'){fcBuild(FC.c,FC.mode);}
   else if(a==='again'){fcBuild(FC.c,'all');}
   else if(a==='miss'){fcBuild(FC.c,'miss');}
@@ -1051,7 +1052,7 @@ function fcqPage(){
   h+='<section class="cpane on" data-pane="the"><div id="fcbody"></div></section>';
   app.innerHTML=h;
   fcBuild(0,'all');
-  if(ord==='az'){var p=parseInt(store('hpt-fcpos')||'0',10)||0;FC.i=Math.max(0,Math.min(p,FC.deck.length));}
+  if(ord==='az'){var p=parseInt(store('hpt-fcpos')||'0',10)||0;FC.i=Math.max(0,Math.min(p,FC.deck.length));var k=fcLoad();FC.deck.slice(0,FC.i).forEach(function(x){if(k[x.id]===0)FC.no[x.id]=1;});}
   fcDraw();
   app.querySelectorAll('[data-fcord]').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-fcord');if(v===fcOrd())return;store('hpt-fcord',v);
     app.querySelectorAll('[data-fcord]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});

@@ -311,6 +311,14 @@ mark.hl{background:#ffe27a;color:#241b12;border-radius:3px;padding:0 1px}
 .thfig img,.qimg{max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px}
 .thfig img{width:100%;max-width:800px}
 .thfig figcaption{font-size:14.5px;color:#6b5d4d;margin-top:4px}
+.veg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px;margin:10px 0}
+:root{--vec:#c2410c}@media (prefers-color-scheme:dark){:root{--vec:#fb923c}}
+.vec{margin:0;background:#fff;color:#241b12;border:1px solid var(--line);border-radius:12px;padding:10px;min-width:0}
+.veh{display:flex;gap:10px;align-items:center;margin-bottom:6px}.veh>b{flex:none;width:32px;height:32px;border-radius:50%;background:#6e3f12;color:#fff;display:grid;place-items:center}
+.veh strong{display:block;font-size:17px;line-height:1.3}.veh i{display:block;font-size:14.5px;color:#6b5d4d}
+.vec .zm img{display:block;width:100%;height:auto}.vec .zm.big img{width:720px}
+.vec ol{list-style:none;counter-reset:v;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 0;padding:0}
+.vec li{counter-increment:v;font-size:14px;line-height:1.35;margin:0;text-align:center}.vec li::before{content:"Bước " counter(v);display:block;font-weight:700;color:#c2410c}
 .thparts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;margin:10px 0}
 .thparts div{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 10px}
 .thparts b{flex:none;min-width:34px;text-align:center;background:var(--pribg);color:var(--pri);border-radius:7px;padding:2px 6px}
@@ -481,20 +489,54 @@ const head=(n,t)=>`<div class="sohd"><b>BÀI SOẠN THỰC HÀNH DƯỢC LIỆU<
 const vid=(n,cap)=>`<figure class="thvid"><video controls playsinline preload="none" poster="video/TH${n}.jpg" src="video/TH${n}.mp4"></video><div class="vspd" role="group" aria-label="Tốc độ phát"><span>Tốc độ</span>${[['1','1x'],['1.25','1,25x'],['1.5','1,5x']].map(v=>`<button type="button" data-spd="${v[0]}">${v[1]}</button>`).join('')}</div><figcaption>${cap}</figcaption></figure>`;
 const step=a=>`<ol class="flow">${a.map(x=>`<li${x[2]?' class="end"':''}><b>${x[0]}</b>${x[1]?`<span class="wy">${x[1]}</span>`:''}</li>`).join('')}</ol>`;
 const cs=(t,b)=>`<div class="cs"><b class="cst">✍️ ${t}</b>${b}</div>`;
+/* Hình tập vẽ từng đặc điểm vi học: hinh/ve/<mã bột><số>.svg. Mỗi dòng: tên, ghi chú, 3 bước vẽ */
+const VE={
+im:[["Mảnh biểu bì mang lông che chở", "Lá, thân", ["Viền mảnh", "Vách lượn sóng bên trong", "Lông nhọn mọc ở mép"]],
+["Mảnh biểu bì mang lông tiết", "Lá, thân", ["Viền mảnh", "Vách lượn sóng bên trong", "Lông đầu tròn ở mép, vòng tròn ở giữa"]],
+["Lông che chở", "Lá, thân", ["Hai nét cong, chụm lại ở đầu", "Vách ngang chia tế bào", "Thêm một lông ngắn"]],
+["Lông tiết", "Lá, thân", ["Đầu tròn", "Chân ngắn, một vách ngang", "Hình nhìn từ trên"]],
+["Mảnh biểu bì mang lỗ khí", "Lá", ["Hình bầu dục", "Khe ở giữa chia thành hai hạt đậu", "Vách lượn sóng và viền mảnh"]],
+["Bó sợi", "Thân", ["Khung dài, hai đầu gãy", "Các đường dọc song song", "Nét ngắn cho thấy thành dày"]],
+["Mảnh mô mềm", "Thân", ["Một ô nhiều cạnh", "Các ô sát quanh ô đầu", "Thêm ô cho thành mảnh"]],
+["Mảnh mạch", "Thân, gân lá", ["Hai đường song song, đầu gãy", "Vạch ngang cách đều", "Ống thứ hai, vân nghiêng"]],
+["Mảnh cánh hoa", "Hoa", ["Viền mảnh", "Đường ngang ngoằn ngoèo", "Vách đứng so le, chia ô nhỏ"]],
+["Mảnh phiến lá với mô giậu", "Lá", ["Hai đường ngang", "Vạch đứng chia ô biểu bì", "Tế bào dài đứng sát nhau"]],
+["Hạt phấn hoa", "Hoa", ["Một vòng tròn", "Vòng thứ hai sát bên trong", "Thêm hạt rời và một đám"]]],
+dh:[["Mảnh bần", "", ["Viền mảnh", "Đường ngang cách đều", "Vách đứng so le như xếp gạch"]],
+["Mảnh mô mềm", "chứa tinh bột", ["Một ô nhiều cạnh", "Các ô sát nhau xung quanh", "Hạt tròn nhỏ trong mỗi ô"]],
+["Mảnh mạch", "mạch mạng, mạch chấm", ["Hai khung có đầu gãy", "Khung 1: lỗ dài xếp so le", "Khung 2: chấm nhỏ xếp hàng"]],
+["Tinh thể calci oxalat", "hình cầu gai to", ["Hình tròn, mép răng cưa", "Chấm ở tâm và các nét toả ra", "Thêm một tinh thể nhỏ hơn"]],
+["Hạt tinh bột", "hạt đơn, hạt kép 2, 3, 4", ["Một vòng tròn", "Rốn hình sao ở giữa", "Hạt kép: 2, 3, 4 hạt dính nhau"]]],
+ht:[["Mảnh bần", "đỏ nâu", ["Các ô đa giác sát nhau", "Nét thứ hai bên trong mỗi ô", "Tô nhạt màu đỏ nâu"]],
+["Mảnh mô mềm", "", ["Một tế bào tròn, to", "Các tế bào tròn nằm sát nhau", "Hạt tinh bột bên trong"]],
+["Hạt tinh bột kép, khối tinh bột", "", ["Hạt kép đôi và kép ba", "Rốn ở giữa mỗi hạt", "Khối tròn chia nhiều ô nhỏ"]],
+["Mảnh mạch điểm", "", ["Khung có đầu gãy", "Hai hàng chấm đầu, so le", "Lặp lại cho kín khung"]],
+["Bó sợi", "", ["Khung dài, hai đầu gãy", "Các đường dọc song song", "Thêm một bó nữa"]],
+["Tế bào mô cứng", "đứng riêng lẻ", ["Viền ngoài bầu dục hoặc góc cạnh", "Khoang nhỏ ở giữa", "Vài nét ngắn nối khoang với viền"]],
+["Tinh thể calci oxalat", "hình cầu gai nhỏ", ["Hình tròn nhỏ, mép răng cưa", "Chấm ở tâm và nét toả ra", "Thêm vài tinh thể rải rác"]]],
+hh:[["Mảnh cánh hoa", "", ["Một ô nhiều cạnh", "Các ô sát nhau xung quanh", "Vài nét vân nhỏ trong mỗi ô"]],
+["Mảnh cánh hoa mang mạch dẫn", "", ["Dải dài ở giữa mảnh", "Vạch ngang sít nhau", "Tế bào dài ở hai bên"]],
+["Lông che chở đa bào", "", ["Tế bào đầu: dài, thuôn nhọn", "Tế bào chân ngắn ở gốc", "Thêm lông to nhỏ khác nhau"]],
+["Hạt phấn hoa", "hình cầu", ["Một vòng tròn", "Vòng thứ hai sát bên trong", "Thêm hạt rời và một đám"]],
+["Mảnh mạch", "mạch vạch", ["Hai đường song song, đầu gãy", "Vạch ngang sít nhau", "Thêm một ống bên cạnh"]],
+["Mảnh mạch xoắn", "", ["Các nét chéo song song", "Nối đầu nét này với chân nét sau", "Tô đậm các nét phía trước"]],
+["Mảnh mô mang calci oxalat", "", ["Các khối có cạnh, thẳng hàng", "Ô vuông bao quanh mỗi khối", "Tế bào hai bên, vài khối rải rác"]],
+["Mảnh biểu bì", "có lỗ khí và lông che chở", ["Hai lỗ khí, khe ở giữa", "Vách tế bào và viền mảnh", "Lông che chở ở mép"]]]};
+const ve=(k,bot)=>`<h4 class="thsub">Tập vẽ từng đặc điểm ${bot}</h4><p class="muted">Hình lớn là hình hoàn chỉnh kèm chú thích. Ba ô nhỏ là thứ tự vẽ, <b style="color:var(--vec)">nét cam</b> là nét cần thêm ở bước đó. Số thứ tự theo hình của giáo trình.</p><div class="veg">${VE[k].map((x,i)=>`<figure class="vec"><div class="veh"><b>${i+1}</b><span><strong>${x[0]}</strong>${x[1]?`<i>${x[1]}</i>`:''}</span></div><div class="zm"><img src="hinh/ve/${k}${i+1}.svg" width="360" height="262" loading="lazy" alt="Hình tập vẽ ${x[0]}, có chú thích và 3 bước vẽ"></div><ol>${x[2].map(t=>`<li>${t}</li>`).join('')}</ol></figure>`).join('')}</div><p class="note">Hình vẽ đơn giản hoá theo hình của giáo trình, không theo tỉ lệ. Chạm vào hình để phóng to. Thứ tự vẽ là phần bổ sung, giáo trình không ghi.</p>`;
 const parts=a=>`<div class="thparts">${a.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`;
 /* nhóm vị thuốc gập sẵn sau heading; vtg(số bài, tên nhóm, mảng vị) */
 const vtg=(n,t,a)=>`<details class="vtg" data-vtg="${n}"><summary><h3 class="thh" id="d${n}-ds">${t}</h3></summary><p class="muted">Bấm vào từng vị để mở. Thử tự đọc lại nguồn gốc, thành phần, tác dụng, liều trước khi mở.</p><button type="button" class="btn vtall">Mở tất cả</button>${vt(a)}</details>`;
 /* ảnh chụp mẫu thật: hinh/anh-<tên vị không dấu>.webp [rộng, cao]; tên vị bỏ phần trong ngoặc */
 const ANH={'thong-thao':[1100,921],'bach-mao-can':[1100,1062],'ty-giai':[1100,938],'coi-xay':[1100,904],'ma-de':[1100,938],'phuc-linh':[1100,979],'rau-ngo':[1100,915],
 'hoang-ba':[1100,1008],'tho-hoang-lien':[1100,1034],'hoang-dang':[1100,1000],'to-moc':[1100,1001],'son-tra':[1100,939],'dai-hoang':[1100,1036],'thao-quyet-minh':[1100,1003],'than-khuc':[995,1100],'dai-hoi':[1070,1100],'thao-qua':[1100,1022],'ngo-thu-du':[1003,1100]};
-const VE=new Set('ma-de trach-ta phuc-linh bach-mao-can rau-ngo ty-giai thong-thao coi-xay thao-quyet-minh dai-hoang to-moc dai-hoi ngo-thu-du son-tra thao-qua than-khuc tho-hoang-lien hoang-dang hoang-ba'.split(' '));
+const HV=new Set('ma-de trach-ta phuc-linh bach-mao-can rau-ngo ty-giai thong-thao coi-xay thao-quyet-minh dai-hoang to-moc dai-hoi ngo-thu-du son-tra thao-qua than-khuc tho-hoang-lien hoang-dang hoang-ba'.split(' '));
 /* hình vẽ vị thuốc khô trên đĩa, ô tròn là một mảnh nhìn gần (Bài 3, 4) */
-const DIA=new Set('ca-doc-duoc bach-bo cam-thao thien-mon mach-mon ban-ha bach-hop cat-canh tran-bi bach-gioi-tu vien-chi tang-bach-bi hoe-hoa trac-bach-diep ngu-boi-tu long-nao dua-can cau-dang tao-nhan binh-voi lac-tien vong-nem tam-sen'.split(' '));DIA.forEach(k=>VE.add(k));
+const DIA=new Set('ca-doc-duoc bach-bo cam-thao thien-mon mach-mon ban-ha bach-hop cat-canh tran-bi bach-gioi-tu vien-chi tang-bach-bi hoe-hoa trac-bach-diep ngu-boi-tu long-nao dua-can cau-dang tao-nhan binh-voi lac-tien vong-nem tam-sen'.split(' '));DIA.forEach(k=>HV.add(k));
 const GC={'tho-hoang-lien':' Nhãn trên đĩa ghi “Hoàng liên”, giáo trình Bài 2 ghi Thổ hoàng liên. Nên hỏi lại giảng viên.'};
 const vid0=v=>v.n.replace(/\s*\(.*/,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/\s+/g,'-');
-const vnho=v=>{const k=vid0(v),f=ANH[k]?'anh-'+k:VE.has(k)?'vi-'+k:'';return f?`<img class="vh" src="hinh/${f}.webp" width="56" height="56" loading="lazy" alt="">`:''};
+const vnho=v=>{const k=vid0(v),f=ANH[k]?'anh-'+k:HV.has(k)?'vi-'+k:'';return f?`<img class="vh" src="hinh/${f}.webp" width="56" height="56" loading="lazy" alt="">`:''};
 const vanh=v=>{const k=vid0(v),s=ANH[k];return s?`<figure class="thfig"><div class="zm"><img src="hinh/anh-${k}.webp" width="${s[0]}" height="${s[1]}" loading="lazy" alt="Ảnh chụp mẫu ${v.n}"></div><figcaption>Ảnh chụp mẫu thật.${GC[k]||''}</figcaption></figure>`:''};
-const vt=(a)=>a.map((v,i)=>`<details class="dlv"><summary><span class="vn">${i+1}</span><span><b>${v.n}</b><i>${v.l}</i></span>${vnho(v)}</summary>${vanh(v)}${VE.has(vid0(v))?`<figure class="thfig"><div class="zm"><img src="hinh/vi-${vid0(v)}.webp" width="1360" height="1200" loading="lazy" alt="Hình vẽ minh hoạ vị ${v.n}"></div><figcaption>${DIA.has(vid0(v))?'Vị thuốc khô, ô tròn là một mảnh nhìn gần':'Khung cam: '+v.bp.charAt(0).toLowerCase()+v.bp.slice(1)}. Hình vẽ minh hoạ, không thay cho mẫu thật.</figcaption></figure>`:''}<dl>
+const vt=(a)=>a.map((v,i)=>`<details class="dlv"><summary><span class="vn">${i+1}</span><span><b>${v.n}</b><i>${v.l}</i></span>${vnho(v)}</summary>${vanh(v)}${HV.has(vid0(v))?`<figure class="thfig"><div class="zm"><img src="hinh/vi-${vid0(v)}.webp" width="1360" height="1200" loading="lazy" alt="Hình vẽ minh hoạ vị ${v.n}"></div><figcaption>${DIA.has(vid0(v))?'Vị thuốc khô, ô tròn là một mảnh nhìn gần':'Khung cam: '+v.bp.charAt(0).toLowerCase()+v.bp.slice(1)}. Hình vẽ minh hoạ, không thay cho mẫu thật.</figcaption></figure>`:''}<dl>
 <dt>Nguồn gốc</dt><dd>${v.ng}</dd>${v.th?`<dt>Thu hái, chế biến</dt><dd>${v.th}</dd>`:''}<dt>Thành phần hoá học</dt><dd>${v.hh}</dd><dt>Tác dụng</dt><dd>${v.td}</dd>${v.cd?`<dt>Công dụng</dt><dd>${v.cd}</dd>`:''}<dt>Liều dùng</dt><dd><b>${v.lieu}</b></dd><dt>Dạng dùng</dt><dd>${v.dd}</dd></dl>
 ${v.kk?`<p class="kk">⛔ ${v.kk}</p>`:''}<p class="nd"><b>👀 Nhận dạng</b> <em>${v.lt?'GT lý thuyết':'bổ sung ngoài giáo trình'}</em><br>${v.nd}</p></details>`).join('');
 /* Bảng theo đúng mẫu "Nhận thức dược liệu" trong báo cáo kết quả của giáo trình thực hành */
@@ -559,7 +601,7 @@ ${dcVH('bột Ích mẫu')}
 ${giotEp()}
 ${flowVH('bột Ích mẫu','hình 1.1')}
 ${fig('im','Hình 1.1. Đặc điểm vi học bột Ích mẫu')}
-${parts([['1, 2','Mảnh biểu bì mang lông che chở, lông tiết'],['3','Lông che chở'],['4','Lông tiết'],['5','Mảnh biểu bì mang lỗ khí'],['6','Bó sợi'],['7','Mảnh mô mềm'],['8','Mảnh mạch'],['9','Mảnh cánh hoa'],['10','Mảnh phiến lá với mô giậu'],['11','Hạt phấn hoa']])}
+${ve('im','bột Ích mẫu')}
 <div class="thtip">💡 <b>Nhớ theo bộ phận:</b> lá → biểu bì, lỗ khí, lông, mô giậu · thân → bó sợi, mạch, mô mềm · hoa → cánh hoa, hạt phấn.</div>
 ${cs('Sau khi soi bột Ích mẫu','<ul><li>Màu ……… mùi ……… vị ………</li><li>Đặc điểm đã tìm thấy (ghi số theo hình 1.1): ………………</li><li>Vẽ hình và chú thích.</li></ul><p><b>Kết luận:</b> bột ☐ đúng ☐ không đúng là Ích mẫu.</p>')}
 <h3 class="thh" id="t1-hoi">Chỗ nên hỏi lại giảng viên</h3>
@@ -662,14 +704,14 @@ const T2=`${head(2,'KIỂM NGHIỆM BỘT ĐẠI HOÀNG, HÀ THỦ Ô ĐỎ BẰ
 ${dcVH('bột Đại hoàng')}${giotEp()}
 ${flowVH('bột Đại hoàng','hình 2.1')}
 ${fig('dh','Hình 2.1. Đặc điểm bột Đại hoàng')}
-${parts([['1','Mảnh bần'],['2','Mảnh mô mềm (chứa tinh bột)'],['3','Mảnh mạch (mạch chấm, mạch mạng)'],['4','Tinh thể calci oxalat hình cầu gai to'],['5','Hạt tinh bột']])}
+${ve('dh','bột Đại hoàng')}
 ${cs('Sau khi soi bột Đại hoàng','<ul><li>Màu ……… mùi ……… vị ………</li><li>Đặc điểm đã tìm thấy (số theo hình 2.1): ………………</li><li>Vẽ hình và chú thích.</li></ul>')}
 <h3 class="thh" id="t2-ht">II.2. Kiểm nghiệm bột Hà thủ ô đỏ</h3>
 <p><b>Cảm quan:</b> bột màu <b>nâu hồng</b>, không mùi, vị hơi chát.</p>
 ${dcVH('bột Hà thủ ô đỏ')}
 ${flowVH('bột Hà thủ ô đỏ','hình 2.2')}
 ${fig('ht','Hình 2.2. Đặc điểm bột rễ củ Hà thủ ô đỏ')}
-${parts([['1','Mảnh bần: tế bào đa giác, thành dày, đỏ nâu'],['2','Mảnh mô mềm: tế bào tròn, to, thành mỏng'],['3','Hạt tinh bột kép, khối tinh bột'],['4','Mảnh mạch'],['5','Bó sợi'],['6','Tế bào mô cứng'],['7','Tinh thể calci oxalat hình cầu gai']])}
+${ve('ht','bột Hà thủ ô đỏ')}
 <p>Ngoài ra còn thấy <b>các mảnh màu nâu đỏ</b> kích thước không đều.</p>
 ${cs('Sau khi soi bột Hà thủ ô đỏ','<ul><li>Màu ……… mùi ……… vị ………</li><li>Đặc điểm đã tìm thấy (số theo hình 2.2): ………………</li><li>Vẽ hình và chú thích.</li></ul><p><b>Kết luận:</b> dấu hiệu dùng để phân biệt hai bột: ………………</p>')}
 <h3 class="thh" id="t2-ss">III. Phân biệt nhanh hai bột</h3>
@@ -742,7 +784,7 @@ const T3=`${head(3,'KIỂM NGHIỆM BỘT HÒE HOA BẰNG PHƯƠNG PHÁP VI HỌ
 ${dcVH('bột Hòe hoa')}${giotEp()}
 ${flowVH('bột Hòe hoa','hình 1.2')}
 ${fig('hh','Hình 1.2. Đặc điểm vi học bột Hòe hoa')}
-${parts([['1, 2','Mảnh cánh hoa, thường mang các mạch dẫn'],['3','Lông che chở đa bào: tế bào đầu dài, thuôn nhọn; tế bào chân ngắn'],['4','Hạt phấn hoa hình cầu, riêng lẻ hay thành từng đám'],['5, 6','Mảnh mạch'],['7','Mảnh mô mang tinh thể calci oxalat, rải rác hay xếp thành hàng'],['8','Mảnh biểu bì có lỗ khí và lông che chở']])}
+${ve('hh','bột Hòe hoa')}
 <div class="thtip">💡 <b>Dễ nhận nhất:</b> hạt phấn tròn, lông che chở đầu nhọn chân ngắn, tinh thể calci oxalat xếp thành hàng.</div>
 ${cs('Sau khi soi bột Hòe hoa','<ul><li>Màu ……… mùi ……… vị ………</li><li>Đặc điểm đã tìm thấy (số theo hình 1.2): ………………</li><li>Vẽ hình và chú thích.</li></ul><p><b>Kết luận:</b> bột ☐ đúng ☐ không đúng là Hòe hoa.</p>')}
 <h3 class="thh" id="t3-hoi">Chỗ nên hỏi lại giảng viên</h3>
@@ -1253,7 +1295,7 @@ function fcDraw(){
   }else{
    const p=x.ord.indexOf(q.a);
    h+=`<div class="fcard b" data-fc="flip" tabindex="0" role="button" aria-label="Lật lại thẻ">${tag}<p class="stem">${q.s}</p><ul class="opts"><li class="ok"><span class="L">${L[p]}.</span><span>${q.o[q.a]}</span></li></ul><div class="exp"><h4>Giải thích chi tiết</h4><p>${q.e}</p></div>${tipHtml(q)}${q.f?`<div class="flag"><b>Lưu ý:</b> ${q.f}</div>`:''}${bgHtml(q.k)}<p class="fchint">Bấm vào thẻ để quay lại mặt trước<span class="sw"> · vuốt trái/phải để chuyển thẻ</span></p></div>`;
-   h+='<div class="fcrow two"><button type="button" class="no" data-fc="no">Chưa nhớ</button><button type="button" class="yes" data-fc="yes">Đã nhớ</button></div>';
+   h+=FC.no[x.id]?'<div class="fcrow"><button type="button" data-fc="undo">Bỏ đánh dấu “Chưa nhớ”</button></div>':'<div class="fcrow"><button type="button" class="no" data-fc="no">Chưa nhớ</button></div>';
   }
   h+=`<div class="fcrow sm two"><button type="button" data-fc="prev"${FC.i?'':' disabled'}>← Thẻ trước</button>${FC.side?'<button type="button" data-fc="flip">Lật lại</button>':''}<button type="button" data-fc="next">Thẻ sau →</button></div>`;
  }
@@ -1268,11 +1310,12 @@ VB.addEventListener('click',e=>{
  const b=e.target.closest('#fcbody [data-fc]');if(!b||b.disabled)return;
  if(b.classList.contains('fcard')){if(e.target.closest('details,summary,a'))return;const sel=window.getSelection&&window.getSelection().toString();if(sel)return;}
  const a=b.dataset.fc,x=FC.deck[FC.i];let move=true;
- FC.dir=(a==='next'||a==='yes'||a==='no')?1:a==='prev'?-1:0;
+ FC.dir=(a==='next'||a==='no')?1:a==='prev'?-1:0;
  if(a==='flip'){FC.side=FC.side?0:1;move=false;}
  else if(a==='next'){if(!FC.no[x.id]){const k=fcLoad();k[x.id]=1;fcSave(k);}FC.i++;FC.side=0;}
  else if(a==='prev'){if(FC.i>0)FC.i--;FC.side=0;}
- else if(a==='yes'||a==='no'){const k=fcLoad();if(a==='yes'){k[x.id]=1;delete FC.no[x.id];}else{k[x.id]=0;FC.no[x.id]=1;}fcSave(k);FC.i++;FC.side=0;}
+ else if(a==='no'){const k=fcLoad();k[x.id]=0;FC.no[x.id]=1;fcSave(k);FC.i++;FC.side=0;}
+ else if(a==='undo'){delete FC.no[x.id];move=false;}
  else if(a==='shuf'){fcBuild(FC.c,FC.mode);}
  else if(a==='again'){fcBuild(FC.c,'all');}
  else if(a==='miss'){fcBuild(FC.c,'miss');}

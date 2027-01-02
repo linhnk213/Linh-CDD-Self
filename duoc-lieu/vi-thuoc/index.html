@@ -227,18 +227,18 @@ function card(){
  if(D.i>=n){const left=all.length-nk;
   h+=`<div class="end"><h2>Hết lượt thẻ</h2><p>${left?`Còn ${left} vị chưa nhớ.`:'Bạn đã nhớ hết các vị này.'}</p><div class="row"><button type="button" class="pri" data-a="again">Học lại từ đầu</button>${left?`<button type="button" data-a="miss">Ôn ${left} vị chưa nhớ</button>`:''}</div></div>`;
  }else{const v=by(D.d[D.i]),hd=nut(v)?`<div class="top t2"><div><h2>${v.n}</h2><div class="la" lang="la">${v.l}</div>${badge(v.k)}<div class="bpt">Dùng: <b>${v.bp.charAt(0).toLowerCase()+v.bp.slice(1)}</b></div></div>${nut(v)}</div>`:`<div class="top"><div><h2>${v.n}</h2><div class="la" lang="la">${v.l}</div></div>${badge(v.k)}</div>`,an=dir>0?' sl':dir<0?' sr':'';
-  h+=D.s?`<div class="fcard b${an}" data-a="flip" tabindex="0" role="button" aria-label="Lật lại thẻ ${v.n}">${hd}<div class="two">${img(v)}<div>${why(v)}${info(v)}</div></div></div><div class="row"><button type="button" class="no" data-a="no">Chưa nhớ</button><button type="button" class="yes" data-a="yes">Đã nhớ</button></div>`
+  h+=D.s?`<div class="fcard b${an}" data-a="flip" tabindex="0" role="button" aria-label="Lật lại thẻ ${v.n}">${hd}<div class="two">${img(v)}<div>${why(v)}${info(v)}</div></div></div><div class="row">${D.no[v.id]?'<button type="button" data-a="undo">Bỏ đánh dấu “Chưa nhớ”</button>':'<button type="button" class="no" data-a="no">Chưa nhớ</button>'}</div>`
    :`<div class="fcard${an}" data-a="flip" tabindex="0" role="button" aria-label="Lật thẻ ${v.n}">${hd}${img(v)}<p class="ask">Bộ phận dùng, thành phần, tác dụng, liều?</p><p class="hint">Bấm vào thẻ để lật, vuốt trái hoặc phải để chuyển thẻ</p></div><div class="row"><button type="button" class="pri" data-a="flip">Lật thẻ</button></div>`;
   h+=`<div class="row sm"><button type="button" data-a="prev"${D.i?'':' disabled'}>← Thẻ trước</button><button type="button" data-a="next">Thẻ sau →</button></div>`;}
  h+=`<div class="row sm"><select id="jump" aria-label="Đến vị thuốc"><option value="">Đến vị…</option>${D.d.map((x,i)=>`<option value="${i}">${by(x).n}</option>`).join('')}</select><button type="button" data-a="shuf">Trộn thẻ</button><button type="button" data-a="reset">Xoá tiến độ</button></div></div>`;
  $('#p-the').innerHTML=h;dir=0;st.set('deck',{D});
 }
 function act(a,b){const k=known(),id=D.d[D.i];let mv=true;
- dir=/next|yes|no/.test(a)?1:a==='prev'?-1:0;
+ dir=/^(next|no)$/.test(a)?1:a==='prev'?-1:0;
  if(a==='flip'){D.s=D.s?0:1}
  else if(a==='next'){if(!D.no[id])k[id]=1;D.i++;D.s=0}
  else if(a==='prev'){if(D.i)D.i--;D.s=0}
- else if(a==='yes'){k[id]=1;delete D.no[id];D.i++;D.s=0}
+ else if(a==='undo')delete D.no[id];
  else if(a==='no'){delete k[id];D.no[id]=1;D.i++;D.s=0}
  else if(a==='shuf')deck(shuf(pool()));
  else if(a==='again')deck(pool());
