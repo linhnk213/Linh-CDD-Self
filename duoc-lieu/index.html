@@ -1239,7 +1239,7 @@ function fcDraw(){
   }else{
    const p=x.ord.indexOf(q.a);
    h+=`<div class="fcard b" data-fc="flip" tabindex="0" role="button" aria-label="Lật lại thẻ">${tag}<p class="stem">${q.s}</p><ul class="opts"><li class="ok"><span class="L">${L[p]}.</span><span>${q.o[q.a]}</span></li></ul><div class="exp"><h4>Giải thích chi tiết</h4><p>${q.e}</p></div>${tipHtml(q)}${q.f?`<div class="flag"><b>Lưu ý:</b> ${q.f}</div>`:''}${bgHtml(q.k)}<p class="fchint">Bấm vào thẻ để quay lại mặt trước<span class="sw"> · vuốt trái/phải để chuyển thẻ</span></p></div>`;
-   h+='<div class="fcrow two"><button type="button" class="no" data-fc="no">Chưa nhớ</button><button type="button" class="yes" data-fc="yes">Đã nhớ</button></div>';
+   h+=FC.no[x.id]?'<div class="fcrow"><button type="button" data-fc="undo">Bỏ đánh dấu “Chưa nhớ”</button></div>':'<div class="fcrow"><button type="button" class="no" data-fc="no">Chưa nhớ</button></div>';
   }
   h+=`<div class="fcrow sm two"><button type="button" data-fc="prev"${FC.i?'':' disabled'}>← Thẻ trước</button>${FC.side?'<button type="button" data-fc="flip">Lật lại</button>':''}<button type="button" data-fc="next">Thẻ sau →</button></div>`;
  }
@@ -1254,11 +1254,12 @@ VB.addEventListener('click',e=>{
  const b=e.target.closest('#fcbody [data-fc]');if(!b||b.disabled)return;
  if(b.classList.contains('fcard')){if(e.target.closest('details,summary,a'))return;const sel=window.getSelection&&window.getSelection().toString();if(sel)return;}
  const a=b.dataset.fc,x=FC.deck[FC.i];let move=true;
- FC.dir=(a==='next'||a==='yes'||a==='no')?1:a==='prev'?-1:0;
+ FC.dir=(a==='next'||a==='no')?1:a==='prev'?-1:0;
  if(a==='flip'){FC.side=FC.side?0:1;move=false;}
  else if(a==='next'){if(!FC.no[x.id]){const k=fcLoad();k[x.id]=1;fcSave(k);}FC.i++;FC.side=0;}
  else if(a==='prev'){if(FC.i>0)FC.i--;FC.side=0;}
- else if(a==='yes'||a==='no'){const k=fcLoad();if(a==='yes'){k[x.id]=1;delete FC.no[x.id];}else{k[x.id]=0;FC.no[x.id]=1;}fcSave(k);FC.i++;FC.side=0;}
+ else if(a==='no'){const k=fcLoad();k[x.id]=0;FC.no[x.id]=1;fcSave(k);FC.i++;FC.side=0;}
+ else if(a==='undo'){delete FC.no[x.id];move=false;}
  else if(a==='shuf'){fcBuild(FC.c,FC.mode);}
  else if(a==='again'){fcBuild(FC.c,'all');}
  else if(a==='miss'){fcBuild(FC.c,'miss');}
