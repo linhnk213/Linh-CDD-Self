@@ -335,6 +335,12 @@ ol.chk{padding-left:22px}ol.chk li{margin:0 0 4px}
 .dlv summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:10px 12px;min-height:52px}
 .dlv summary::-webkit-details-marker{display:none}
 .dlv summary::after{content:"›";margin-left:auto;color:var(--mute);font-size:24px;line-height:1;transition:transform .2s}.dlv[open] summary::after{transform:rotate(90deg)}
+.vtg{margin:20px 0 8px}
+.vtg>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:56px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.vtg>summary::-webkit-details-marker{display:none}
+.vtg>summary::after{content:"›";margin-left:auto;color:var(--mute);font-size:26px;line-height:1;transition:transform .2s}.vtg[open]>summary::after{transform:rotate(90deg)}
+.vtg>summary .thh{margin:0}.vtg>.muted{margin:12px 0}.vtg .vtall{margin-bottom:12px}
+.dlv summary .vh{flex:none;width:56px;height:56px;border-radius:8px;object-fit:cover;margin-left:auto}.dlv summary:has(.vh)::after{margin-left:0}
 .dlv .vn{flex:none;width:32px;height:32px;border-radius:8px;background:var(--pribg);color:var(--pri);display:grid;place-items:center;font-weight:700}
 .dlv summary b{display:block;line-height:1.3}.dlv summary i{font-size:15px;color:var(--mute)}
 .dlv dl{margin:0;padding:0 14px 6px}.dlv dt{font-size:14.5px;font-weight:700;color:var(--pri);margin-top:6px}.dlv dd{margin:0;font-size:16.5px;line-height:1.5}
@@ -476,7 +482,17 @@ const vid=(n,cap)=>`<figure class="thvid"><video controls playsinline preload="n
 const step=a=>`<ol class="flow">${a.map(x=>`<li${x[2]?' class="end"':''}><b>${x[0]}</b>${x[1]?`<span class="wy">${x[1]}</span>`:''}</li>`).join('')}</ol>`;
 const cs=(t,b)=>`<div class="cs"><b class="cst">✍️ ${t}</b>${b}</div>`;
 const parts=a=>`<div class="thparts">${a.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`;
-const vt=(a)=>a.map((v,i)=>`<details class="dlv"><summary><span class="vn">${i+1}</span><span><b>${v.n}</b><i>${v.l}</i></span></summary>${v.img?`<figure class="thfig"><div class="zm"><img src="hinh/vi-${v.img}.webp" width="1360" height="1200" loading="lazy" alt="Hình vẽ minh hoạ vị ${v.n}"></div><figcaption>Khung cam: ${v.bp.charAt(0).toLowerCase()+v.bp.slice(1)}. Hình vẽ minh hoạ, không thay cho mẫu thật.</figcaption></figure>`:''}<dl>
+/* nhóm vị thuốc gập sẵn sau heading; vtg(số bài, tên nhóm, mảng vị) */
+const vtg=(n,t,a)=>`<details class="vtg" data-vtg="${n}"><summary><h3 class="thh" id="d${n}-ds">${t}</h3></summary><p class="muted">Bấm vào từng vị để mở. Thử tự đọc lại nguồn gốc, thành phần, tác dụng, liều trước khi mở.</p><button type="button" class="btn vtall">Mở tất cả</button>${vt(a)}</details>`;
+/* ảnh chụp mẫu thật: hinh/anh-<tên vị không dấu>.webp [rộng, cao]; tên vị bỏ phần trong ngoặc */
+const ANH={'thong-thao':[1100,921],'bach-mao-can':[1100,1062],'ty-giai':[1100,938],'coi-xay':[1100,904],'ma-de':[1100,938],'phuc-linh':[1100,979],'rau-ngo':[1100,915],
+'hoang-ba':[1100,1008],'tho-hoang-lien':[1100,1034],'hoang-dang':[1100,1000],'to-moc':[1100,1001],'son-tra':[1100,939],'dai-hoang':[1100,1036],'thao-quyet-minh':[1100,1003],'than-khuc':[995,1100],'dai-hoi':[1070,1100],'thao-qua':[1100,1022],'ngo-thu-du':[1003,1100]};
+const VE=new Set('ma-de trach-ta phuc-linh bach-mao-can rau-ngo ty-giai thong-thao coi-xay thao-quyet-minh dai-hoang to-moc dai-hoi ngo-thu-du son-tra thao-qua than-khuc tho-hoang-lien hoang-dang hoang-ba'.split(' '));
+const GC={'tho-hoang-lien':' Nhãn trên đĩa ghi “Hoàng liên”, giáo trình Bài 2 ghi Thổ hoàng liên. Nên hỏi lại giảng viên.'};
+const vid0=v=>v.n.replace(/\s*\(.*/,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/\s+/g,'-');
+const vnho=v=>{const k=vid0(v),f=ANH[k]?'anh-'+k:VE.has(k)?'vi-'+k:'';return f?`<img class="vh" src="hinh/${f}.webp" width="56" height="56" loading="lazy" alt="">`:''};
+const vanh=v=>{const k=vid0(v),s=ANH[k];return s?`<figure class="thfig"><div class="zm"><img src="hinh/anh-${k}.webp" width="${s[0]}" height="${s[1]}" loading="lazy" alt="Ảnh chụp mẫu ${v.n}"></div><figcaption>Ảnh chụp mẫu thật.${GC[k]||''}</figcaption></figure>`:''};
+const vt=(a)=>a.map((v,i)=>`<details class="dlv"><summary><span class="vn">${i+1}</span><span><b>${v.n}</b><i>${v.l}</i></span>${vnho(v)}</summary>${vanh(v)}${VE.has(vid0(v))?`<figure class="thfig"><div class="zm"><img src="hinh/vi-${vid0(v)}.webp" width="1360" height="1200" loading="lazy" alt="Hình vẽ minh hoạ vị ${v.n}"></div><figcaption>Khung cam: ${v.bp.charAt(0).toLowerCase()+v.bp.slice(1)}. Hình vẽ minh hoạ, không thay cho mẫu thật.</figcaption></figure>`:''}<dl>
 <dt>Nguồn gốc</dt><dd>${v.ng}</dd>${v.th?`<dt>Thu hái, chế biến</dt><dd>${v.th}</dd>`:''}<dt>Thành phần hoá học</dt><dd>${v.hh}</dd><dt>Tác dụng</dt><dd>${v.td}</dd>${v.cd?`<dt>Công dụng</dt><dd>${v.cd}</dd>`:''}<dt>Liều dùng</dt><dd><b>${v.lieu}</b></dd><dt>Dạng dùng</dt><dd>${v.dd}</dd></dl>
 ${v.kk?`<p class="kk">⛔ ${v.kk}</p>`:''}<p class="nd"><b>👀 Nhận dạng</b> <em>${v.lt?'GT lý thuyết':'bổ sung ngoài giáo trình'}</em><br>${v.nd}</p></details>`).join('');
 /* Bảng theo đúng mẫu "Nhận thức dược liệu" trong báo cáo kết quả của giáo trình thực hành */
@@ -547,8 +563,7 @@ ${cs('Sau khi soi bột Ích mẫu','<ul><li>Màu ……… mùi ……… vị 
 <h3 class="thh" id="t1-hoi">Chỗ nên hỏi lại giảng viên</h3>
 <ul class="ask"><li>Công thức trong giáo trình ghi X% = (a − b)/a, <b>thiếu “× 100”</b>. Bài soạn này đã thêm để ra %.</li><li>Phần chuẩn bị ghi <b>chén sứ có nắp</b>, bước 1 lại ghi sấy <b>chén thuỷ tinh</b>.</li><li>Câu hỏi lượng giá có <b>Mộc thông</b> nhưng trong bài không có mục Mộc thông.</li></ul>
 <p class="srcn">Nguồn: Giáo trình Thực hành Dược liệu, Bài 1 (trang 1–9).</p>`;
-const D1=`<p><a class="btn pri" style="text-decoration:none" href="vi-thuoc/?bai=1">🃏 Thẻ học 8 vị, nam hay bắc</a></p><p class="muted">Bấm vào từng vị để mở. Thử tự đọc lại nguồn gốc, thành phần, tác dụng, liều trước khi mở.</p><button type="button" class="btn vtall">Mở tất cả</button>
-<h3 class="thh" id="d1-ds">8 vị lợi tiểu, nhuận gan, lợi mật</h3>${vt(V1)}
+const D1=`<p><a class="btn pri" style="text-decoration:none" href="vi-thuoc/?bai=1">🃏 Thẻ học 8 vị, nam hay bắc</a></p>${vtg(1,'8 vị lợi tiểu, nhuận gan, lợi mật',V1)}
 <h3 class="thh" id="d1-b">Bảng ôn nhanh</h3><p class="muted">Các cột giống bảng “3. Nhận thức dược liệu” trong báo cáo kết quả Bài 1 (giáo trình thực hành, trang 8–9).</p>${vtReport(V1)}
 <h3 class="thh" id="d1-n">Điểm để phân biệt</h3>
 <ul><li>Cả 8 vị đều liên quan đến <b>lợi tiểu, thông tiểu</b>; hãy nhớ điểm riêng của từng vị.</li><li><b>An thần, kiện tỳ</b> → Phục linh (là nấm, không phải cây).</li><li><b>Thông mật</b>, viêm túi mật → Râu ngô.</li><li><b>Lợi sữa</b> → Thông thảo (có thai không dùng). Trạch tả cũng dùng cho phụ nữ ít sữa.</li><li><b>Nước tiểu đục</b>, phong thấp → Tỳ giải.</li><li><b>Mát huyết, cầm máu</b> → Bạch mao căn.</li><li><b>Giãn phế quản</b>, chữa ho → Mã đề.</li></ul>
@@ -661,8 +676,7 @@ ${cs('Sau khi soi bột Hà thủ ô đỏ','<ul><li>Màu ……… mùi ……�
 <h3 class="thh" id="t2-hoi">Chỗ nên hỏi lại giảng viên</h3>
 <ul class="ask"><li><b>Kích thước ở bột Đại hoàng:</b> giáo trình viết tinh thể calci oxalat “có rốn hạt hình sao, đường kính 0,01–0,02 mm, hạt đơn hoặc kép 2, 3, 4”. Mô tả này giống <b>hạt tinh bột</b>, có vẻ hai câu bị in dồn vào nhau. Trên hình 2.1, tinh thể to hơn vạch thước 0,05 mm. Bài soạn này xếp phần “hạt đơn, hạt kép” vào tinh bột.</li><li><b>Kích thước ở bột Hà thủ ô đỏ:</b> chữ ghi calci oxalat 0,003–0,004 mm, nhưng so với thước 0,1 mm trên hình 2.2 thì khoảng 0,03–0,04 mm.</li><li>Bước quan sát của cả hai bột đều ghi “như hình 1.1”, đúng ra là <b>hình 2.1 và 2.2</b>.</li></ul>
 <p class="srcn">Nguồn: Giáo trình Thực hành Dược liệu, Bài 2 (trang 10–19).</p>`;
-const D2=`<p class="muted">Bấm vào từng vị để mở. Thử tự đọc lại nguồn gốc, thành phần, tác dụng, liều trước khi mở.</p><button type="button" class="btn vtall">Mở tất cả</button>
-<h3 class="thh" id="d2-ds">11 vị tác dụng trên tiêu hoá</h3>${vt(V2)}
+const D2=`${vtg(2,'11 vị tác dụng trên tiêu hoá',V2)}
 <h3 class="thh" id="d2-b">Bảng ôn nhanh</h3><p class="muted">Các cột giống bảng “2. Nhận thức dược liệu” trong báo cáo kết quả Bài 2 (giáo trình thực hành, trang 17–19).</p>${vtReport(V2)}
 <h3 class="thh" id="d2-n">Nhớ theo nhóm hoạt chất</h3>
 <ul><li><b>Antraglycosid</b> (nhuận tẩy): Thảo quyết minh, Đại hoàng.</li><li><b>Tanin</b>: Đại hoàng, Tô mộc.</li><li><b>Tinh dầu</b> (ấm bụng, giúp tiêu hoá): Đại hồi, Ngô thù du, Thảo quả, Thần khúc.</li><li><b>Alcaloid</b> (kháng khuẩn, chữa lỵ, đau mắt): Thổ hoàng liên, Hoàng đằng, Hoàng bá.</li><li><b>Acid hữu cơ, vitamin C</b>: Sơn tra.</li></ul>
@@ -732,8 +746,7 @@ ${cs('Sau khi soi bột Hòe hoa','<ul><li>Màu ……… mùi ……… vị �
 <h3 class="thh" id="t3-hoi">Chỗ nên hỏi lại giảng viên</h3>
 <ul class="ask"><li><b>Mẫu báo cáo Bài 3</b> ghi “Kiểm nghiệm vi phẫu lá <b>Cà độc dược</b> và bột Cà độc dược” (vật kính 10 và 40), nhưng nội dung bài chỉ dạy soi <b>bột Hòe hoa</b>, không có hình hay mô tả vi học Cà độc dược. Cần hỏi: báo cáo làm mẫu nào?</li><li>Hình của bài ghi là hình <b>1.2</b>, bước quan sát lại ghi “như hình 1.1” (hình 1.1 là bột Ích mẫu ở Bài 1).</li><li>Liều Cam thảo in “10-14/ ngày”, thiếu đơn vị. Giáo trình lý thuyết ghi <b>10–14 g/ngày</b>, bài soạn này dùng số đó.</li></ul>
 <p class="srcn">Nguồn: Giáo trình Thực hành Dược liệu, Bài 3 (trang 20–27).</p>`;
-const D3=`<p class="muted">Bấm vào từng vị để mở. Thử tự đọc lại nguồn gốc, thành phần, tác dụng, liều trước khi mở.</p><button type="button" class="btn vtall">Mở tất cả</button>
-<h3 class="thh" id="d3-ds">12 vị chữa ho, hen</h3>${vt(V3)}
+const D3=`${vtg(3,'12 vị chữa ho, hen',V3)}
 <h3 class="thh" id="d3-b">Bảng ôn nhanh</h3><p class="muted">Các cột giống bảng “2. Nhận thức dược liệu” trong báo cáo kết quả Bài 3 (giáo trình thực hành, trang 26–27).</p>${vtReport(V3)}
 <h3 class="thh" id="d3-n">Nhớ theo nhóm hoạt chất</h3>
 <ul><li><b>Alcaloid</b>: Cà độc dược, Bách bộ, Bán hạ, Bạch giới tử.</li><li><b>Saponin</b> (long đờm): Cam thảo, Cát cánh, Viễn chí, Mạch môn.</li><li><b>Chất nhầy, đường</b> (nhuận phổi, ho khan): Thiên môn, Mạch môn.</li><li><b>Tinh dầu</b>: Trần bì.</li></ul>
@@ -844,8 +857,7 @@ ${cs('Sau 3 phản ứng định tính','<ul><li>Mẫu thử: lá Trúc đào, l
 <h3 class="thh" id="t4-hoi">Chỗ nên hỏi lại giảng viên</h3>
 <ul class="ask"><li>Phần chiết xuất lấy <b>dịch lọc</b>, nhưng cả 3 phản ứng đều ghi “ống nghiệm có chứa <b>cắn</b>”. Có phải cô cách thuỷ cho bay hết dung môi trước không?</li><li>Phản ứng Liebermann dùng <b>anhydrid acetic</b>, nhưng danh mục hoá chất của bài chỉ ghi <b>acid acetic đặc</b>, không có anhydrid acetic.</li><li>Nguyên tắc nêu vòng lacton xác định bằng <b>Baljet hoặc Legal</b>, đường khử bằng <b>Keller-Kiliani hoặc Xanthydrol</b>; thực nghiệm chỉ làm Legal và Keller-Kiliani. Thi có hỏi hai phản ứng còn lại không?</li><li>Mục tiêu và mẫu báo cáo có <b>11 vị</b>, nhưng câu hỏi lượng giá số 2 chỉ liệt kê <b>5 vị</b> (Hòe hoa, trắc bách diệp, ngũ bội tử, long não, dừa cạn). Bài soạn này soạn đủ 11 vị.</li><li>Giáo trình ghi <b>Táo nhân</b> “an thần, giảm huyết áp, <b>thúc đẻ</b>” — trùng đúng câu của Viễn chí ở Bài 3; nên hỏi lại tác dụng thúc đẻ của Táo nhân.</li><li>Tên khoa học Câu đằng in là “<i>Ramulus Uncariae cumunsis</i>”, thường viết là <i>Ramulus Uncariae cum uncis</i> (cành có móc câu).</li></ul>
 <p class="srcn">Nguồn: Giáo trình Thực hành Dược liệu, Bài 4 (trang 28–36).</p>`;
-const D4=`<p class="muted">Bấm vào từng vị để mở. Thử tự đọc lại nguồn gốc, thành phần, tác dụng, liều trước khi mở.</p><button type="button" class="btn vtall">Mở tất cả</button>
-<h3 class="thh" id="d4-ds">11 vị chữa tim mạch, cầm máu, an thần</h3>${vt(V4)}
+const D4=`${vtg(4,'11 vị chữa tim mạch, cầm máu, an thần',V4)}
 <h3 class="thh" id="d4-b">Bảng ôn nhanh</h3><p class="muted">Các cột giống bảng “2. Nhận thức dược liệu” trong báo cáo kết quả Bài 4 (giáo trình thực hành, trang 34–36).</p>${vtReport(V4)}
 <h3 class="thh" id="d4-n">Nhớ theo nhóm tác dụng</h3>
 <ul><li><b>Cầm máu, bền thành mạch</b>: Hòe hoa, Trắc bách diệp, Ngũ bội tử.</li><li><b>Tim mạch</b>: Long não (trợ tim), Dừa cạn (hạ huyết áp), Câu đằng (hạ huyết áp, chống co giật).</li><li><b>An thần, gây ngủ</b>: Táo nhân, Bình vôi, Lạc tiên, Vông nem, Tâm sen.</li></ul>
@@ -1386,8 +1398,9 @@ function openTH(id){
  <div class="nav"><button class="btn" type="button" ${prev?`data-th="${prev.id}"`:'disabled'}>← ${prev?'Thực hành '+prev.id:'Bài trước'}</button><button class="btn pri" type="button" ${next?`data-th="${next.id}"`:'disabled'}>${next?'Thực hành '+next.id:'Bài sau'} →</button></div>`;
  VB.querySelectorAll('[data-th]').forEach(x=>x.onclick=()=>{location.hash='th-'+x.dataset.th});
  VB.querySelectorAll('[data-ctab]').forEach(x=>x.onclick=()=>thTab(x.dataset.ctab));
+ const vg=VB.querySelector('.vtg');if(vg){const k='dl-vtg-'+b.id;vg.open=store.get(k)==='1';vg.addEventListener('toggle',()=>store.set(k,vg.open?'1':'0'))}
  const all=VB.querySelector('.vtall');if(all)all.onclick=()=>{const d=[...VB.querySelectorAll('.dlv')],o=d.some(x=>!x.open);d.forEach(x=>x.open=o);all.textContent=o?'Đóng tất cả':'Mở tất cả'};
- barJump('thJump','TH'+b.id,'',v=>{if(v[0]!=='#')return thTab(v);const h=document.getElementById(v.slice(1));if(h)V.scrollTop+=h.getBoundingClientRect().top-$('.vbar').getBoundingClientRect().bottom-8});
+ barJump('thJump','TH'+b.id,'',v=>{if(v[0]!=='#')return thTab(v);const h=document.getElementById(v.slice(1)),g=h&&h.closest('.vtg');if(g)g.open=true;if(h)V.scrollTop+=h.getBoundingClientRect().top-$('.vbar').getBoundingClientRect().bottom-8});
  thVideo();
  const st=store.get('dl-thtab');thTab(['vi','lg','vd','bc'].indexOf(st)>=0?st:'soan',true);
  V.hidden=false;const sb=()=>V.style.setProperty('--vbh',document.querySelector('.vbar').offsetHeight+'px');sb();document.body.style.overflow='hidden';V.scrollTop=0;VB.focus({preventScroll:true});thNow();
